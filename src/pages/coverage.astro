@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order);
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+
+const casesOf = (pid: string) => cases.filter((c) => c.data.principles.includes(pid));
+const PRINCIPLE_IDS = new Set(principles.map((p) => p.data.id));
+
+// 手段级条目：不是独立文档，被收录在"手段—代价字典"里
+const SUB_PRINCIPLES: Record<string, string> = {
+  cache: '缓存',
+  async: '异步 / 消息队列',
+  shard: '分片 / 多副本',
+  quota: '预计算 / 限流降级',
+  lock: '锁 / 幂等去重',
+};
+const KNOWN = new Set([...PRINCIPLE_IDS, ...Object.keys(SUB_PRINCIPLES)]);
+
+// 案例引用了完全不存在的原理 → 原理层有缺口
+const dangling = cases.flatMap((c) =>
+  c.data.principles.filter((p) => !KNOWN.has(p)).map((p) => ({ case: c.data, pid: p })),
+);
+
+const subRows = Object.entries(SUB_PRINCIPLES).map(([pid, label]) => ({
+  pid,
+  label,
+  cases: cases.filter((c) => c.data.principles.includes(pid)),
+}));
+
+const uninstantiated = principles.filter((p) => casesOf(p.data.id).length === 0);
+
+const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
+
+const roadmap = [
+  { id: '002', slug: '短链', stage: 'half', principle: '分片 / ID 生成', note: '支架渐撤第一步' },
+  { id: '003', slug: '订单超时关单', stage: 'half', principle: '异步 / 状态机', note: '与 001 交错' },
+  { id: '004', slug: '百万导出 OOM', stage: 'half', principle: '内存与流式', note: '换一类肌肉' },
+  { id: '005', slug: '5 公里订单', stage: 'half', principle: '地理索引', note: '索引选型' },
+  { id: '006', slug: 'QPS 突增 100 倍', stage: 'full', principle: '综合', note: '你全推，我当追问官' },
+];
+---
+
+<Base title="覆盖率">
+  <p class="kicker">03-engine · 双向索引</p>
+  <h1>覆盖率</h1>
+  <p class="lede">
+    这一页不是成绩单，是<strong>缺口地图</strong>。缺口才是下一步该做什么。
+  </p>
+
+  <div class="statusbar">
+    <div><b>{cases.length}</b><span>案例</span></div>
+    <div><b>{principles.length}</b><span>原理</span></div>
+    <div><b>{uninstantiated.length}</b><span>未被验证的原理</span></div>
+    <div><b>{dangling.length}</b><span>悬空引用</span></div>
+  </div>
+
+  <h2>原理 → 案例</h2>
+  <table>
+    <thead>
+      <tr><th>原理</th><th>被哪些案例实例化</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      {principles.map((p) => {
+        const used = casesOf(p.data.id);
+        return (
+          <tr>
+            <td><a href={`/principles/${p.data.id}`}>{p.data.label}</a></td>
+            <td>
+              {used.length
+                ? used.map((c, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={`/cases/${c.data.slug}`}>{c.data.id}</a>
+                    </>
+                  ))
+                : <span class="muted">—</span>}
+            </td>
+            <td>
+              {used.length
+                ? <span class="pill worked">已验证</span>
+                : <span class="pill full">缺口</span>}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+
+  <h2>手段级索引（收录在 02 手段—代价字典）</h2>
+  <table>
+    <thead>
+      <tr><th>手段</th><th>已实例化的案例</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      {subRows.map((r) => (
+        <tr>
+          <td>{r.label}</td>
+          <td>
+            {r.cases.length
+              ? r.cases.map((c, i) => <>{i > 0 && ' · '}<a href={`/cases/${c.data.slug}`}>{c.data.id}</a></>)
+              : <span class="muted">—</span>}
+          </td>
+          <td>
+            {r.cases.length
+              ? <span class="pill worked">已验证</span>
+              : <span class="pill full">缺口</span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {dangling.length > 0 && (
+    <>
+      <h2>悬空引用（案例引用了不存在的原理）</h2>
+      <ul>
+        {dangling.map(({ case: c, pid }) => (
+          <li><b>{c.id}</b> 引用了 <code>{pid}</code> — 去写这条原理。</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>案例 → 原理</h2>
+  <table>
+    <thead>
+      <tr><th>案例</th><th>阶段</th><th>引用原理</th><th>自测</th></tr>
+    </thead>
+    <tbody>
+      {cases.map((c) => (
+        <tr>
+          <td><a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a></td>
+          <td><span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span></td>
+          <td>{c.data.principles.length} 条</td>
+          <td><a href={`/cases/${c.data.slug}/quiz`}>自测</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>路线图（还没做）</h2>
+  <table>
+    <thead>
+      <tr><th>编号</th><th>案例</th><th>主线原理</th><th>阶段</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      {roadmap.map((r) => (
+        <tr>
+          <td class="mono">{r.id}</td>
+          <td>{r.slug}</td>
+          <td>{r.principle}</td>
+          <td><span class={`pill ${r.stage}`}>{stageLabel[r.stage]}</span></td>
+          <td class="muted small">{r.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>
+
+<style>
+.statusbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 26px 0 10px; }
+.statusbar div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.statusbar b { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+.statusbar span { font-size: 12.5px; color: var(--ink-3); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 16px 0 30px; }
+th { text-align: left; background: var(--paper-2); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+th, td { border: 1px solid var(--line); padding: 9px 12px; vertical-align: top; }
+.mono { font-family: var(--mono); }
+</style>

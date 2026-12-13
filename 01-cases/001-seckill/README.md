@@ -1,3 +1,14 @@
+---
+id: "001"
+slug: seckill
+title: 秒杀系统怎么设计
+angle: 极小的有效请求 + 极大的无效请求 + 不超卖红线
+group: 高并发
+stage: worked
+order: 1
+principles: [derivation, tradeoff, cache, async, shard, quota, lock]
+---
+
 # 001 · 秒杀系统怎么设计
 
 > **引用原理**：`01-五步推导法`、`02-手段代价字典`（缓存 / 异步 / 预计算 / 限流 / 锁）

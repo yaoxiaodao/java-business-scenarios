@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ReadMarker from '../../components/ReadMarker.vue';
+import { findQuestionFile } from '../../lib/caseFiles';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const allPrinciples = await getCollection('principles');
+const pmap = new Map(allPrinciples.map((p) => [p.data.id, p.data]));
+
+const allQuestionFiles = await getCollection('questions');
+const qEntry = findQuestionFile(entry.id, allQuestionFiles);
+
+const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
+---
+
+<Base title={d.title} description={d.angle}>
+  <article class="prose">
+    <p class="kicker">{d.id} · {d.group}</p>
+    <h1>{d.title}</h1>
+    <div class="row" style="margin-bottom:22px">
+      <span class={`pill ${d.stage}`}>{stageLabel[d.stage]}</span>
+      {d.principles.map((pid) => {
+        const p = pmap.get(pid);
+        return p
+          ? <a class="pill" href={`/principles/${pid}`}>{p.label}</a>
+          : <span class="pill">{pid}</span>;
+      })}
+    </div>
+
+    <Content />
+
+    <ReadMarker client:only="vue" slug={d.slug} />
+
+    {qEntry && (
+      <div class="quizcta">
+        <p class="kicker">下一步</p>
+        <h3 style="margin-top:0">合上这篇文章，做自测</h3>
+        <p class="small muted">
+          自测才是学习，阅读只是热身。答不出的题会自动进断点清单——那才是这次练习的产出。
+        </p>
+        <a class="btn" href={`/cases/${d.slug}/quiz`}>开始自测</a>
+      </div>
+    )}
+  </article>
+</Base>
+
+<style>
+.quizcta { background: var(--paper-2); border-radius: 12px; padding: 22px 24px; margin-top: 28px; }
+</style>

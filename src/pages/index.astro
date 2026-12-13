@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NextStep from '../components/NextStep.vue';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const caseRefs = cases.map((c) => ({
+  slug: c.data.slug,
+  title: c.data.title,
+  stage: c.data.stage,
+  order: c.data.order,
+}));
+
+const stageLabel: Record<string, string> = {
+  worked: '完整示范',
+  half: '半留白',
+  full: '全留白',
+};
+---
+
+<Base title="学习路径">
+  <p class="kicker">Java 业务场景 · 思维训练</p>
+  <h1>练的不是答案，是推导链</h1>
+  <p class="lede">
+    技术栈三年一换，推导法十年有效。这里每个案例都要求写清三件事：
+    <strong>把数字落纸</strong>、<strong>说出手段的代价</strong>、<strong>说清失效时退化成什么</strong>。
+  </p>
+
+  <section style="margin: 28px 0 40px;">
+    <NextStep client:only="vue" cases={caseRefs} />
+  </section>
+
+  <h2>学习路径（按认知规律排，不要跳步）</h2>
+  <ol class="steps">
+    <li>
+      <strong>阶段 0 · 精读一份完整示范</strong>
+      <p class="small muted">
+        范例效应：新手从"成品"学，比从抽象原理学快得多。先看一篇高水平推导长什么样，不要自己硬推。
+      </p>
+    </li>
+    <li>
+      <strong>阶段 1 · 立刻合上文件自测</strong>
+      <p class="small muted">
+        检索练习：读完马上答题，记忆强度是重读的 2–3 倍。答不出的自动进断点清单。
+      </p>
+    </li>
+    <li>
+      <strong>阶段 2 · 只补断点相关的原理</strong>
+      <p class="small muted">不再重读全文。断点清单是唯一的复习入口。</p>
+    </li>
+    <li>
+      <strong>阶段 3 · 半留白：你补 S4–S5</strong>
+      <p class="small muted">支架渐撤。从这里开始你从"消费答案"转到"生产答案"。</p>
+    </li>
+    <li>
+      <strong>阶段 4 · 全留白：你推，我只当面试官</strong>
+      <p class="small muted">撤掉全部支架，进入真实面试强度。</p>
+    </li>
+  </ol>
+
+  <h2>案例</h2>
+  <div class="grid two">
+    {cases.map((c) => (
+      <a class="card caselink" href={`/cases/${c.data.slug}`}>
+        <div class="row">
+          <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
+          <span class="muted small">{c.data.group}</span>
+        </div>
+        <h3>{c.data.id} · {c.data.title}</h3>
+        {c.data.angle && <p class="small muted">{c.data.angle}</p>}
+      </a>
+    ))}
+  </div>
+
+  <h2>为什么它不会变成一个死掉的笔记库</h2>
+  <p>
+    新内容不是往文件夹里塞 Markdown，而是走<strong>双向索引</strong>：每个案例登记它用到哪几条原理，
+    每条原理自动列出被哪些案例实例化。<a href="/coverage">覆盖率视图</a>显示的不是成绩单，而是<strong>缺口</strong>——
+    哪条原理还没有案例（你还没真懂）、哪个案例找不到原理支撑（原理层该补新条目）。
+  </p>
+</Base>
+
+<style>
+.caselink { border: 1px solid var(--line); color: inherit; transition: .15s; }
+.caselink:hover { border-color: var(--accent); transform: translateY(-1px); }
+.caselink h3 { margin: 10px 0 6px; }
+</style>

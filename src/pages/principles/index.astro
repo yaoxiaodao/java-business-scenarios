@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const principles = (await getCollection('principles')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const cases = await getCollection('cases');
+
+const usage = (pid: string) =>
+  cases.filter((c) => c.data.principles.includes(pid)).map((c) => c.data);
+---
+
+<Base title="原理">
+  <p class="kicker">00-principles</p>
+  <h1>原理层</h1>
+  <p class="lede">
+    这一层的目标是"几乎不变"。技术栈会换，但"每个手段都有代价""降级方向必须更保守"这类东西不会过期。
+  </p>
+
+  <div class="grid">
+    {principles.map((p) => (
+      <a class="card plink" href={`/principles/${p.data.id}`}>
+        <div class="row">
+          <span class="pill">#{p.data.order}</span>
+          <span class="muted small" style="margin-left:auto">
+            被 {usage(p.data.id).length} 个案例引用
+          </span>
+        </div>
+        <h3 style="margin:10px 0 6px">{p.data.label}</h3>
+        <p class="small muted">
+          {usage(p.data.id).length
+            ? usage(p.data.id).map((c) => `${c.id} ${c.title}`).join(' · ')
+            : '还没有案例实例化它 —— 说明这条原理还没被真正验证过。'}
+        </p>
+      </a>
+    ))}
+  </div>
+
+  <h2>待新增（缺口清单）</h2>
+  <p class="small muted">
+    出现在这里说明：某个案例的追问暴露了原理层缺一条，但文档还没写。缺口比收集更重要。
+  </p>
+  <ul class="small">
+    <li>03 · 容量估算实操（QPS / 存储 / 带宽三算）</li>
+    <li>04 · 请求六环拆解法（入口→校验→状态计算→持久化→旁路→出口）</li>
+    <li>05 · 状态机与幂等（订单 / 支付类场景通用）</li>
+    <li>06 · 索引选型（地理索引、位图、哈希）</li>
+  </ul>
+</Base>
+
+<style>
+.plink { border: 1px solid var(--line); color: inherit; }
+.plink:hover { border-color: var(--accent); }
+</style>

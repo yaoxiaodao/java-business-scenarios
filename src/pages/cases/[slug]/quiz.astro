@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import QuizRunner from '../../../components/QuizRunner.vue';
+import { parseQuestions } from '../../../lib/questions';
+import { findQuestionFile } from '../../../lib/caseFiles';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  const qs = await getCollection('questions');
+  return cases
+    .filter((entry) => findQuestionFile(entry.id, qs))
+    .map((entry) => ({
+      params: { slug: entry.data.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const qs = await getCollection('questions');
+const qEntry = findQuestionFile(entry.id, qs)!;
+const { Content: QBody } = await render(qEntry);
+const sections = parseQuestions(qEntry.body ?? '');
+---
+
+<Base title={`${entry.data.title} · 自测`}>
+  <p class="kicker">阶段 1 · 检索练习</p>
+  <h1>{entry.data.title} · 自测</h1>
+  <p class="lede small">
+    不要回看原文。答不出就点「卡住了」，它会被记进断点清单。全部答完再回去补。
+  </p>
+
+  <div style="margin: 26px 0 36px">
+    <QuizRunner client:only="vue" slug={entry.data.slug} title={entry.data.title} sections={sections} />
+  </div>
+
+  <details class="raw">
+    <summary>展开看评分标准与使用说明</summary>
+    <div class="prose">
+      <QBody />
+    </div>
+  </details>
+</Base>
+
+<style>
+.raw { border-top: 1px dashed var(--line); padding-top: 16px; }
+.raw summary { cursor: pointer; font-size: 14px; color: var(--ink-3); }
+.raw summary:hover { color: var(--accent); }
+</style>

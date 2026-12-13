@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
+const stageNote: Record<string, string> = {
+  worked: '照做，别改',
+  half: '只给 S1–S3，S4/S5 你来补',
+  full: '你全推，我当追问官',
+};
+---
+
+<Base title="案例">
+  <p class="kicker">01-cases</p>
+  <h1>案例库</h1>
+  <p class="lede">
+    每个案例的固定契约：S1 定性 → S2 定量 → S3 塌陷点 → S4 代价 → S5 失效剧本。
+    少一块，这篇就不算完成。
+  </p>
+
+  <ol class="caselist">
+    {cases.map((c) => (
+      <li>
+        <div class="row">
+          <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
+          <span class="muted small">{stageNote[c.data.stage]}</span>
+          <span class="muted small" style="margin-left:auto">{c.data.group}</span>
+        </div>
+        <h3><a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a></h3>
+        {c.data.angle && <p class="small muted">{c.data.angle}</p>}
+        <div class="row small" style="margin-top:10px">
+          <a href={`/cases/${c.data.slug}`}>精读</a>
+          <a href={`/cases/${c.data.slug}/quiz`}>自测</a>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+.caselist { list-style: none; padding: 0; }
+.caselist li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+.caselist h3 { margin: 10px 0 4px; }
+</style>
