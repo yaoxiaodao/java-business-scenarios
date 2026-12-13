@@ -33,12 +33,12 @@ const uninstantiated = principles.filter((p) => casesOf(p.data.id).length === 0)
 
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
-const roadmap = [
-  { id: '002', slug: '短链', stage: 'half', principle: '分片 / ID 生成', note: '支架渐撤第一步' },
-  { id: '003', slug: '订单超时关单', stage: 'half', principle: '异步 / 状态机', note: '与 001 交错' },
-  { id: '004', slug: '百万导出 OOM', stage: 'half', principle: '内存与流式', note: '换一类肌肉' },
-  { id: '005', slug: '5 公里订单', stage: 'half', principle: '地理索引', note: '索引选型' },
-  { id: '006', slug: 'QPS 突增 100 倍', stage: 'full', principle: '综合', note: '你全推，我当追问官' },
+const nextBatch = [
+  { name: '千万级实时聊天', why: '长连接 / 在线状态 / 消息不丢不乱序', diff: '与现有案例差异最大' },
+  { name: '接口被刷百万 QPS', why: '风控与防刷，比限流更深', diff: '已有 006 的 A 支可延伸' },
+  { name: '亿级 Redis key 统计', why: 'SCAN vs 位图 vs 离线分析', diff: '补 02 缓存手段' },
+  { name: '微博信息流', why: '推拉结合、大 V 扇出', diff: '读写放大模型' },
+  { name: '登录功能怎么设计', why: '简单题被问深：会话 / 单点 / 风控', diff: '检验"小场景也能深挖"' },
 ];
 ---
 
@@ -140,19 +140,17 @@ const roadmap = [
     </tbody>
   </table>
 
-  <h2>路线图（还没做）</h2>
+  <h2>下一批候选（还没写）</h2>
   <table>
     <thead>
-      <tr><th>编号</th><th>案例</th><th>主线原理</th><th>阶段</th><th>备注</th></tr>
+      <tr><th>场景</th><th>训练点</th><th>为什么选它</th></tr>
     </thead>
     <tbody>
-      {roadmap.map((r) => (
+      {nextBatch.map((r) => (
         <tr>
-          <td class="mono">{r.id}</td>
-          <td>{r.slug}</td>
-          <td>{r.principle}</td>
-          <td><span class={`pill ${r.stage}`}>{stageLabel[r.stage]}</span></td>
-          <td class="muted small">{r.note}</td>
+          <td>{r.name}</td>
+          <td class="small">{r.why}</td>
+          <td class="muted small">{r.diff}</td>
         </tr>
       ))}
     </tbody>
