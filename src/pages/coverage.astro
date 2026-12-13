@@ -34,11 +34,12 @@ const uninstantiated = principles.filter((p) => casesOf(p.data.id).length === 0)
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: '千万级实时聊天', why: '长连接 / 在线状态 / 消息不丢不乱序', diff: '与现有案例差异最大' },
-  { name: '接口被刷百万 QPS', why: '风控与防刷，比限流更深', diff: '已有 006 的 A 支可延伸' },
-  { name: '亿级 Redis key 统计', why: 'SCAN vs 位图 vs 离线分析', diff: '补 02 缓存手段' },
-  { name: '微博信息流', why: '推拉结合、大 V 扇出', diff: '读写放大模型' },
-  { name: '登录功能怎么设计', why: '简单题被问深：会话 / 单点 / 风控', diff: '检验"小场景也能深挖"' },
+  { name: '分布式事务 / 最终一致', why: '跨服务扣款、跨库转账', diff: '已有案例都回避了跨服务写' },
+  { name: '分布式 ID 生成器', why: '号段、雪花、时钟回拨', diff: '002 只用了一小部分' },
+  { name: '搜索系统（ES 近实时索引）', why: '倒排、近实时刷新、深分页', diff: '全新一类：检索而非事务' },
+  { name: '数据同步 / CDC 到数仓', why: 'binlog 订阅、幂等写入、顺序', diff: '批流结合' },
+  { name: '多租户 SaaS 隔离', why: '数据隔离、噪声邻居、按量计费', diff: '非性能维度的隔离' },
+  { name: '定时任务调度平台', why: '分片执行、防重复触发、失败重试', diff: '把 003 的触发器做成平台' },
 ];
 ---
 
