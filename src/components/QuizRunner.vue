@@ -18,7 +18,7 @@ const all = computed(() =>
       letter: s.letter,
       label: s.label,
       qid: `${s.letter}${i + 1}`,
-      text,
+      text: text.replace(/`/g, ''),
     })),
   ),
 );

@@ -40,13 +40,16 @@ export function parseQuestions(md: string): QuizSection[] {
   return sections.filter((s) => s.items.length > 0);
 }
 
+/** 题目正文来自 Markdown，去掉行内代码记号让纯文本更好读 */
+const plain = (t: string): string => t.replace(/`/g, '');
+
 export function flattenQuestions(sections: QuizSection[]): QuizItem[] {
   return sections.flatMap((s) =>
     s.items.map((text, i) => ({
       letter: s.letter,
       label: s.label,
       qid: `${s.letter}${i + 1}`,
-      text,
+      text: plain(text),
     })),
   );
 }

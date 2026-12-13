@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { getBreakpoints, getProgress } from '../lib/store';
 
-interface CaseRef { slug: string; title: string; stage: 'worked' | 'half' | 'full'; order: number }
+interface CaseRef { id: string; slug: string; title: string; stage: 'worked' | 'half' | 'full'; order: number }
 const props = defineProps<{ cases: CaseRef[] }>();
 
 interface Action { label: string; href: string; why: string; kind: 'go' | 'read' | 'quiz' }
@@ -37,7 +37,7 @@ const next = computed<Action | null>(() => {
   const unread = ordered.value.find((c) => !readSlugs.value.includes(c.slug));
   if (unread) {
     return {
-      label: `精读 ${unread.slug} · ${unread.title}`,
+      label: `精读 ${unread.id} ${unread.title}`,
       href: `/cases/${unread.slug}`,
       why: unread.stage === 'worked'
         ? '完整示范：先建立"高水平回答长什么样"的心理模型，别跳。'
@@ -48,14 +48,14 @@ const next = computed<Action | null>(() => {
   const unquizzed = ordered.value.find((c) => !quizzedSlugs.value.includes(c.slug));
   if (unquizzed) {
     return {
-      label: `自测 ${unquizzed.slug} · ${unquizzed.title}`,
+      label: `自测 ${unquizzed.id} ${unquizzed.title}`,
       href: `/cases/${unquizzed.slug}/quiz`,
       why: '读完立刻自测，比重读有效 2–3 倍。答不出的会自动进断点清单。',
       kind: 'quiz',
     };
   }
   return {
-    label: first ? `重测 ${first.slug}，或补新案例` : '补新案例',
+    label: first ? `重测 ${first.id}，或补新案例` : '补新案例',
     href: first ? `/cases/${first.slug}/quiz` : '/coverage',
     why: '本轮已全部走完。看覆盖率视图，找还没被案例实例化的原理。',
     kind: 'go',

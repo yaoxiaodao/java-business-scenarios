@@ -5,6 +5,7 @@ import NextStep from '../components/NextStep.vue';
 
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 const caseRefs = cases.map((c) => ({
+  id: c.data.id,
   slug: c.data.slug,
   title: c.data.title,
   stage: c.data.stage,

@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+
+interface TocItem { depth: number; slug: string; text: string }
+interface Props {
+  toc?: TocItem[];
+  kind?: 'case' | 'principle' | 'other';
+}
+const { toc = [], kind = 'other' } = Astro.props;
+
+const path = Astro.url.pathname;
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = [...new Set(cases.map((c) => c.data.group))];
+const groupOf = (g: string) => cases.filter((c) => c.data.group === g);
+
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => norm(path) === norm(href);
+const tocItems = toc.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<aside class="sidebar" id="sidebar">
+  {tocItems.length > 0 && (
+    <>
+      <p class="sb-label">本文目录</p>
+      <nav class="toc">
+        {tocItems.map((h) => (
+          <a href={`#${h.slug}`} class={h.depth === 3 ? 'd3' : ''}>{h.text}</a>
+        ))}
+      </nav>
+    </>
+  )}
+
+  <p class="sb-label">学习</p>
+  <a class="sb-link" href="/" aria-current={isCurrent('/') ? 'page' : undefined}>学习路径</a>
+  <a class="sb-link" href="/breakpoints" aria-current={isCurrent('/breakpoints') ? 'page' : undefined}>断点清单</a>
+  <a class="sb-link" href="/coverage" aria-current={isCurrent('/coverage') ? 'page' : undefined}>覆盖率</a>
+
+  <p class="sb-label">案例</p>
+  <a class="sb-link" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>全部案例</a>
+  {groups.map((g) => (
+    <details class="sb-group" open>
+      <summary><span class="sb-link">{g}</span></summary>
+      <div class="sb-sub">
+        {groupOf(g).map((c) => (
+          <a
+            class="sb-link"
+            href={`/cases/${c.data.slug}`}
+            aria-current={isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`) ? 'page' : undefined}
+          >
+            <span class="sb-id">{c.data.id}</span>{c.data.title}
+          </a>
+        ))}
+      </div>
+    </details>
+  ))}
+
+  <p class="sb-label">原理</p>
+  {principles.map((p) => (
+    <a
+      class="sb-link"
+      href={`/principles/${p.data.id}`}
+      aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}
+    >
+      <span class="sb-id">#{p.data.order}</span>{p.data.label}
+    </a>
+  ))}
+  {kind === 'principle' && <a class="sb-link" href="/principles">全部原理</a>}
+</aside>
+<div class="backdrop" id="backdrop"></div>

@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 
 const cases = await getCollection('cases');
 const related = cases
@@ -19,9 +19,9 @@ const related = cases
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title={entry.data.label}>
+<Base title={entry.data.label} toc={headings} kind="principle">
+  <p class="kicker">原理 #{entry.data.order}</p>
   <div class="prose">
-    <p class="kicker">原理 #{entry.data.order}</p>
     <Content />
   </div>
 

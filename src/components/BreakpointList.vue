@@ -76,8 +76,9 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
     <ul class="bps">
       <li v-for="b in shown" :key="b.id" :class="b.status">
         <div class="line1">
-          <span class="qid">{{ b.slug }} · {{ b.qid }}</span>
+          <span class="qid">{{ b.qid }}</span>
           <span class="label">{{ b.label }}</span>
+          <span class="case">{{ b.caseTitle }}</span>
           <span class="time">{{ fmt(b.createdAt) }}</span>
         </div>
         <p class="text">{{ b.text }}</p>
@@ -109,6 +110,7 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
 .line1 { display: flex; gap: 10px; align-items: center; font-size: 12px; }
 .qid { font-family: var(--mono); color: var(--accent); }
 .label { color: var(--ink-3); }
+.case { color: var(--ink-3); border-left: 1px solid var(--line); padding-left: 10px; }
 .time { margin-left: auto; color: var(--ink-3); font-family: var(--mono); font-size: 11.5px; }
 .text { font-size: 14.5px; margin: 8px 0 10px; }
 .ops { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

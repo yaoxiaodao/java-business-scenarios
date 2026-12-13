@@ -1,18 +1,32 @@
 ---
 import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
 
-interface Props { title: string; description?: string; }
-const { title, description = 'Java 业务场景思维训练库' } = Astro.props;
+interface TocItem { depth: number; slug: string; text: string }
+interface Props {
+  title: string;
+  description?: string;
+  toc?: TocItem[];
+  kind?: 'case' | 'principle' | 'other';
+  width?: 'normal' | 'wide' | 'fluid';
+}
+const {
+  title,
+  description = 'Java 业务场景思维训练库',
+  toc,
+  kind = 'other',
+  width = 'normal',
+} = Astro.props;
+
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: '学习路径' },
   { href: '/cases', label: '案例' },
   { href: '/principles', label: '原理' },
-  { href: '/breakpoints', label: '断点清单' },
+  { href: '/breakpoints', label: '断点' },
   { href: '/coverage', label: '覆盖率' },
 ];
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -21,24 +35,101 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · 业务场景思维训练</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b0451f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='serif' fill='%23faf8f4' text-anchor='middle'%3E业%3C/text%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4380f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='serif' fill='%23fbf6ed' text-anchor='middle'%3E业%3C/text%3E%3C/svg%3E"
+    />
   </head>
   <body>
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href="/">业务场景 <b>·</b> 思维训练</a>
-        <nav>
-          {nav.map((n) => (
-            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
-          ))}
-        </nav>
-      </div>
+    <header class="topbar">
+      <button class="icon-btn" id="drawerBtn" aria-label="切换目录" title="切换目录">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M2 4h12M2 8h12M2 12h12" />
+        </svg>
+      </button>
+      <a class="brand" href="/">业务场景 <b>·</b> 思维训练</a>
+      <nav class="main-nav">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
     </header>
-    <main class="wrap">
-      <slot />
-    </main>
-    <footer class="wrap">
-      内容即源码：新增 <code>01-cases/&lt;编号&gt;-&lt;slug&gt;/README.md</code> 即自动出现在本站在内。
-    </footer>
+    <div class="readbar" id="readbar"></div>
+
+    <div class="body">
+      <Sidebar toc={toc} kind={kind} />
+      <main class="content">
+        <div class={`content-inner ${width === 'normal' ? '' : width}`}>
+          <slot />
+          <footer class="pagefoot">
+            内容即源码：新增 <code>01-cases/&lt;编号&gt;-&lt;slug&gt;/README.md</code> 即自动出现在本站。
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const html = document.documentElement;
+        const KEY = 'jbs:sidebar';
+        const mq = window.matchMedia('(max-width: 1100px)');
+
+        // 记住桌面端的折叠状态
+        if (!mq.matches && localStorage.getItem(KEY) === 'collapsed') html.classList.add('sb-collapsed');
+
+        const btn = document.getElementById('drawerBtn');
+        const backdrop = document.getElementById('backdrop');
+        const closeDrawer = () => html.classList.remove('drawer-open');
+
+        btn?.addEventListener('click', () => {
+          if (mq.matches) {
+            html.classList.toggle('drawer-open');
+          } else {
+            html.classList.toggle('sb-collapsed');
+            localStorage.setItem(KEY, html.classList.contains('sb-collapsed') ? 'collapsed' : 'open');
+          }
+        });
+        backdrop?.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeDrawer();
+          if (e.key === '\\' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) {
+            e.preventDefault();
+            btn?.click();
+          }
+        });
+        mq.addEventListener('change', () => { closeDrawer(); html.classList.remove('sb-collapsed'); });
+        // 移动端点完导航自动收起
+        document.querySelectorAll('.sidebar a').forEach((a) => a.addEventListener('click', () => mq.matches && closeDrawer()));
+
+        // 阅读进度条
+        const bar = document.getElementById('readbar');
+        const onScroll = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 目录高亮（滚动跟随）
+        const links = [...document.querySelectorAll('.toc a')];
+        if (links.length) {
+          const heads = links
+            .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+            .filter((x) => x.el);
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (!en.isIntersecting) return;
+                links.forEach((l) => l.classList.remove('active'));
+                const hit = heads.find((h) => h.el === en.target);
+                hit?.a.classList.add('active');
+              });
+            },
+            { rootMargin: '-80px 0px -68% 0px', threshold: 0 },
+          );
+          heads.forEach((h) => io.observe(h.el));
+        }
+      })();
+    </script>
   </body>
 </html>
