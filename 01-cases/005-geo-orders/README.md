@@ -6,7 +6,7 @@ angle: 距离不是算出来的，是先用索引筛出来的
 group: 存储与索引
 stage: half
 order: 5
-principles: [derivation, tradeoff, index, cache, shard]
+principles: [derivation, tradeoff, indexing, cache, shard]
 ---
 
 # 005 · 查离外卖员 5 公里的订单
