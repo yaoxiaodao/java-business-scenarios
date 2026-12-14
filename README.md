@@ -8,7 +8,19 @@
 ```bash
 npm install && npm run dev    # http://localhost:4321
 npm run build                 # 静态产物到 dist/
+
+npm run check                 # 内容契约校验（frontmatter/题数/原理引用/链接/必备段落）
+npm run linkcheck             # 只校验内部链接
+npm run verify                # check + linkcheck + build（推送前必跑）
 ```
+
+**推送前自动检查**：仓库已内含 `.githooks/pre-push`，启用方式一次即可：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+**交叉引用写法**：正文里直接写「同 001」「见 026」「原理 16」，然后跑 `npm run linkify` 自动转成链接（幂等，跳过标题与代码块）。
 
 ---
 

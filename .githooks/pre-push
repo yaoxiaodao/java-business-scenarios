@@ -1,0 +1,9 @@
+#!/bin/sh
+# 推送前跑内容校验 + 构建：把"契约破坏"拦在本地，而不是等线上页面缺内容。
+# 启用：git config core.hooksPath .githooks
+set -e
+echo "▶ 内容校验…"
+node scripts/check-content.mjs
+echo "▶ 构建检查…"
+npm run build >/dev/null
+echo "✓ 推送前检查通过"

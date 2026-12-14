@@ -1,0 +1,25 @@
+name: verify
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci || npm install
+      - name: 内容契约校验
+        run: node scripts/check-content.mjs --strict
+      - name: 内部链接校验
+        run: node scripts/linkify.mjs --check
+      - name: 构建
+        run: npm run build

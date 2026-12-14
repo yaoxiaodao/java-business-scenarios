@@ -8,8 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "linkify": "node scripts/linkify.mjs",
+    "linkcheck": "node scripts/linkify.mjs --check",
     "check": "node scripts/check-content.mjs",
-    "verify": "npm run check && npm run build"
+    "verify": "npm run check && npm run linkcheck && npm run build"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
