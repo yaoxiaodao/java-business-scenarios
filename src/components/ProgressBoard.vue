@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { getBreakpoints, getProgress, type Breakpoint } from '../lib/store';
+import { dueBreakpoints, getBreakpoints, getProgress, type Breakpoint } from '../lib/store';
 
 interface Item {
   id: string;
@@ -28,6 +28,7 @@ onMounted(() => {
 });
 
 const openBps = computed(() => bps.value.filter((b) => b.status === 'open'));
+const due = computed(() => dueBreakpoints());
 
 function stat(filterFn: (i: Item) => boolean) {
   const list = props.items.filter(filterFn);
@@ -65,6 +66,7 @@ const bpGroups = computed(() => {
 });
 
 const nextHref = computed(() => {
+  if (due.value.length) return '/breakpoints';
   if (openBps.value.length) return '/breakpoints';
   const unread = props.items.find((i) => !readSlugs.value.includes(i.slug));
   if (unread) return `/cases/${unread.slug}`;
@@ -79,19 +81,22 @@ const nextHref = computed(() => {
     <div class="stats">
       <div><b>{{ overall.read }}</b><span>已精读 / {{ overall.total }}</span></div>
       <div><b>{{ overall.quiz }}</b><span>已自测 / {{ overall.total }}</span></div>
-      <div><b class="warn">{{ openBps.length }}</b><span>未清断点</span></div>
+      <div><b class="warn">{{ due.length }}</b><span>今天该复习</span></div>
+      <div><b>{{ openBps.length }}</b><span>未清断点</span></div>
       <div><b>{{ bps.length - openBps.length }}</b><span>已清断点</span></div>
     </div>
 
     <div class="hero">
       <p class="kicker">下一步只做这一件</p>
       <a class="heroLink" :href="nextHref">
-        {{ openBps.length ? `先清 ${openBps.length} 个断点` : '继续未读的案例' }}
+        {{ due.length ? `先复习今天到期的 ${due.length} 题` : openBps.length ? `先清 ${openBps.length} 个断点` : '继续未读的案例' }}
       </a>
       <p class="heroWhy">
-        {{ openBps.length
-          ? '断点是唯一复习入口。别开新案例，先把这几十道口述出来。'
-          : '按类型交错推进：设计题 → 排查题 → 陷阱题 → 建模题。' }}
+        {{ due.length
+          ? '间隔重复：到期就复习，成功则间隔拉长（1→3→7→15 天）。过期不练，之前的投入会衰减。'
+          : openBps.length
+            ? '断点是唯一复习入口。别开新案例，先把这几十道口述出来。'
+            : '按类型交错推进：设计题 → 排查题 → 陷阱题 → 建模题。' }}
       </p>
     </div>
 
@@ -116,6 +121,18 @@ const nextHref = computed(() => {
         <div class="track"><span :style="{ width: g.s.pct + '%' }" /></div>
       </div>
     </div>
+
+    <h2>今天该复习</h2>
+    <p v-if="!due.length" class="empty">今天没有到期的断点。系统会在 1 / 3 / 7 / 15 / 30 / 60 天后提醒你。</p>
+    <ul v-else class="due">
+      <li v-for="b in due" :key="b.id">
+        <span class="qid">{{ b.qid }}</span>
+        <span class="qtext">{{ b.text }}</span>
+        <a v-if="b.answerHref" class="fix" :href="b.answerHref">去补：{{ b.answerLabel }}</a>
+        <a v-else class="fix" :href="`/cases/${b.slug}`">回读原文</a>
+      </li>
+    </ul>
+    <p v-if="due.length" class="small"><a href="/breakpoints">进入复习模式 →</a></p>
 
     <h2>未清断点（按案例）</h2>
     <p v-if="!bpGroups.length" class="empty">
@@ -159,6 +176,8 @@ const nextHref = computed(() => {
 .track span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
 
 .empty { color: var(--ink-3); font-size: 14px; background: var(--paper-2); padding: 16px 18px; border-radius: 10px; }
+.due { list-style: none; padding: 0; margin: 10px 0 6px; }
+.due li { font-size: 13.5px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .bpgroup { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 14px 18px; margin-bottom: 12px; }
 .bpTitle { font-family: var(--serif); font-size: 15px; color: var(--ink); border: 0; }
 .bpTitle:hover { color: var(--accent); }

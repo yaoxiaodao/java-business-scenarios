@@ -8,7 +8,8 @@ import BreakpointList from '../components/BreakpointList.vue';
   <h1>断点清单</h1>
   <p class="lede">
     这里只记"我说不出来"的点。<strong>复习的唯一入口就是这一页</strong>——不是从头重读案例。
-    数据存在你自己的浏览器本地，可导出 JSON 备份。
+    每题按<strong>间隔重复</strong>排期（1 / 3 / 7 / 15 / 30 / 60 天），到期才会出现在「今天该复习」。
+    数据存在浏览器本地，可导出 Markdown / JSON。
   </p>
 
   <div style="margin-top:26px">
@@ -16,10 +17,11 @@ import BreakpointList from '../components/BreakpointList.vue';
   </div>
 
   <div class="rules">
-    <h3>三条使用规则</h3>
+    <h3>四条使用规则</h3>
     <ol class="small">
       <li>断点只能由"一次具体追问"触发，不能写"秒杀没搞懂"这种空话。</li>
-      <li>只有能<strong>完整口述并答出追问</strong>，才能标记已清。</li>
+      <li>只有能<strong>完整口述并答出追问</strong>，才能点「想起来了」。</li>
+      <li>「还是不行」会把间隔重置为 1 天——这是重新学习，不是失败记录。</li>
       <li>同一个断点出现 3 次以上 → 不是记忆问题，是原理层缺一条，去<a href="/coverage">覆盖率</a>登记缺口。</li>
     </ol>
   </div>

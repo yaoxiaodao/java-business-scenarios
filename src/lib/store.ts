@@ -11,6 +11,37 @@ export interface Breakpoint {
   answerLabel?: string;
   status: 'open' | 'fixed';
   createdAt: number;
+  /** 间隔重复：已复习次数（决定下次间隔） */
+  reviewCount: number;
+  /** 下一次该复习的时间戳；缺失=老数据，视为立即到期 */
+  nextReviewAt?: number;
+  lastReviewedAt?: number;
+}
+
+/**
+ * 间隔重复的间隔（天）。
+ * 依据：遗忘曲线 + 检索练习——第一次间隔要短（1 天），
+ * 每次成功回忆后拉长，连续失败则回到 1 天（重新学习）。
+ */
+export const REVIEW_STEPS = [1, 3, 7, 15, 30, 60];
+const DAY = 86_400_000;
+
+export function stepDays(reviewCount: number): number {
+  return REVIEW_STEPS[Math.min(Math.max(reviewCount, 0), REVIEW_STEPS.length - 1)];
+}
+
+export function nextReviewFrom(reviewCount: number, from = Date.now()): number {
+  return from + stepDays(reviewCount) * DAY;
+}
+
+/** 到期待复习：未清 + 已到期（老数据没有 nextReviewAt 时按 createdAt 判定，视为立即到期） */
+export function isDue(b: Breakpoint, now = Date.now()): boolean {
+  if (b.status !== 'open') return false;
+  return (b.nextReviewAt ?? b.createdAt) <= now;
+}
+
+export function daysUntil(ts: number, now = Date.now()): number {
+  return Math.ceil((ts - now) / DAY);
 }
 
 export interface CaseProgress {
@@ -42,7 +73,12 @@ function write(key: string, value: unknown): void {
 
 /* ---------------- 断点 ---------------- */
 
-export const getBreakpoints = (): Breakpoint[] => read<Breakpoint[]>(BP_KEY, []);
+/** 读出来时补齐旧数据字段，保证 UI 不会因为 undefined 出错 */
+export const getBreakpoints = (): Breakpoint[] =>
+  read<Breakpoint[]>(BP_KEY, []).map((b) => ({
+    ...b,
+    reviewCount: b.reviewCount ?? 0,
+  }));
 
 export function addBreakpoint(
   bp: Omit<Breakpoint, 'id' | 'status' | 'createdAt'>,
@@ -50,7 +86,15 @@ export function addBreakpoint(
   const all = getBreakpoints();
   const dup = all.some((x) => x.slug === bp.slug && x.qid === bp.qid && x.status === 'open');
   if (dup) return false;
-  all.unshift({ ...bp, id: uid(), status: 'open', createdAt: Date.now() });
+  const now = Date.now();
+  all.unshift({
+    ...bp,
+    id: uid(),
+    status: 'open',
+    createdAt: now,
+    reviewCount: 0,
+    nextReviewAt: nextReviewFrom(0, now), // 明天第一次复习
+  });
   write(BP_KEY, all);
   return true;
 }
@@ -61,6 +105,49 @@ export function setBreakpointStatus(id: string, status: Breakpoint['status']): v
 
 export function removeBreakpoint(id: string): void {
   write(BP_KEY, getBreakpoints().filter((b) => b.id !== id));
+}
+
+/**
+ * 复习一次的结果：
+ *  - 想起来了 → reviewCount+1，间隔按阶梯拉长
+ *  - 还是不行 → reviewCount 归零，明天再来（重新学习）
+ */
+export function reviewBreakpoint(id: string, remembered: boolean): void {
+  const now = Date.now();
+  write(
+    BP_KEY,
+    getBreakpoints().map((b) => {
+      if (b.id !== id) return b;
+      const count = remembered ? (b.reviewCount ?? 0) + 1 : 0;
+      return {
+        ...b,
+        reviewCount: count,
+        lastReviewedAt: now,
+        nextReviewAt: nextReviewFrom(count, now),
+      };
+    }),
+  );
+}
+
+/** 主动推迟一天（"今天状态不好"），不计成功也不重置 */
+export function snoozeBreakpoint(id: string): void {
+  const now = Date.now();
+  write(
+    BP_KEY,
+    getBreakpoints().map((b) =>
+      b.id === id ? { ...b, nextReviewAt: now + DAY } : b,
+    ),
+  );
+}
+
+export function dueBreakpoints(now = Date.now()): Breakpoint[] {
+  return getBreakpoints()
+    .filter((b) => isDue(b, now))
+    .sort((a, b) => (a.nextReviewAt ?? a.createdAt) - (b.nextReviewAt ?? b.createdAt));
+}
+
+export function dueCount(now = Date.now()): number {
+  return dueBreakpoints(now).length;
 }
 
 export function openCount(): number {
