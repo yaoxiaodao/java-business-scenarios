@@ -6,6 +6,9 @@ export interface Breakpoint {
   label: string;
   qid: string;
   text: string;
+  /** 答案所在章节锚点（自动推导，可能缺省） */
+  answerHref?: string;
+  answerLabel?: string;
   status: 'open' | 'fixed';
   createdAt: number;
 }
@@ -64,6 +67,24 @@ export function openCount(): number {
   return getBreakpoints().filter((b) => b.status === 'open').length;
 }
 
+/** 导出为 Markdown，方便贴进笔记/复习清单 */
+export function exportMarkdown(): string {
+  const all = getBreakpoints();
+  const open = all.filter((b) => b.status === 'open');
+  const lines: string[] = ['# 断点清单', '', `未清 ${open.length} / 共 ${all.length}`, ''];
+  for (const b of open) {
+    lines.push(`- [ ] **${b.qid}** ${b.text}`);
+    lines.push(`  - 出处：${b.caseTitle} · ${b.label}`);
+    if (b.answerHref) lines.push(`  - 去补：${b.answerHref}`);
+  }
+  const fixed = all.filter((b) => b.status === 'fixed');
+  if (fixed.length) {
+    lines.push('', '## 已清', '');
+    for (const b of fixed) lines.push(`- [x] **${b.qid}** ${b.text}`);
+  }
+  return lines.join('\n');
+}
+
 export function exportBreakpoints(): string {
   return JSON.stringify(getBreakpoints(), null, 2);
 }
@@ -81,6 +102,8 @@ export function importBreakpoints(json: string): number {
       label: b.label ?? '',
       qid: b.qid ?? '?',
       text: b.text,
+      answerHref: typeof b.answerHref === 'string' ? b.answerHref : undefined,
+      answerLabel: typeof b.answerLabel === 'string' ? b.answerLabel : undefined,
       status: b.status === 'fixed' ? 'fixed' : 'open',
       createdAt: typeof b.createdAt === 'number' ? b.createdAt : Date.now(),
     }));

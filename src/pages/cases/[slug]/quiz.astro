@@ -3,7 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import QuizRunner from '../../../components/QuizRunner.vue';
 import { parseQuestions } from '../../../lib/questions';
-import { findQuestionFile } from '../../../lib/caseFiles';
+import { findQuestionFile, typeOf } from '../../../lib/caseFiles';
+import { buildAnswerMap } from '../../../lib/answers';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
@@ -21,6 +22,10 @@ const qs = await getCollection('questions');
 const qEntry = findQuestionFile(entry.id, qs)!;
 const { Content: QBody } = await render(qEntry);
 const sections = parseQuestions(qEntry.body ?? '');
+
+// 答案闭环：按「题组」自动映射到案例正文的对应章节
+const { headings } = await render(entry);
+const answerMap = buildAnswerMap(typeOf(entry.id), entry.data.slug, headings);
 ---
 
 <Base title={`${entry.data.title} · 自测`}>
@@ -31,7 +36,13 @@ const sections = parseQuestions(qEntry.body ?? '');
   </p>
 
   <div style="margin: 26px 0 36px">
-    <QuizRunner client:only="vue" slug={entry.data.slug} title={entry.data.title} sections={sections} />
+    <QuizRunner
+      client:only="vue"
+      slug={entry.data.slug}
+      title={entry.data.title}
+      sections={sections}
+      answerMap={answerMap}
+    />
   </div>
 
   <details class="raw">

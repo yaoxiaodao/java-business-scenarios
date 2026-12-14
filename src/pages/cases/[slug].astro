@@ -23,6 +23,11 @@ const allPrinciples = await getCollection('principles');
 const pmap = new Map(allPrinciples.map((p) => [p.data.id, p.data]));
 const labelOf = (pid: string) => pmap.get(pid)?.label ?? SUB_PRINCIPLES[pid] ?? pid;
 
+const ordered = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const pos = ordered.findIndex((c) => c.data.slug === d.slug);
+const prev = pos > 0 ? ordered[pos - 1].data : null;
+const next = pos >= 0 && pos < ordered.length - 1 ? ordered[pos + 1].data : null;
+
 const allQuestionFiles = await getCollection('questions');
 const qEntry = findQuestionFile(entry.id, allQuestionFiles);
 
@@ -52,6 +57,21 @@ const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
 
     <ReadMarker client:only="vue" slug={d.slug} />
 
+    <nav class="pager">
+      {prev ? (
+        <a class="pitem" href={`/cases/${prev.slug}`}>
+          <span class="pdir">← 上一篇</span>
+          <span class="ptitle">{prev.id} · {prev.title}</span>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a class="pitem right" href={`/cases/${next.slug}`}>
+          <span class="pdir">下一篇 →</span>
+          <span class="ptitle">{next.id} · {next.title}</span>
+        </a>
+      ) : <span />}
+    </nav>
+
     {qEntry && (
       <div class="quizcta">
         <p class="kicker">下一步</p>
@@ -65,5 +85,16 @@ const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
 </Base>
 
 <style>
+.pager { display: flex; gap: 12px; justify-content: space-between; margin-top: 26px; }
+.pitem {
+  flex: 1; border: 1px solid var(--line); border-radius: 11px; padding: 12px 16px;
+  background: #fff; color: var(--ink); display: flex; flex-direction: column; gap: 3px;
+  max-width: 48%;
+}
+.pitem:hover { border-color: var(--accent); }
+.pitem.right { margin-left: auto; text-align: right; align-items: flex-end; }
+.pdir { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.ptitle { font-family: var(--serif); font-size: 14.5px; }
+@media (max-width: 640px) { .pitem { max-width: 100%; } .pager { flex-direction: column; } }
 .quizcta { background: var(--paper-2); border-radius: 12px; padding: 22px 24px; margin-top: 28px; }
 </style>

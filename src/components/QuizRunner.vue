@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { QuizSection } from '../lib/questions';
+import type { AnswerRef } from '../lib/answers';
 import { addBreakpoint, saveQuizResult } from '../lib/store';
 
-const props = defineProps<{ slug: string; title: string; sections: QuizSection[] }>();
+const props = defineProps<{
+  slug: string;
+  title: string;
+  sections: QuizSection[];
+  answerMap: Record<string, AnswerRef>;
+}>();
 
 type Answer = 'ok' | 'stuck';
 
@@ -11,6 +17,9 @@ const filter = ref<'ALL' | string>('ALL');
 const idx = ref(0);
 const answers = ref<Record<string, Answer>>({});
 const savedNotice = ref('');
+const seconds = ref(30);
+const running = ref(false);
+let timer: number | undefined;
 
 const all = computed(() =>
   props.sections.flatMap((s) =>
@@ -36,19 +45,53 @@ const pct = computed(() => (total.value === 0 ? 0 : Math.round((idx.value / tota
 const currentSection = computed(() =>
   props.sections.find((s) => s.letter === current.value?.letter),
 );
+const currentAnswer = computed(() =>
+  current.value ? props.answerMap[current.value.letter] : undefined,
+);
+const lastAnswer = computed(() => {
+  const q = items.value[idx.value - 1];
+  return q ? props.answerMap[q.letter] : undefined;
+});
+
+function stopTimer() {
+  if (timer) window.clearInterval(timer);
+  timer = undefined;
+  running.value = false;
+}
+
+function startTimer() {
+  stopTimer();
+  seconds.value = 30;
+  running.value = true;
+  timer = window.setInterval(() => {
+    seconds.value -= 1;
+    if (seconds.value <= 0) stopTimer();
+  }, 1000);
+}
+
+watch(idx, () => {
+  stopTimer();
+  seconds.value = 30;
+});
 
 watch(filter, () => {
   idx.value = 0;
   answers.value = {};
   savedNotice.value = '';
+  stopTimer();
 });
+
+onMounted(() => stopTimer());
+onUnmounted(() => stopTimer());
 
 function answer(v: Answer) {
   const q = current.value;
   if (!q) return;
   answers.value = { ...answers.value, [q.qid]: v };
+  stopTimer();
 
   if (v === 'stuck') {
+    const ref0 = props.answerMap[q.letter];
     addBreakpoint({
       slug: props.slug,
       caseTitle: props.title,
@@ -56,6 +99,8 @@ function answer(v: Answer) {
       label: q.label,
       qid: q.qid,
       text: q.text,
+      answerHref: ref0?.href,
+      answerLabel: ref0?.label,
     });
     savedNotice.value = `已记入断点清单：${q.qid}`;
   } else {
@@ -75,6 +120,8 @@ function restart() {
   idx.value = 0;
   answers.value = {};
   savedNotice.value = '';
+  stopTimer();
+  seconds.value = 30;
 }
 </script>
 
@@ -104,14 +151,26 @@ function restart() {
         <span class="qcount">{{ idx + 1 }} / {{ total }}</span>
       </div>
       <p class="qtext">{{ current.text }}</p>
-      <p class="hint">
-        合上原文，先口述 30 秒再点。答不出就点「卡住了」——它会被写进断点清单，这才是这次练习的产出。
-      </p>
+
+      <div class="hintrow">
+        <button class="timerbtn" :class="{ run: running, zero: seconds === 0 }" @click="startTimer">
+          <template v-if="running">⏱ {{ seconds }}s</template>
+          <template v-else-if="seconds === 0">⏱ 时间到</template>
+          <template v-else>⏱ 开始 30 秒口述</template>
+        </button>
+        <span class="hint">答不出就点「卡住了」——它会连同「答案在哪一节」一起记进断点清单。</span>
+      </div>
+
       <div class="actions">
         <button class="btn good" @click="answer('ok')">答上来了</button>
         <button class="btn danger" @click="answer('stuck')">卡住了</button>
       </div>
-      <p v-if="savedNotice" class="notice">{{ savedNotice }}</p>
+
+      <p v-if="savedNotice" class="notice">
+        {{ savedNotice }}
+        <a v-if="currentAnswer" :href="currentAnswer.href">去读答案：{{ currentAnswer.label }}</a>
+        <a v-else :href="`/cases/${slug}`">回去读原文</a>
+      </p>
       <p v-else-if="currentSection" class="sectiondesc">本组：{{ currentSection.desc }}</p>
     </div>
 
@@ -123,6 +182,9 @@ function restart() {
         <ul>
           <li v-for="q in stuckList" :key="q.qid">
             <span class="qid">{{ q.qid }}</span> {{ q.text }}
+            <a v-if="answerMap[q.letter]" class="fix" :href="answerMap[q.letter].href">
+              补：{{ answerMap[q.letter].label }}
+            </a>
           </li>
         </ul>
       </div>
@@ -138,7 +200,7 @@ function restart() {
 </template>
 
 <style scoped>
-.quiz { max-width: 800px; }
+.quiz { max-width: 820px; }
 .bar { margin-bottom: 22px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .tabs button {
@@ -154,15 +216,27 @@ function restart() {
 .qid { font-family: var(--mono); font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 5px; }
 .qlabel { font-size: 13px; color: var(--ink-3); }
 .qcount { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-.qtext { font-family: var(--serif); font-size: 21px; line-height: 1.55; margin: 8px 0 14px; }
-.hint { font-size: 13px; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 12px; }
+.qtext { font-family: var(--serif); font-size: 21px; line-height: 1.55; margin: 8px 0 16px; }
+
+.hintrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: 14px; }
+.timerbtn {
+  font: inherit; font-family: var(--mono); font-size: 13px; padding: 6px 12px;
+  border-radius: 8px; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2);
+  cursor: pointer; white-space: nowrap;
+}
+.timerbtn.run { background: var(--warn-soft); border-color: #e6d4a8; color: var(--warn); }
+.timerbtn.zero { background: var(--accent-soft); border-color: #eccdbd; color: var(--accent); }
+.hint { font-size: 13px; color: var(--ink-3); flex: 1; min-width: 220px; }
+
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .btn.good { background: var(--good); border-color: var(--good); }
 .btn.danger { background: transparent; color: var(--accent); border-color: var(--accent); }
-.notice { font-size: 13px; color: var(--accent); margin: 12px 0 0; }
+.notice { font-size: 13px; color: var(--accent); margin: 12px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.notice a { font-weight: 600; }
 .sectiondesc { font-size: 13px; color: var(--ink-3); margin: 12px 0 0; }
 .done h3 { margin: 4px 0 16px; }
 .stuckbox { background: var(--paper-2); border-radius: 10px; padding: 14px 18px; }
 .stuckbox ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
-.stuckbox li { font-size: 14px; margin: 8px 0; }
+.stuckbox li { font-size: 14px; margin: 10px 0; }
+.fix { font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
 </style>

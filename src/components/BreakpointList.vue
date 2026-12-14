@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import {
   exportBreakpoints,
+  exportMarkdown,
   getBreakpoints,
   importBreakpoints,
   removeBreakpoint,
@@ -25,6 +26,15 @@ const fixedN = computed(() => list.value.filter((b) => b.status === 'fixed').len
 function fix(id: string) { setBreakpointStatus(id, 'fixed'); load(); }
 function reopen(id: string) { setBreakpointStatus(id, 'open'); load(); }
 function drop(id: string) { removeBreakpoint(id); load(); }
+
+function downloadMd() {
+  const blob = new Blob([exportMarkdown()], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `breakpoints-${new Date().toISOString().slice(0, 10)}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
 
 function download() {
   const blob = new Blob([exportBreakpoints()], { type: 'application/json' });
@@ -59,7 +69,8 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
         <button :class="{ on: tab === 'all' }" @click="tab = 'all'">全部 {{ list.length }}</button>
       </div>
       <div class="tools">
-        <button class="btn ghost small" :disabled="!list.length" @click="download">导出 JSON</button>
+        <button class="btn ghost small" :disabled="!list.length" @click="downloadMd">导出 MD</button>
+        <button class="btn ghost small" :disabled="!list.length" @click="download">JSON</button>
         <label class="btn ghost small">
           导入
           <input type="file" accept="application/json" hidden @change="onImport" />
@@ -86,7 +97,8 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
           <button v-if="b.status === 'open'" class="btn small" @click="fix(b.id)">能口述了，标记已清</button>
           <button v-else class="btn ghost small" @click="reopen(b.id)">重新打开</button>
           <button class="btn ghost small" @click="drop(b.id)">删除</button>
-          <a class="link" :href="`/cases/${b.slug}`">回读原文</a>
+          <a v-if="b.answerHref" class="link" :href="b.answerHref">去补：{{ b.answerLabel }}</a>
+          <a v-else class="link" :href="`/cases/${b.slug}`">回读原文</a>
         </div>
       </li>
     </ul>

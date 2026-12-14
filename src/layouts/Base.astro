@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
+import SearchBox from '../components/SearchBox.vue';
 
 interface TocItem { depth: number; slug: string; text: string }
 interface Props {
@@ -23,6 +24,7 @@ const nav = [
   { href: '/', label: '学习路径' },
   { href: '/cases', label: '案例' },
   { href: '/principles', label: '原理' },
+  { href: '/progress', label: '进度' },
   { href: '/breakpoints', label: '断点' },
   { href: '/coverage', label: '覆盖率' },
 ];
@@ -48,6 +50,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </svg>
       </button>
       <a class="brand" href="/">业务场景 <b>·</b> 思维训练</a>
+      <SearchBox client:idle />
       <nav class="main-nav">
         {nav.map((n) => (
           <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>

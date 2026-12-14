@@ -40,12 +40,12 @@ const uninstantiated = principles.filter(
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: '分布式事务与最终一致', why: '本地消息表 / TCC / Saga，含悬挂与空回滚', diff: '所有案例都回避了跨服务写' },
-  { name: '一致性读写（主从延迟）', why: '写后读失效、双写、灰度双跑', diff: '原理 08 还没写' },
-  { name: 'MQ 可靠投递深水区', why: '顺序、堆积、事务消息、重复消费', diff: '003/013 只用到一部分' },
   { name: 'ES 近实时索引', why: '刷新延迟、深分页、重建索引', diff: '全新一类：检索而非事务' },
   { name: '数据同步 / CDC', why: 'binlog 订阅、幂等写入、顺序', diff: '批流结合' },
-  { name: '多租户 SaaS 隔离', why: '数据隔离、噪声邻居、按量计费', diff: '非性能维度的隔离' },
+  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居、按量计费', diff: '035 权限的极端版' },
+  { name: '定时任务调度平台', why: '分片执行、防重复触发、失败重试', diff: '把 003 的触发器做成平台' },
+  { name: '发布后错误率上升', why: '5 分钟内定位 + 回滚判据', diff: '排查题里最实战的一篇' },
+  { name: '代码分层与领域建模', why: '贫血 vs 充血、边界划分', diff: '工程质量维度目前 0 篇' },
 ];
 ---
 

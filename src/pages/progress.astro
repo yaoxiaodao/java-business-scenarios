@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProgressBoard from '../components/ProgressBoard.vue';
+import { typeOf } from '../lib/caseFiles';
+import { TYPES, layerLabel } from '../data/taxonomy';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const items = cases.map((c) => ({
+  id: c.data.id,
+  slug: c.data.slug,
+  title: c.data.title,
+  type: typeOf(c.id),
+  typeLabel: TYPES[typeOf(c.id) as keyof typeof TYPES]?.label ?? typeOf(c.id),
+  layer: c.data.layer,
+  layerLabel: layerLabel(c.data.layer),
+}));
+---
+
+<Base title="我的进度">
+  <p class="kicker">03-engine · 我的进度</p>
+  <h1>我的进度</h1>
+  <p class="lede">
+    这里看的是<strong>你自己的练习状态</strong>（存在浏览器本地），不是内容统计。
+    内容缺口请看 <a href="/coverage">覆盖率</a>。
+  </p>
+
+  <div style="margin-top:26px">
+    <ProgressBoard client:only="vue" items={items} />
+  </div>
+
+  <p class="small muted" style="margin-top:34px">
+    数据只存在这台设备的浏览器里。
+    <a href="/breakpoints">断点清单</a> 页面可以导出 JSON / Markdown 做备份。
+  </p>
+</Base>
