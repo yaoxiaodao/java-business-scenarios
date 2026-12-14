@@ -71,7 +71,7 @@ principles: [derivation, tradeoff, capacity, cache, async, shard, quota]
 - MQ 异步化（写路径不阻塞）
 - 令牌桶 / 漏桶 / 滑动窗口限流
 - 预约制、分批发放、排队页
-- 延迟任务（同 003 的关单）
+- 延迟任务（[同 003](/cases/order-timeout) 的关单）
 
 **兜底**
 - 限流（四级：全局/接口/用户/IP）

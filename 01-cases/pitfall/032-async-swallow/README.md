@@ -50,7 +50,7 @@ public void syncData(Long id) { ... }   // 没指定执行器
 |---|---|
 | **异常被吞** | 异步任务在别的线程执行，异常无法回传给调用方；`void` 返回值时 Spring 只写日志（`SimpleAsyncUncaughtExceptionHandler`），**很多配置下连日志都不显眼** |
 | **线程失控** | 未指定 `TaskExecutor` 时用默认实现，无池化、无上限 |
-| **压根没生效** | self-invocation（同类调用）绕过代理 → **变成同步执行**（同 019） |
+| **压根没生效** | self-invocation（同类调用）绕过代理 → **变成同步执行**（[同 019](/cases/transactional)） |
 | **上下文丢失** | `ThreadLocal`（用户上下文、MDC 日志链路）不会自动传递 → 日志里 userId 为空，排查断链 |
 
 **四个坑的共同点**：**它们都让"看起来成功了"**。

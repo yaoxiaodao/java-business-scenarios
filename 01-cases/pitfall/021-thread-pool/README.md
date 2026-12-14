@@ -136,7 +136,7 @@ jstack <pid> | grep 'java.lang.Thread.State' | sort | uniq -c
 
 | 状态占比 | 结论 |
 |---|---|
-| 多数 `RUNNABLE` + 在业务方法 | CPU 型：任务本身慢（见 016） |
+| 多数 `RUNNABLE` + 在业务方法 | CPU 型：任务本身慢（[见 016](/cases/cpu-100)） |
 | 多数 `WAITING` 在 `SocketInputStream.read` | 等下游无超时 → 加超时 |
 | 多数 `BLOCKED` 在同一把锁 | 锁竞争 → 缩小临界区 |
 | 多数 `TIMED_WAITING` 在 `take/poll` | 池空闲？那"打满"是假警报（看的是队列长度不是活跃数） |

@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "linkify": "node scripts/linkify.mjs",
+    "check": "node scripts/check-content.mjs",
+    "verify": "npm run check && npm run build"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",

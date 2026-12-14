@@ -132,7 +132,7 @@ item_i 分摊 = discount_total × item_i.amount / Σ item.amount
 必须：**订单维度加 CAS**（`UPDATE ... WHERE refunded_cents + ? <= paid_cents`）+ 退款单唯一键（幂等）。
 
 **边界 4 · 优惠券退回**
-退款后是否退券？退券后是否能再用？这直接影响券的限领模型（见 013）。
+退款后是否退券？退券后是否能再用？这直接影响券的限领模型（[见 013](/cases/coupon)）。
 
 </details>
 

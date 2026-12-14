@@ -49,7 +49,7 @@ principles: [diagnosis, request-chain, observability, rollout, tradeoff]
 
 ## 二、1–3 分钟：定位（为"能不能重发"服务，不是为好奇）
 
-**用六环缩小范围（原理 16），每一环都有一个指标能看：**
+**用六环缩小范围（[原理 16](/principles/request-chain)），每一环都有一个指标能看：**
 
 | 环 | 看什么 | 本次现象 | 指向 |
 |---|---|---|---|
@@ -65,7 +65,7 @@ principles: [diagnosis, request-chain, observability, rollout, tradeoff]
 **用变更 diff 验证（最快的定位手段）：**
 > 新版在 `createOrder` 的事务里加了一行 `mqTemplate.send(...)`（同步发送）。
 
-**这就是根因** —— 它同时解释了「错误集中在灰度机」「504 上升」「连接池等待」「部分用户无响应」（见 028：事务里调 RPC）。
+**这就是根因** —— 它同时解释了「错误集中在灰度机」「504 上升」「连接池等待」「部分用户无响应」（[见 028](/cases/conn-pool)：事务里调 RPC）。
 
 ---
 

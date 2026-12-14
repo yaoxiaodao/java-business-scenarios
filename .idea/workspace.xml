@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/00-principles/08-业务场景地图.md" beforeDir="false" afterPath="$PROJECT_DIR$/00-principles/08-业务场景地图.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/03-engine/覆盖率.md" beforeDir="false" afterPath="$PROJECT_DIR$/03-engine/覆盖率.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/answers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/answers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/pages/coverage.astro" beforeDir="false" afterPath="$PROJECT_DIR$/src/pages/coverage.astro" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/pages/principles/index.astro" beforeDir="false" afterPath="$PROJECT_DIR$/src/pages/principles/index.astro" afterDir="false" />
-    </list>
+    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

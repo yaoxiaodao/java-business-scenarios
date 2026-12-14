@@ -132,7 +132,7 @@ class StockMapperIT {
 手段：不启动 Spring、并行执行、只对慢测试加 `@Tag("slow")` 并放进 CI 独立阶段。
 
 **3. 把"规矩"变成测试**
-- ArchUnit：`domain` 不许依赖 `infrastructure`（见 036）
+- ArchUnit：`domain` 不许依赖 `infrastructure`（[见 036](/cases/layering)）
 - 事务边界检查：`application` 层方法必须有 `@Transactional`（自定义规则）
 - 命名检查：`*IT` 才允许连容器
 

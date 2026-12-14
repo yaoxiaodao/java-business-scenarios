@@ -60,7 +60,7 @@ public class OrderService {
 | 症状 | 根本原因 | 后果 |
 |---|---|---|
 | 规则散落在 `if` 里 | **没有"不变量"的归属地** | 同一规则在多处重复，改动漏一处就出错 |
-| 事务里调 RPC | 边界没划（应用层 vs 集成层） | 连接被长期占用（见 028）、事务超时 |
+| 事务里调 RPC | 边界没划（应用层 vs 集成层） | 连接被长期占用（[见 028](/cases/conn-pool)）、事务超时 |
 | 换支付渠道要改 Service | 缺少防腐层（ACL） | 第三方 SDK 渗入核心逻辑 |
 | 单测要启动 Spring | 领域逻辑依赖框架 | 测试慢 → 没人跑 → 不敢改 |
 | 字段改名改 8 个文件 | DTO/VO/DO 无脑映射 | 映射 bug，且影响面巨大 |
@@ -103,7 +103,7 @@ infrastructure/    Mapper、第三方适配器、MQ 实现（实现 domain 的�
 |---|---|
 | `domain` 不 import Spring / MyBatis / HTTP | 才能毫秒级单测 |
 | 事务边界在 `application` 层 | 一个用例 = 一个事务 |
-| 远程调用移出事务 | 见 028（连接被占） |
+| 远程调用移出事务 | [见 028](/cases/conn-pool)（连接被占） |
 | 第三方 SDK 只出现在 `infrastructure` 的 adapter 里 | 换渠道不改核心 |
 | DTO 只在 `interfaces` 层出现 | 领域模型不被协议污染 |
 
@@ -120,7 +120,7 @@ public class Order {
 ```
 
 - 规则写在实体里 → **任何入口都绕不过**
-- 规则写在 Service 里 → 换个入口就漏（这是"越权修改状态"的根源，见 033）
+- 规则写在 Service 里 → 换个入口就漏（这是"越权修改状态"的根源，[见 033](/cases/order-state-machine)）
 
 **编译期护栏（比规范更可靠）**
 - ArchUnit 测试：禁止 `domain` 依赖 `infrastructure`
@@ -139,7 +139,7 @@ public class Order {
 1. **先抽不变量**（收益最大、风险最低）
    把散落的 `if` 收进实体方法或 Calculator，加单测。行为不变，只是搬家。
 2. **再把远程调用移出事务**
-   `stockService.deduct` 移到事务提交后（本地消息表，见 024）。
+   `stockService.deduct` 移到事务提交后（本地消息表，[见 024](/cases/distributed-transaction)）。
 3. **再抽防腐层**
    `wxPayClient` → `PaymentGateway` 接口 + Adapter，Service 只依赖接口。
 4. **最后才考虑拆领域层**
@@ -163,9 +163,9 @@ public class Order {
 
 ## 迁移提示
 
-- 单体改微服务 → 先按"不变量聚合"切边界，再按团队切（见 036 的反面：按表切必烂）
+- 单体改微服务 → 先按"不变量聚合"切边界，再按团队切（[见 036](/cases/layering) 的反面：按表切必烂）
 - 引入多支付/多物流 → 防腐层
 - 团队扩张 → 边界决定沟通成本（康威定律）
-- 老系统重构 → 绞杀者模式（新老并行，逐步替换，见 026）
+- 老系统重构 → 绞杀者模式（新老并行，逐步替换，[见 026](/cases/gray-migration)）
 
 **遇到任何"这代码不敢动"，先问：不变量写在哪？变化点隔离了吗？**

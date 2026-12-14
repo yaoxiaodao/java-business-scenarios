@@ -51,7 +51,7 @@ CREATE TABLE outbox (
 |---|---|
 | `msg_key` 唯一索引 | 同一业务事件不会被写两次（防重复生产） |
 | `status` | 区分待投/已投/失败/死信，便于对账 |
-| `next_retry_at` + `retry_count` | 指数退避，避免失败消息疯狂重试（同 042） |
+| `next_retry_at` + `retry_count` | 指数退避，避免失败消息疯狂重试（[同 042](/cases/retry-storm)） |
 | `schema_ver` | **消息体升级后，旧消息还能被正确消费** |
 
 ---
@@ -74,7 +74,7 @@ CREATE TABLE outbox (
 - 已用 RocketMQ → 事务消息（少一套表）
 
 **扫表的关键细节（面试常追问）：**
-1. `SELECT ... LIMIT 200` + **主键游标**，不要用 offset（见 004）
+1. `SELECT ... LIMIT 200` + **主键游标**，不要用 offset（[见 004](/cases/excel-export)）
 2. 投递失败**不回滚业务**，只更新 `retry_count` 和 `next_retry_at`
 3. 用 `UPDATE ... WHERE id=? AND status=0` 抢占（防多实例重复投）
 4. 多实例部署必须**有抢占机制**，否则同一批消息被投 N 次

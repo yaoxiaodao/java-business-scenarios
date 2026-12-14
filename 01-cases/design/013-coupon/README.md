@@ -94,7 +94,7 @@ SADD coupon:{couponId}:users {userId}   → 返回 1 表示首次，0 表示已�
   2. 用户量大时用 **Bitmap**（按 userId 位寻址）更省：1 亿用户范围只需 12.5 MB；
   3. Redis 挂了 = 无法判定（见 S5，绝不回源）。
 
-**L2 · 库存扣减：Lua 原子扣减（同 001）**
+**L2 · 库存扣减：Lua 原子扣减（[同 001](/cases/seckill)）**
 
 ```
 if (stock > 0) then stock = stock - 1; return 1 else return 0 end
@@ -129,7 +129,7 @@ if (stock > 0) then stock = stock - 1; return 1 else return 0 end
 
 | 失效点 | 退化成什么 | 兜底 | 用户看到 |
 |---|---|---|---|
-| Redis 挂掉 | 无法判定限领 | **熔断拒绝**，绝不回源 DB（同 001） | "活动太火爆" |
+| Redis 挂掉 | 无法判定限领 | **熔断拒绝**，绝不回源 DB（[同 001](/cases/seckill)） | "活动太火爆" |
 | `SADD` 成功但扣库存失败 | 用户占了名额却没拿到券 | 立刻 `SREM` 撤销；或容忍"该用户本次失败，名额作废" | 领取失败，可重试 |
 | 扣库存成功但消息丢失 | 缓存有、DB 无 → 用户券不到账 | 本地消息表 + 对账补写；Redis 里保留领取流水供对账 | 券延迟到账 |
 | 消息重复消费 | DB 多一条记录 | `(userId, couponId)` 唯一索引 | 无感 |

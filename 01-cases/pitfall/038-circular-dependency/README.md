@@ -120,7 +120,7 @@ B: 校验用户 + 退款
 applicationEventPublisher.publishEvent(new OrderCreatedEvent(id));
 // B 监听（B 依赖 A 的事件，A 不知道 B）
 ```
-- 代价：从"直接调用"变成"最终一致"，异常不会回传（必须配补偿，见 024）。
+- 代价：从"直接调用"变成"最终一致"，异常不会回传（必须配补偿，[见 024](/cases/distributed-transaction)）。
 
 **④ 用 `@Lazy`（最后手段，且必须写注释说明）**
 

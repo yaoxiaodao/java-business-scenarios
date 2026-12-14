@@ -126,7 +126,7 @@ if (Objects.equals(user.getLevel(), LEVEL_VIP)) { ... }
 ## 五、延伸考点（面试官会继续问）
 
 1. **`Long` 也有缓存**（`-128~127`），`Long.valueOf(127).equals(...)` 同理。
-2. **`Integer` 的 `equals` 与 `compareTo`**：`new BigDecimal` 类比见 022（`1.0` 与 `1.00` 用 `equals` 不等）。
+2. **`Integer` 的 `equals` 与 `compareTo`**：`new BigDecimal` 类比[见 022](/cases/money-precision)（`1.0` 与 `1.00` 用 `equals` 不等）。
 3. **自动拆箱 NPE**：`Integer x = null; if (x > 0)` → NPE。这是同一枚硬币的另一面。
 4. **`HashMap<Integer, ...>` 的 key**：装箱对象作为 key 时依赖 `hashCode/equals`，所以没问题——**问题只在用 `==` 时**。
 

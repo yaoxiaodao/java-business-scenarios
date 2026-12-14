@@ -152,7 +152,7 @@ ZonedDateTime next = LocalDate.now(zone).plusDays(1).atStartOfDay(zone);
 
 ## 迁移提示
 
-- 有效期/过期（券、会员、token）→ 同构，见 003/014
+- 有效期/过期（券、会员、token）→ 同构，[见 003](/cases/order-timeout)/014
 - 定时任务时间点 → 显式时区 + 幂等（防重复触发）
 - 跨时区展示（订单时间、物流轨迹）→ 存 UTC，展示转换
 - 数据分区（按天分表）→ 注意"天"的定义

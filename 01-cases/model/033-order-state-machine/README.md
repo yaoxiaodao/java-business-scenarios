@@ -155,6 +155,6 @@ WHERE id=? AND status='CREATED';
 - 支付单、退款单、售后单 → 同构
 - 审批流（多级审批 + 驳回）→ 多一层"回到上一步"，需要显式允许回退边
 - 工单（新建/处理中/待用户/已解决/重开）→ 同构，注意"重开"是从终态回到中间态（合法但需审计）
-- 会员生命周期（NONE/ACTIVE/EXPIRED/REFUNDED）→ 见 014
+- 会员生命周期（NONE/ACTIVE/EXPIRED/REFUNDED）→ [见 014](/cases/membership)
 
 **遇到任何"有流程的东西"，先画迁移图，再决定存几个字段。**

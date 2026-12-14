@@ -77,7 +77,7 @@ key = userId + skuId + (now / 5000)
 | 层 | 键 | 作用 |
 |---|---|---|
 | **请求级** | `requestId`（客户端 UUID）或 `orderToken`（服务端预发） | 挡住重试（同一请求只算一次） |
-| **业务级** | 唯一索引（如 `user_id + coupon_id`） | 挡住业务非法重复（同人领两张券，见 013） |
+| **业务级** | 唯一索引（如 `user_id + coupon_id`） | 挡住业务非法重复（同人领两张券，[见 013](/cases/coupon)） |
 
 **两者都要**：请求级解决"重试"，业务级解决"业务规则"。
 
@@ -122,7 +122,7 @@ UPDATE idem SET status='DONE', result=? WHERE key=?;
 | 只在前端按钮置灰 | 网关/框架重试不经过前端 |
 | 只在 Redis 做 SETNX（TTL 短） | Redis 挂了/过期后穿透；必须有 DB 唯一索引兜底 |
 | 加重试次数上限 | 减少但不消除；且上限内的重试仍会重复 |
-| 事务里 `select ... 判断存在` 再插入 | 并发下两个事务都判断不存在 → 都插入（见 033 的 CAS 结论） |
+| 事务里 `select ... 判断存在` 再插入 | 并发下两个事务都判断不存在 → 都插入（[见 033](/cases/order-state-machine) 的 CAS 结论） |
 
 </details>
 

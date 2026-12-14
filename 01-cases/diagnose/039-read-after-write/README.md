@@ -76,7 +76,7 @@ principles: [consistency, diagnosis, tradeoff]
 |---|---|
 | 是否读写分离 | 数据源路由日志；`@@hostname` / 库标识 |
 | 复制延迟 | `SHOW SLAVE STATUS` 的 `Seconds_Behind_Master`、`pt-heartbeat` |
-| 缓存是否参与 | 命中率、key 是否存在旧值（见 029） |
+| 缓存是否参与 | 命中率、key 是否存在旧值（[见 029](/cases/cache-avalanche)） |
 
 ---
 
@@ -96,7 +96,7 @@ principles: [consistency, diagnosis, tradeoff]
 
 4. **排除其它原因**
    - 事务未提交就读（同进程内缓存/读写同库时不会发生，但跨服务会）
-   - 缓存里存了"用户不存在"的空值（见 029 的空值缓存）→ 这个更阴险：**空值被缓存 60 秒**
+   - 缓存里存了"用户不存在"的空值（[见 029](/cases/cache-avalanche) 的空值缓存）→ 这个更阴险：**空值被缓存 60 秒**
 
 </details>
 
