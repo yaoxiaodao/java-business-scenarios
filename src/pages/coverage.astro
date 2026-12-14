@@ -41,11 +41,11 @@ const stageLabel: Record<string, string> = { worked: '完整示范', half: '半�
 
 const nextBatch = [
   { name: 'ES 近实时索引', why: '刷新延迟、深分页、重建索引', diff: '唯一没覆盖的检索大类' },
-  { name: '数据同步 / CDC', why: 'binlog 订阅、幂等写入、顺序', diff: '批流结合' },
-  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居、按量计费', diff: '035 权限的极端版' },
-  { name: '定时任务调度平台', why: '分片执行、防重复触发、失败重试', diff: '把 003 的触发器做成平台' },
-  { name: '发布后错误率上升 3%', why: '5 分钟内定位 + 回滚判据', diff: '灰度与回滚的实战' },
   { name: '可观测性三件套', why: '指标/日志/链路的取舍与成本', diff: '原理 17 待写' },
+  { name: '发布后错误率上升 3%', why: '灰度与回滚的实战判据', diff: '原理 19 待写' },
+  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居', diff: '035 权限的极端版' },
+  { name: '综合题：数据迁移上线窗口', why: '026 + 05 + 09 合用', diff: '综合题第二批' },
+  { name: '综合题：一次成本优化', why: '07 + 02 + 16 合用', diff: '综合题里唯一"省钱"视角' },
 ];
 ---
 
