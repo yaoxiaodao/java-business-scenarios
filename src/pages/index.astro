@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.vue';
+import { typeOf } from '../lib/caseFiles';
+import { TYPES, TYPE_ORDER, layerLabel } from '../data/taxonomy';
 
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 const caseRefs = cases.map((c) => ({
@@ -17,6 +19,12 @@ const stageLabel: Record<string, string> = {
   half: '半留白',
   full: '全留白',
 };
+
+const typeGroups = TYPE_ORDER.map((t) => ({
+  type: t,
+  ...TYPES[t],
+  items: cases.filter((c) => typeOf(c.id) === t),
+})).filter((g) => g.items.length > 0);
 ---
 
 <Base title="学习路径">
@@ -31,12 +39,31 @@ const stageLabel: Record<string, string> = {
     <NextStep client:only="vue" cases={caseRefs} />
   </section>
 
+  <h2>四类题型，四种练法</h2>
+  <p class="small muted" style="margin-top:-4px">
+    目录按题型划分，因为<strong>每种题型考的能力不同、推导模板也不同</strong>。
+    每类都有一篇"完整示范"打底，其余半留白由你自己推。
+  </p>
+  <div class="grid types">
+    {typeGroups.map((g) => (
+      <div class="card">
+        <div class="row">
+          <span class="pill type">{g.label}</span>
+          <span class="muted small" style="margin-left:auto">{g.items.length} 篇</span>
+        </div>
+        <p class="small" style="margin:8px 0 6px">{g.note}</p>
+        <p class="small muted" style="margin:0">模板：<code>{g.template}</code></p>
+      </div>
+    ))}
+  </div>
+
   <h2>学习路径（按认知规律排，不要跳步）</h2>
   <ol class="steps">
     <li>
-      <strong>阶段 0 · 精读一份完整示范</strong>
+      <strong>阶段 0 · 每类题型先精读一篇完整示范</strong>
       <p class="small muted">
-        范例效应：新手从"成品"学，比从抽象原理学快得多。先看一篇高水平推导长什么样，不要自己硬推。
+        范例效应：先建立"这一类型的高水平回答长什么样"的心理模型。
+        001（设计）、016（排查）、019（陷阱）、022（建模）各是一篇样板。
       </p>
     </li>
     <li>
@@ -50,28 +77,33 @@ const stageLabel: Record<string, string> = {
       <p class="small muted">不再重读全文。断点清单是唯一的复习入口。</p>
     </li>
     <li>
-      <strong>阶段 3 · 半留白：你补 S4–S5</strong>
+      <strong>阶段 3 · 半留白：你补后半段推导</strong>
       <p class="small muted">支架渐撤。从这里开始你从"消费答案"转到"生产答案"。</p>
     </li>
     <li>
       <strong>阶段 4 · 全留白：你推，我只当面试官</strong>
-      <p class="small muted">撤掉全部支架，进入真实面试强度。</p>
+      <p class="small muted">006 / 015 是全留白，撤掉全部支架，进入真实面试强度。</p>
     </li>
   </ol>
 
   <h2>案例</h2>
-  <div class="grid two">
-    {cases.map((c) => (
-      <a class="card caselink" href={`/cases/${c.data.slug}`}>
-        <div class="row">
-          <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
-          <span class="muted small">{c.data.group}</span>
-        </div>
-        <h3>{c.data.id} · {c.data.title}</h3>
-        {c.data.angle && <p class="small muted">{c.data.angle}</p>}
-      </a>
-    ))}
-  </div>
+  {typeGroups.map((g) => (
+    <section>
+      <h3 style="margin-bottom:10px">{g.label} <span class="cnt">{g.items.length}</span></h3>
+      <div class="grid two">
+        {g.items.map((c) => (
+          <a class="card caselink" href={`/cases/${c.data.slug}`}>
+            <div class="row">
+              <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
+              <span class="muted small">{layerLabel(c.data.layer)}</span>
+            </div>
+            <h3>{c.data.id} · {c.data.title}</h3>
+            {c.data.angle && <p class="small muted">{c.data.angle}</p>}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
 
   <h2>为什么它不会变成一个死掉的笔记库</h2>
   <p>
@@ -85,4 +117,7 @@ const stageLabel: Record<string, string> = {
 .caselink { border: 1px solid var(--line); color: inherit; transition: .15s; }
 .caselink:hover { border-color: var(--accent); transform: translateY(-1px); }
 .caselink h3 { margin: 10px 0 6px; }
+.grid.types { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.cnt { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+section + section { margin-top: 22px; }
 </style>

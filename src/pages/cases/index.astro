@@ -1,44 +1,61 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { typeOf } from '../../lib/caseFiles';
+import { TYPES, TYPE_ORDER, layerLabel } from '../../data/taxonomy';
 
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 const stageNote: Record<string, string> = {
   worked: '照做，别改',
-  half: '只给 S1–S3，S4/S5 你来补',
-  full: '你全推，我当追问官',
+  half: 'S4/S5 你补',
+  full: '你全推',
 };
+
+const groups = TYPE_ORDER.map((t) => ({
+  type: t,
+  ...TYPES[t],
+  items: cases.filter((c) => typeOf(c.id) === t),
+})).filter((g) => g.items.length > 0);
 ---
 
 <Base title="案例">
   <p class="kicker">01-cases</p>
   <h1>案例库</h1>
   <p class="lede">
-    每个案例的固定契约：S1 定性 → S2 定量 → S3 塌陷点 → S4 代价 → S5 失效剧本。
-    少一块，这篇就不算完成。
+    目录按<strong>题型</strong>划分——因为每种题型考的能力不同、推导模板也不同。
+    每个案例上还标注了<strong>维度</strong>（问题发生在哪一层），两个维度交叉就是这张地图。
   </p>
 
-  <ol class="caselist">
-    {cases.map((c) => (
-      <li>
-        <div class="row">
-          <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
-          <span class="muted small">{stageNote[c.data.stage]}</span>
-          <span class="muted small" style="margin-left:auto">{c.data.group}</span>
-        </div>
-        <h3><a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a></h3>
-        {c.data.angle && <p class="small muted">{c.data.angle}</p>}
-        <div class="row small" style="margin-top:10px">
-          <a href={`/cases/${c.data.slug}`}>精读</a>
-          <a href={`/cases/${c.data.slug}/quiz`}>自测</a>
-        </div>
-      </li>
-    ))}
-  </ol>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.label} <span class="count">{g.items.length}</span></h2>
+      <p class="small muted tnote">{g.note} · 模板：<code>{g.template}</code></p>
+      <ol class="caselist">
+        {g.items.map((c) => (
+          <li>
+            <div class="row">
+              <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
+              <span class="muted small">{stageNote[c.data.stage]}</span>
+              <span class="layer">维度：{layerLabel(c.data.layer)}</span>
+            </div>
+            <h3><a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a></h3>
+            {c.data.angle && <p class="small muted">{c.data.angle}</p>}
+            <div class="row small" style="margin-top:10px">
+              <a href={`/cases/${c.data.slug}`}>精读</a>
+              <a href={`/cases/${c.data.slug}/quiz`}>自测</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 </Base>
 
 <style>
+.count { font-family: var(--mono); font-size: 14px; color: var(--ink-3); vertical-align: middle; }
+.tnote { margin-top: -6px; }
+.layer { margin-left: auto; font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
 .caselist { list-style: none; padding: 0; }
 .caselist li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
 .caselist h3 { margin: 10px 0 4px; }

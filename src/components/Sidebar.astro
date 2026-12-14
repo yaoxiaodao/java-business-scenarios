@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { findQuestionFile, typeOf } from '../lib/caseFiles';
+import { TYPES, TYPE_ORDER, layerLabel } from '../data/taxonomy';
 
 interface TocItem { depth: number; slug: string; text: string }
 interface Props {
@@ -12,17 +14,15 @@ const path = Astro.url.pathname;
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order);
 
-const GROUP_ORDER = ['基础功能', '高并发', '流量治理', '实时通信', '存储与索引', '异步与状态', '批处理与内存', '综合'];
-const rank = (g: string) => {
-  const i = GROUP_ORDER.indexOf(g);
-  return i === -1 ? 99 : i;
-};
-const groups = [...new Set(cases.map((c) => c.data.group))].sort((a, b) => rank(a) - rank(b));
-const groupOf = (g: string) => cases.filter((c) => c.data.group === g);
-
 const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => norm(path) === norm(href);
 const tocItems = toc.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const byType = TYPE_ORDER.map((t) => ({
+  type: t,
+  label: TYPES[t].label,
+  items: cases.filter((c) => typeOf(c.id) === t),
+})).filter((g) => g.items.length > 0);
 ---
 
 <aside class="sidebar" id="sidebar">
@@ -44,15 +44,16 @@ const tocItems = toc.filter((h) => h.depth >= 2 && h.depth <= 3);
 
   <p class="sb-label">案例</p>
   <a class="sb-link" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>全部案例</a>
-  {groups.map((g) => (
+  {byType.map((g) => (
     <details class="sb-group" open>
-      <summary><span class="sb-link">{g}</span></summary>
+      <summary><span class="sb-link">{g.label} <span class="sb-n">{g.items.length}</span></span></summary>
       <div class="sb-sub">
-        {groupOf(g).map((c) => (
+        {g.items.map((c) => (
           <a
             class="sb-link"
             href={`/cases/${c.data.slug}`}
             aria-current={isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`) ? 'page' : undefined}
+            title={layerLabel(c.data.layer)}
           >
             <span class="sb-id">{c.data.id}</span>{c.data.title}
           </a>

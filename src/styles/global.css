@@ -198,6 +198,8 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .pill.worked { background: var(--good-soft); color: var(--good); border-color: #b9d8c6; }
 .pill.half { background: var(--warn-soft); color: var(--warn); border-color: #e6d4a8; }
 .pill.full { background: var(--accent-soft); color: var(--accent); border-color: #eccdbd; }
+.pill.type { background: #eef1f6; color: #35506e; border-color: #ccd8e5; }
+.sb-n { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-left: 4px; }
 
 .btn {
   display: inline-block; font: inherit; font-size: 14px; padding: 8px 17px; border-radius: 9px;

@@ -1,12 +1,18 @@
 /**
- * 案例的题目文件与案例本身放在同一个目录里：
- *   01-cases/001-seckill/README.md      -> case.id  = "seckill"（来自 frontmatter slug）
- *   01-cases/001-seckill/questions.md   -> q.id     = "001-seckill/questions"
- * 所以用"目录前缀以 case.id 结尾"来配对，避免依赖目录命名规则。
+ * 案例与题目文件放在同一目录：
+ *   01-cases/design/001-seckill/README.md     -> case.id = "design/001-seckill"
+ *   01-cases/design/001-seckill/questions.md  -> q.id    = "design/001-seckill/questions"
+ * 配对只看「目录路径」，与层级深度、命名规则无关，新增题型目录无需改代码。
  */
+export const dirOf = (id: string): string => id.replace(/\/(README|questions)$/, '');
+
+/** 题型 = 第一层目录名（design / diagnose / pitfall / model ...） */
+export const typeOf = (id: string): string => id.split('/')[0];
+
 export function findQuestionFile<T extends { id: string }>(
   caseId: string,
   questions: T[],
 ): T | undefined {
-  return questions.find((q) => q.id.split('/')[0].endsWith(caseId));
+  const dir = dirOf(caseId);
+  return questions.find((q) => dirOf(q.id) === dir);
 }

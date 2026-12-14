@@ -2,13 +2,21 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const cases = defineCollection({
-  loader: glob({ pattern: '**/README.md', base: './01-cases' }),
+  // 默认 generateId 会把 README.md 的 id 压缩成父目录名（且丢掉题型层级），
+  // 这里显式用相对路径做 id，题型目录 / 题目配对都依赖它。
+  loader: glob({
+    pattern: '**/README.md',
+    base: './01-cases',
+    generateId: ({ entry }) => entry.replace(/\/README\.md$/, ''),
+  }),
   schema: z.object({
     id: z.string(),
     slug: z.string(),
     title: z.string(),
     angle: z.string().default(''),
-    group: z.string().default('未分类'),
+    /** 维度：business / persistence / middleware / integration / runtime / quality / overview */
+    layer: z.string().default('overview'),
+    /** 熟练度支架：worked 完整示范 / half 半留白 / full 全留白 */
     stage: z.enum(['worked', 'half', 'full']).default('half'),
     order: z.number().default(99),
     principles: z.array(z.string()).default([]),

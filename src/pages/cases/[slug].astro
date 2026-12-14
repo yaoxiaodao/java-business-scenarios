@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import ReadMarker from '../../components/ReadMarker.vue';
 import { findQuestionFile } from '../../lib/caseFiles';
 import { SUB_PRINCIPLES } from '../../data/principles';
+import { typeOf } from '../../lib/caseFiles';
+import { TYPES, layerLabel } from '../../data/taxonomy';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
@@ -25,13 +27,16 @@ const allQuestionFiles = await getCollection('questions');
 const qEntry = findQuestionFile(entry.id, allQuestionFiles);
 
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
+const type = typeOf(entry.id);
+const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
 ---
 
 <Base title={d.title} description={d.angle} toc={headings} kind="case">
   <article>
-    <p class="kicker">{d.id} · {d.group}</p>
+    <p class="kicker">{typeLabel} · {layerLabel(d.layer)}</p>
     <h1>{d.title}</h1>
     <div class="row" style="margin-bottom:22px">
+      <span class="pill type">{typeLabel}</span>
       <span class={`pill ${d.stage}`}>{stageLabel[d.stage]}</span>
       {d.principles.map((pid) =>
         pmap.has(pid)
