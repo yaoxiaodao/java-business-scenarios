@@ -31,7 +31,9 @@ const usage = (pid: string) =>
         <p class="small muted">
           {usage(p.data.id).length
             ? usage(p.data.id).map((c) => `${c.id} ${c.title}`).join(' · ')
-            : '还没有案例实例化它 —— 说明这条原理还没被真正验证过。'}
+            : p.data.id === 'map'
+              ? '雷达篇：列出还没练过的题型与场景，不参与覆盖率统计。'
+              : '还没有案例实例化它 —— 说明这条原理还没被真正验证过。'}
         </p>
       </a>
     ))}

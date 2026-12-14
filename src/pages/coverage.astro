@@ -29,7 +29,11 @@ const subRows = Object.entries(SUB_PRINCIPLES).map(([pid, label]) => ({
   cases: cases.filter((c) => c.data.principles.includes(pid)),
 }));
 
-const uninstantiated = principles.filter((p) => casesOf(p.data.id).length === 0);
+// 地图/雷达类原理不教方法，不参与覆盖率统计
+const META_PRINCIPLES = new Set(['map']);
+const uninstantiated = principles.filter(
+  (p) => !META_PRINCIPLES.has(p.data.id) && casesOf(p.data.id).length === 0,
+);
 
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
