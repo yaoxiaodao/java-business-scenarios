@@ -40,12 +40,12 @@ const uninstantiated = principles.filter(
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居、按量计费', diff: '035 权限的极端版' },
-  { name: '数据同步 / CDC', why: 'binlog 订阅、幂等写入、顺序', diff: '批流结合' },
-  { name: '索引与检索补案例', why: '055 是唯一索引/检索案例', diff: '原理 20 只有 1 个案例' },
-  { name: '安全第三批', why: '越权之外的接口安全：签名防重放、密钥轮换落地', diff: '056/057 之后可继续' },
-  { name: '综合题第四批', why: '0 点开售全链路、BFF 化、全站切换预案', diff: '综合题现有 6 篇' },
-  { name: '原理 18/20 补综合案例', why: '灰度 + 检索的组合场景', diff: '跨原理演练' },
+  { name: '综合题第四批', why: '0 点开售全链路、BFF 化、数据平台选型', diff: '综合题现有 6 篇' },
+  { name: '资金与对账专题', why: '清结算、日终对账、差异处理', diff: '024/047 只覆盖了一部分' },
+  { name: '容量与成本（原理 21）', why: '目前只有 051 综合题承载', diff: '缺独立原理' },
+  { name: '安全第四批', why: 'CSRF/SSRF 之后的越权自动化检测、密钥轮换落地', diff: '安全已有 6 篇' },
+  { name: '多活与容灾', why: '同城双活、异地多活、RTO/RPO', diff: '维度缺失' },
+  { name: '面试表达层（02-playbook）', why: '45 分钟讲解脚本还没建', diff: 'README 里提到但未建' },
 ];
 ---
 
