@@ -111,6 +111,7 @@ const LAYERS = [
   'middleware',
   'integration',
   'runtime',
+  'security',
   'quality',
   'overview',
 ];

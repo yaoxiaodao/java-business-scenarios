@@ -47,13 +47,13 @@ git config core.hooksPath .githooks
 
 ## 当前规模
 
-**51 个案例 · 18 篇原理 · 844 条追问链**
+**54 个案例 · 19 篇原理 · 892 条追问链**
 
 | 题型 | 数量 | 完整示范（先读这篇） |
 |---|---|---|
-| 设计题 | 21 | 001 秒杀 |
+| 设计题 | 22 | 001 秒杀 |
 | 排查题 | 9 | 016 CPU 100% |
-| 陷阱题 | 10 | 019 @Transactional 失效 |
+| 陷阱题 | 12 | 019 @Transactional 失效 |
 | 建模题 | 5 | 022 金额与精度 |
 | 综合题 | 6 | 046 大促战备 |
 
@@ -64,12 +64,12 @@ git config core.hooksPath .githooks
 ## 目录结构
 
 ```
-00-principles/     原理层：跨技术栈的方法论（18 篇）
+00-principles/     原理层：跨技术栈的方法论（19 篇）
 04-notes/          工具页：术语表、横向对比表（都可被搜索）
 01-cases/
-  design/          设计题 21 篇
+  design/          设计题 22 篇
   diagnose/        排查题 9 篇
-  pitfall/         陷阱题 10 篇
+  pitfall/         陷阱题 12 篇
   model/           建模题 5 篇
   scenario/        综合题 6 篇（20 问，5 组）
 02-playbook/       表达层（待建）

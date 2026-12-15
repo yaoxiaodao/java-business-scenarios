@@ -19,6 +19,7 @@ export const LAYERS = {
   middleware: '中间件',
   integration: '接口与集成',
   runtime: '运行时与稳定性',
+  security: '安全',
   quality: '工程质量',
   overview: '综合',
 } as const;
