@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const notes = await getCollection('notes');
+const entry = notes.find((n) => n.id === '横向对比表');
+const { Content, headings } = await render(entry!);
+---
+
+<Base title={entry!.data.title} description={entry!.data.description} toc={headings}>
+  <p class="kicker">04-notes · 横向对比</p>
+  <div class="prose compare">
+    <Content />
+  </div>
+</Base>
+
+<style>
+.compare :global(table) { font-size: 13.5px; }
+.compare :global(h2) { font-size: 21px; margin-top: 40px; }
+</style>

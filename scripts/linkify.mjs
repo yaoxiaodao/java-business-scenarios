@@ -34,7 +34,7 @@ function frontmatter(text) {
   return out;
 }
 
-const files = execSync('git ls-files "01-cases/**/README.md" "00-principles/*.md"', {
+const files = execSync('git ls-files "01-cases/**/README.md" "00-principles/*.md" "04-notes/*.md"', {
   encoding: 'utf8',
 })
   .trim()

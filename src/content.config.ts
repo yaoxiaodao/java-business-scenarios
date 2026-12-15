@@ -41,4 +41,13 @@ const principles = defineCollection({
   }),
 });
 
-export const collections = { cases, questions, principles };
+const notes = defineCollection({
+  loader: glob({ pattern: '*.md', base: './04-notes' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(''),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { cases, questions, principles, notes };

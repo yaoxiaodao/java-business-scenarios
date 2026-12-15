@@ -274,6 +274,16 @@ for (const f of allMd) {
   }
 }
 
+/* ---------------- 4b. 工具页（04-notes） ---------------- */
+
+const noteFiles = gitFiles('04-notes/*.md');
+for (const f of noteFiles) {
+  const text = readFileSync(f, 'utf8');
+  const fm = frontmatter(text);
+  if (!fm || !fm.title) err(`${f}: 缺少 frontmatter.title`);
+  if (text.split('\n').length < 20) warn(`${f}: 内容偏短`);
+}
+
 /* ---------------- 5. 站点文件 ---------------- */
 
 for (const p of ['src/content.config.ts', 'src/pages/index.astro', 'astro.config.mjs']) {

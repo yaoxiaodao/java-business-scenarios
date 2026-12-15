@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const notes = await getCollection('notes');
+const entry = notes.find((n) => n.id === '术语表');
+const { Content, headings } = await render(entry!);
+---
+
+<Base title={entry!.data.title} description={entry!.data.description} toc={headings}>
+  <p class="kicker">04-notes · 术语表</p>
+  <div class="prose glossary">
+    <Content />
+  </div>
+</Base>
+
+<style>
+.glossary :global(table) { font-size: 13.5px; }
+.glossary :global(td:first-child) { white-space: nowrap; }
+.glossary :global(h2) { font-size: 21px; }
+</style>

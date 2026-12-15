@@ -19,6 +19,7 @@ function plain(md: string): string {
 export const GET: APIRoute = async () => {
   const cases = await getCollection('cases');
   const principles = await getCollection('principles');
+  const notes = await getCollection('notes');
 
   const docs = [
     ...cases.map((c) => ({
@@ -40,6 +41,16 @@ export const GET: APIRoute = async () => {
       angle: '',
       url: `/principles/${p.data.id}`,
       text: plain(p.body ?? '').slice(0, 6000),
+    })),
+    ...notes.map((n) => ({
+      kind: 'note' as const,
+      id: 'note',
+      slug: n.id,
+      title: n.data.title,
+      meta: '工具页',
+      angle: n.data.description,
+      url: n.id === '术语表' ? '/glossary' : '/compare',
+      text: plain(n.body ?? '').slice(0, 8000),
     })),
   ];
 

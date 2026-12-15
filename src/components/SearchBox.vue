@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 interface Doc {
-  kind: 'case' | 'principle';
+  kind: 'case' | 'principle' | 'note';
   id: string;
   slug: string;
   title: string;
