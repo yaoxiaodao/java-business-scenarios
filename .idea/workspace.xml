@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/01-cases/scenario/046-peak-event-prep/questions.md" beforeDir="false" afterPath="$PROJECT_DIR$/01-cases/scenario/046-peak-event-prep/questions.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/01-cases/scenario/047-money-loss-postmortem/questions.md" beforeDir="false" afterPath="$PROJECT_DIR$/01-cases/scenario/047-money-loss-postmortem/questions.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/01-cases/scenario/048-monolith-to-service/questions.md" beforeDir="false" afterPath="$PROJECT_DIR$/01-cases/scenario/048-monolith-to-service/questions.md" afterDir="false" />
-    </list>
+    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

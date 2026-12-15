@@ -40,12 +40,12 @@ const uninstantiated = principles.filter(
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: 'ES 近实时索引', why: '刷新延迟、深分页、重建索引', diff: '唯一没覆盖的检索大类' },
-  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居', diff: '035 权限的极端版' },
+  { name: '多租户 SaaS 隔离', why: 'tenant_id 贯穿、噪声邻居、按量计费', diff: '035 权限的极端版' },
   { name: '数据同步 / CDC', why: 'binlog 订阅、幂等写入、顺序', diff: '批流结合' },
-  { name: '安全第二批', why: 'CSRF/SSRF、反序列化、文件上传漏洞', diff: '054 之后可继续补' },
-  { name: '原理 18 补案例', why: '灰度发布/特性开关目前只有 1 个案例', diff: '机制已写、案例不足' },
-  { name: '综合题第四批', why: '0 点开售全链路、单体 BFF 化', diff: '综合题现有 6 篇' },
+  { name: '索引与检索补案例', why: '055 是唯一索引/检索案例', diff: '原理 20 只有 1 个案例' },
+  { name: '安全第三批', why: '越权之外的接口安全：签名防重放、密钥轮换落地', diff: '056/057 之后可继续' },
+  { name: '综合题第四批', why: '0 点开售全链路、BFF 化、全站切换预案', diff: '综合题现有 6 篇' },
+  { name: '原理 18/20 补综合案例', why: '灰度 + 检索的组合场景', diff: '跨原理演练' },
 ];
 ---
 
