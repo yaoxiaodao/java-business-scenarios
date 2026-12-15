@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="" />
+    <list default="true" id="ff21a92b-ae23-45c5-b3c9-766ec2d602a2" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/01-cases/design/001-seckill/questions.md" beforeDir="false" afterPath="$PROJECT_DIR$/01-cases/design/001-seckill/questions.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/QuizRunner.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/QuizRunner.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/questions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/questions.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
