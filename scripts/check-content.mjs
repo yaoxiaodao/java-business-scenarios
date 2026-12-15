@@ -226,6 +226,25 @@ for (const f of questionFiles) {
     if (g.items.length < 2) err(`${rel}: ${g.letter} 组只有 ${g.items.length} 题`);
   }
 
+  // 参考答案覆盖（警告而非错误：允许先写题后补答案）
+  {
+    let asked = 0, answered = 0;
+    let inFence = false;
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      if (/^```/.test(raw.trim())) { inFence = !inFence; continue; }
+      if (inFence) continue;
+      if (/^\d+\.\s+/.test(raw)) {
+        asked++;
+        // 向后找是否紧跟缩进的 <details> 答案块
+        let j = i + 1;
+        while (j < lines.length && lines[j].trim() === '') j++;
+        if (j < lines.length && /^\s{3,}\S/.test(lines[j])) answered++;
+      }
+    }
+    if (answered < asked) warn(`${rel}: ${asked - answered}/${asked} 题还没有参考答案`);
+  }
+
   // 编号连续性
   const nums = lines
     .map((l) => l.trim().match(/^(\d+)\.\s+/))
