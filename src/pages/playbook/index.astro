@@ -23,7 +23,14 @@ const items = (await getCollection('playbook')).sort((a, b) => a.data.order - b.
     ))}
   </div>
 
-  <div class="card practice" style="margin-top:26px">
+  <div class="card" style="margin-top:26px;border-color:var(--accent);background:#fff">
+    <h3 style="margin-top:0">配套工具</h3>
+    <p class="small" style="margin:6px 0 0">
+      <a href="/mock"><b>模拟面试评分表</b></a> —— 讲完后按 S1–S5 五档自评，系统会指出你最弱的那一档并给出修复链接。
+    </p>
+  </div>
+
+  <div class="card practice" style="margin-top:14px">
     <h3>练习用法</h3>
     <ol class="small">
       <li>选 1 道案例（如 <a href="/cases/seckill">001 秒杀</a>），只读骨架，不看正文。</li>

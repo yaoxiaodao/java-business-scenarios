@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MockScorecard from '../components/MockScorecard.vue';
+
+const cases = (await getCollection('cases'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((c) => ({ slug: c.data.slug, id: c.data.id, title: c.data.title }));
+---
+
+<Base title="模拟面试评分" description="按 S1–S5 五档自评，找出最弱那一档">
+  <p class="kicker">02-playbook · 模拟面试</p>
+  <h1>模拟面试评分表</h1>
+  <p class="lede">
+    讲一遍，然后勾这里。<strong>它不给鼓励，只指出你最弱的那一档</strong>——
+    因为下一轮复习应该从最弱那一档开始，而不是从头重读案例。
+  </p>
+
+  <div style="margin-top:26px">
+    <MockScorecard client:only="vue" cases={cases} />
+  </div>
+
+  <section class="card rubric" style="margin-top:30px">
+    <h3>评分规则</h3>
+    <ul class="small">
+      <li>六档权重：S1 15 · S2 15 · S3 20 · <strong>S4 25</strong> · S5 15 · 收尾 10（S4 最重，因为代价/取舍是高级的分界）。</li>
+      <li>每档按「勾选数 ÷ 该档条目数」折算成百分比，再乘权重求和；扣分项每中一条 <strong>-5</strong>（上限 -25）。</li>
+      <li>等级：<strong>≥85 高级</strong>（能设计、能取舍）／70 准高级（知道边界）／50 中级（知道方案）／&lt;50 需要重练。</li>
+      <li>数据只存在你自己的浏览器（localStorage），可复制为 Markdown 贴进笔记。</li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h3>怎么用（15 分钟一轮）</h3>
+    <ol class="small">
+      <li>只读案例的 <strong>S1–S3</strong>（不读 S4/S5），然后合上。</li>
+      <li>对着 <a href="/playbook/01-45分钟脚本">45 分钟讲解脚本</a> 讲一遍，掐表。</li>
+      <li>回来勾表 —— <strong>诚实勾</strong>，勾高了没意义（你是在测自己）。</li>
+      <li>看「最弱一档」的修复链接 → 回到对应原理重练，不要重读整篇。</li>
+      <li><strong>隔 3 天重讲同一题</strong>，比分数有没有涨。</li>
+    </ol>
+  </section>
+</Base>
+
+<style>
+.rubric h3, .card h3 { margin-top: 0; }
+.rubric ul, .card ol { margin: 8px 0 0; }
+</style>
