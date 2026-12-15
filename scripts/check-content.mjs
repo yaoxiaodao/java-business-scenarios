@@ -277,7 +277,7 @@ for (const f of allMd) {
 
 /* ---------------- 4b. 工具页（04-notes） ---------------- */
 
-const noteFiles = gitFiles('04-notes/*.md');
+const noteFiles = [...gitFiles('04-notes/*.md'), ...gitFiles('02-playbook/*.md')];
 for (const f of noteFiles) {
   const text = readFileSync(f, 'utf8');
   const fm = frontmatter(text);

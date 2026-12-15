@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('playbook');
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<Base title={entry.data.title} description={entry.data.description} toc={headings}>
+  <p class="kicker">02-playbook · 表达层</p>
+  <div class="prose">
+    <Content />
+  </div>
+  <p style="margin-top:34px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn ghost" href="/playbook">← 回到表达层</a>
+    <a class="btn ghost" href="/cases">挑一道案例练</a>
+  </p>
+</Base>

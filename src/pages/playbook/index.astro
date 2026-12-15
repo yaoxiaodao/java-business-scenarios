@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const items = (await getCollection('playbook')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="面试表达层" width="wide">
+  <p class="kicker">02-playbook · 表达层</p>
+  <h1>面试表达层</h1>
+  <p class="lede">
+    「知道」和「说得出」是两种能力。这里放的是<strong>限时表达</strong>的脚本：
+    45 分钟怎么分、被追问怎么接、没做过怎么答、反问问什么。
+  </p>
+
+  <div class="grid two" style="margin-top:26px">
+    {items.map((it, i) => (
+      <a class="card pb" href={`/playbook/${it.id}`}>
+        <div class="row"><span class="pill">{String(i + 1).padStart(2, '0')}</span></div>
+        <h3>{it.data.title}</h3>
+        <p class="small muted">{it.data.description}</p>
+      </a>
+    ))}
+  </div>
+
+  <div class="card practice" style="margin-top:26px">
+    <h3>练习用法</h3>
+    <ol class="small">
+      <li>选 1 道案例（如 <a href="/cases/seckill">001 秒杀</a>），只读骨架，不看正文。</li>
+      <li>对着「45 分钟讲解脚本」讲一遍，掐表；用文末「掐表自测」核对 6 项。</li>
+      <li>想 2 个「不会的题」，用「没做过的场景怎么答」的三步答一遍。</li>
+      <li>被问倒的点 → 记进 <a href="/breakpoints">断点清单</a>（它会按间隔重复出现）。</li>
+    </ol>
+  </div>
+</Base>
+
+<style>
+.pb { color: inherit; }
+.pb h3 { margin: 8px 0 6px; }
+.pb:hover { border-color: var(--accent); }
+.practice ol { margin: 8px 0 0; }
+</style>

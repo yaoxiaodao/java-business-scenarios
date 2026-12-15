@@ -50,4 +50,13 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { cases, questions, principles, notes };
+const playbook = defineCollection({
+  loader: glob({ pattern: '*.md', base: './02-playbook' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(''),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { cases, questions, principles, notes, playbook };

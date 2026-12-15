@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
   const cases = await getCollection('cases');
   const principles = await getCollection('principles');
   const notes = await getCollection('notes');
+  const playbook = await getCollection('playbook');
 
   const docs = [
     ...cases.map((c) => ({
@@ -41,6 +42,16 @@ export const GET: APIRoute = async () => {
       angle: '',
       url: `/principles/${p.data.id}`,
       text: plain(p.body ?? '').slice(0, 6000),
+    })),
+    ...playbook.map((n) => ({
+      kind: 'note' as const,
+      id: 'playbook',
+      slug: n.id,
+      title: n.data.title,
+      meta: '表达层',
+      angle: n.data.description,
+      url: `/playbook/${n.id}`,
+      text: plain(n.body ?? '').slice(0, 8000),
     })),
     ...notes.map((n) => ({
       kind: 'note' as const,
