@@ -24,18 +24,36 @@ function frontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---/);
   if (!m) return null;
   const out = {};
-  for (const line of m[1].split('\n')) {
-    const kv = line.match(/^(\w+):\s*(.*)$/);
+  const lines = m[1].split('\n');
+  const unquote = (v) => {
+    v = v.trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      return v.slice(1, -1);
+    }
+    return v;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const kv = lines[i].match(/^(\w+):\s*(.*)$/);
     if (!kv) continue;
+    const key = kv[1];
     let v = kv[2].trim();
-    if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
+    // 块列表：key: 后面为空，接着是多行 "  - item"
+    if (v === '') {
+      const items = [];
+      let j = i + 1;
+      while (j < lines.length && /^\s+-\s+/.test(lines[j])) {
+        items.push(unquote(lines[j].replace(/^\s+-\s+/, '')));
+        j++;
+      }
+      if (items.length) {
+        out[key] = items;
+        i = j - 1;
+        continue;
+      }
+    }
     if (v.startsWith('[') && v.endsWith(']')) {
-      out[kv[1]] = v
-        .slice(1, -1)
-        .split(',')
-        .map((x) => x.trim())
-        .filter(Boolean);
-    } else out[kv[1]] = v;
+      out[key] = v.slice(1, -1).split(',').map(unquote).filter(Boolean);
+    } else out[key] = unquote(v);
   }
   return out;
 }
@@ -73,8 +91,11 @@ for (const f of principleFiles) {
     if (principleOrders.has(o)) err(`${f}: 原理序号 ${o} 与 ${principleOrders.get(o)} 重复`);
     principleOrders.set(o, f);
   }
-  // 正文必须有"自检清单"或"一句话"之类可复用的收口，避免写成纯散文
-  if (!/自检|清单|一句话|铁律/.test(text)) warn(`${f}: 建议包含「一句话 / 铁律 / 自检清单」`);
+  // 速查卡依赖 frontmatter 的 tldr / checks——缺了速查卡那一条就是空的
+  if (!fm.tldr) err(`${f}: 缺少 tldr（速查卡会缺一句话原则）`);
+  if (!Array.isArray(fm.checks) || fm.checks.length < 3) {
+    err(`${f}: checks 至少 3 条（速查卡的关键判据）`);
+  }
   if (text.split('\n').length < 40) warn(`${f}: 正文偏短（< 40 行）`);
 }
 

@@ -34,6 +34,10 @@ const principles = defineCollection({
     id: z.string(),
     label: z.string(),
     order: z.number().default(99),
+    /** 速查卡用：一句话原则 */
+    tldr: z.string().default(''),
+    /** 速查卡用：关键判据（自检式问句） */
+    checks: z.array(z.string()).default([]),
   }),
 });
 

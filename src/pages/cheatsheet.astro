@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const principles = (await getCollection('principles')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+// 只打印有速查字段的（雷达篇 map 也有，一并展示）
+const cards = principles.filter((p) => p.data.tldr);
+---
+
+<Base title="速查卡">
+  <div class="cheat-head">
+    <p class="kicker">03-engine · 速查卡</p>
+    <h1>面试前 10 分钟看这一页</h1>
+    <p class="lede">
+      18 篇原理压缩成「一句话 + 五条判据」。每条判据都是一个自检问句——
+      能答上就是懂了，答不上就点进去看原文。
+    </p>
+    <div class="row noprint">
+      <button class="btn ghost" id="printBtn">打印 / 存 PDF</button>
+      <span class="small muted">建议：打印后贴在显示器旁边</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    {cards.map((p) => (
+      <article class="cheat" id={p.data.id}>
+        <header>
+          <span class="no">#{p.data.order}</span>
+          <h2>
+            <a href={`/principles/${p.data.id}`}>{p.data.label}</a>
+          </h2>
+        </header>
+        <p class="tldr">{p.data.tldr}</p>
+        {p.data.checks.length > 0 && (
+          <ul class="checks">
+            {p.data.checks.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+.cheat-head { margin-bottom: 30px; }
+.cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+.cheat {
+  background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 0 0 12px 12px; padding: 18px 20px 20px; break-inside: avoid;
+}
+.cheat header { display: flex; align-items: baseline; gap: 10px; }
+.no { font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing: .06em; }
+.cheat h2 { margin: 0; font-size: 19px; }
+.cheat h2 a { color: var(--ink); border: 0; }
+.cheat h2 a:hover { color: var(--accent); }
+.tldr {
+  margin: 10px 0 12px; font-family: var(--serif); font-size: 15px; line-height: 1.6;
+  color: var(--ink-2); background: var(--accent-soft); border-radius: 8px; padding: 10px 12px;
+}
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li {
+  position: relative; padding-left: 20px; font-size: 13px; line-height: 1.55;
+  color: var(--ink-2); margin: 6px 0;
+}
+.checks li::before {
+  content: "□"; position: absolute; left: 0; top: 0; color: var(--ink-3); font-size: 12px;
+}
+
+@media print {
+  :global(.topbar), :global(.sidebar), :global(.backdrop), :global(.pagefoot), .noprint { display: none !important; }
+  :global(.body) { grid-template-columns: 1fr !important; padding-top: 0 !important; }
+  :global(.content) { padding: 0 !important; }
+  :global(.content-inner) { max-width: none !important; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cheat { box-shadow: none; }
+  .tldr { background: #f2f2f2 !important; }
+}
+</style>
+
+<script is:inline>
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+</script>
