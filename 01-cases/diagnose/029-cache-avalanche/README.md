@@ -6,7 +6,7 @@ angle: 三个名字，三种机制，三种解法——混着答就是没懂
 layer: middleware
 stage: half
 order: 29
-principles: [diagnosis, cache, tradeoff]
+principles: [diagnosis, cache, tradeoff, stability-kit]
 ---
 
 # 029 · 缓存雪崩 / 击穿 / 穿透怎么区分与处理

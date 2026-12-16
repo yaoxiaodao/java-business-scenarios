@@ -6,7 +6,7 @@ angle: 堆积不是消费太慢，是「生产 > 消费」这个不等式一直�
 layer: middleware
 stage: half
 order: 27
-principles: [diagnosis, async, tradeoff, backpressure]
+principles: [diagnosis, async, tradeoff, backpressure, stability-kit]
 ---
 
 # 027 · MQ 堆积到百万条，怎么处理

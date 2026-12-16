@@ -47,7 +47,7 @@ git config core.hooksPath .githooks
 
 ## 当前规模
 
-**62 个案例 · 21 篇原理 · 1020 条追问链**
+**62 个案例 · 22 篇原理 · 1020 条追问链**
 
 | 题型 | 数量 | 完整示范（先读这篇） |
 |---|---|---|
@@ -64,7 +64,7 @@ git config core.hooksPath .githooks
 ## 目录结构
 
 ```
-00-principles/     原理层：跨技术栈的方法论（21 篇）
+00-principles/     原理层：跨技术栈的方法论（22 篇）
 04-notes/          工具页：术语表、横向对比表（都可被搜索）
 01-cases/
   design/          设计题 28 篇

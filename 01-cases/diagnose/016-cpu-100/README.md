@@ -6,7 +6,7 @@ angle: 先止血，再用线程栈把 100% 切成 4 种可能
 layer: runtime
 stage: worked
 order: 16
-principles: [diagnosis, tradeoff]
+principles: [diagnosis, tradeoff, stability-kit]
 ---
 
 # 016 · 线上 CPU 突然 100%，怎么排查

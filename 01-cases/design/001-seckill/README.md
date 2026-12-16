@@ -6,7 +6,7 @@ angle: 极小的有效请求 + 极大的无效请求 + 不超卖红线
 layer: middleware
 stage: worked
 order: 1
-principles: [derivation, tradeoff, cache, async, shard, quota, lock, backpressure]
+principles: [derivation, tradeoff, cache, async, shard, quota, lock, backpressure, stability-kit]
 ---
 
 # 001 · 秒杀系统怎么设计
