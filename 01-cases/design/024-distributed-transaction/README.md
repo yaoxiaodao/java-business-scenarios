@@ -6,7 +6,7 @@ angle: 没有分布式事务，只有「补偿 + 幂等 + 对账」
 layer: middleware
 stage: half
 order: 24
-principles: [derivation, tradeoff, dtx, idempotency, reconciliation, microservices, settlement]
+principles: [derivation, tradeoff, dtx, idempotency, reconciliation, microservices, settlement, messaging]
 ---
 
 # 024 · 分布式事务怎么保证数据一致

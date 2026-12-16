@@ -6,7 +6,7 @@ angle: 一个大 V 的写扩散成本，是普通用户的 25 万倍
 layer: persistence
 stage: half
 order: 12
-principles: [derivation, tradeoff, async, shard, cache]
+principles: [derivation, tradeoff, async, shard, cache, messaging]
 ---
 
 # 012 · 如何设计一个微博系统

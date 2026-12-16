@@ -36,7 +36,7 @@ export const PRINCIPLE_GROUPS: PrincipleGroup[] = [
     label: '数据与一致',
     question: '数据对不对',
     scope: '事务 / 读写一致性 / 对账 / 副本与延迟',
-    future: '缓存一致性、消息语义、CDC 与数据同步、数据质量',
+    future: 'CDC 与数据同步、数据质量、离线与实时数仓',
   },
   {
     id: 'domain',
