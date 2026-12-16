@@ -6,7 +6,7 @@ angle: 10 万 QPS 里 95% 是「他有没有这个权益」
 layer: business
 stage: half
 order: 14
-principles: [derivation, tradeoff, cache, async, idempotency]
+principles: [derivation, tradeoff, cache, async, idempotency, approximation]
 ---
 
 # 014 · 10W QPS 的会员系统怎么设计

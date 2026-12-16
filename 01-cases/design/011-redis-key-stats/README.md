@@ -6,7 +6,7 @@ angle: 这题的第一动作是反问「统计什么」，三种答案三种解�
 layer: persistence
 stage: half
 order: 11
-principles: [derivation, tradeoff, cache, memory]
+principles: [derivation, tradeoff, cache, memory, approximation]
 ---
 
 # 011 · 一亿个 Redis key，如何高效统计
