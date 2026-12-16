@@ -6,7 +6,7 @@ angle: 迁移的难点不是搬数据，是「什么时候敢切」
 layer: persistence
 stage: half
 order: 26
-principles: [derivation, tradeoff, consistency, idempotency]
+principles: [derivation, tradeoff, consistency, idempotency, compatibility]
 ---
 
 # 026 · 不停机换库：灰度与双写迁移

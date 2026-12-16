@@ -6,7 +6,7 @@ angle: 检索不是数据库——倒排索引是「近实时」的，1 秒之�
 layer: middleware
 stage: half
 order: 55
-principles: [search-index, consistency, capacity]
+principles: [search-index, consistency, capacity, compatibility]
 ---
 
 # 055 · 商品搜索用 ES：为什么写完搜不到

@@ -6,7 +6,7 @@ angle: 测试的价值不是覆盖率，是「改错时敢不敢动」
 layer: quality
 stage: half
 order: 37
-principles: [testing, pitfalls]
+principles: [testing, pitfalls, compatibility]
 ---
 
 # 037 · 测试怎么写才有效（而不是摆样子）

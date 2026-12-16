@@ -6,7 +6,7 @@ angle: 迁移的技术方案早就定了，成败在「窗口内的执行与回�
 layer: persistence
 stage: worked
 order: 49
-principles: [consistency, idempotency, diagnosis, observability, reconciliation]
+principles: [consistency, idempotency, diagnosis, observability, reconciliation, compatibility]
 ---
 
 # 049 · 数据迁移的上线窗口：那一晚怎么过

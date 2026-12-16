@@ -6,7 +6,7 @@ angle: 这不是排查题，是「判断要不要回滚」的决策题
 layer: runtime
 stage: worked
 order: 50
-principles: [diagnosis, request-chain, observability, rollout, tradeoff, stability-kit]
+principles: [diagnosis, request-chain, observability, rollout, tradeoff, stability-kit, compatibility]
 ---
 
 # 050 · 发布后错误率上升 3%：5 分钟定位与决策
