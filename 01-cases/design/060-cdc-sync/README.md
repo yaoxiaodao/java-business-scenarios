@@ -6,7 +6,7 @@ angle: 多源写入（含离线任务/手工 SQL）让「双写」必然漏—�
 layer: middleware
 stage: half
 order: 60
-principles: [consistency, async, search-index]
+principles: [consistency, async, search-index, microservices]
 ---
 
 # 060 · 数据同步（CDC / binlog 订阅）怎么保证不漏不乱序

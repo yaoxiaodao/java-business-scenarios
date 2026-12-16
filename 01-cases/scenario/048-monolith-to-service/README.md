@@ -6,7 +6,7 @@ angle: 拆分的收益是组织效率，成本是分布式复杂度——要能�
 layer: quality
 stage: worked
 order: 48
-principles: [layering, dtx, consistency, diagnosis, tradeoff]
+principles: [layering, dtx, consistency, diagnosis, tradeoff, microservices]
 ---
 
 # 048 · 单体拆微服务：拆到哪一步该停手
