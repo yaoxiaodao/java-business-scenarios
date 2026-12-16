@@ -6,7 +6,7 @@ angle: 原理好懂，难在「投递线程挂了谁发现」
 layer: middleware
 stage: half
 order: 44
-principles: [dtx, idempotency, diagnosis]
+principles: [dtx, idempotency, diagnosis, reconciliation]
 ---
 
 # 044 · 本地消息表怎么落地（分布式事务实操）

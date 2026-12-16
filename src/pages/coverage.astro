@@ -40,12 +40,12 @@ const uninstantiated = principles.filter(
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: '对账与守恒', why: '出现 19 篇案例但仍无专篇', diff: '一致性的最后一道' },
   { name: '兼容性与接口演进', why: '只加不删/双写/版本化，回滚能力的前提', diff: '散在 026/044/058' },
   { name: '资金与对账专题', why: '清结算、日终对账、差异处理', diff: '024/047 只覆盖一部分' },
   { name: '多活与容灾', why: '同城双活、异地多活、RTO/RPO', diff: '维度缺失' },
   { name: '容量与成本（升格为原理）', why: '目前只有 051 综合题承载', diff: '缺独立原理' },
   { name: '时间与时钟（升格为原理）', why: '034 建模案例之外没有专篇', diff: '高频坑' },
+  { name: '权限模型（升格为原理）', why: '035 案例 + 059 多租户之外没有专篇', diff: 'B 端必问' },
 ];
 ---
 

@@ -6,7 +6,7 @@ angle: 难点不是"怎么定时"，是"别把已支付的单关掉"
 layer: middleware
 stage: half
 order: 3
-principles: [derivation, tradeoff, async, lock]
+principles: [derivation, tradeoff, async, lock, reconciliation]
 ---
 
 # 003 · 订单未支付超时自动关单
