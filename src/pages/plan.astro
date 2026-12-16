@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const notes = await getCollection('notes');
+const entry = notes.find((n) => n.id === '训练计划');
+const { Content, headings } = await render(entry!);
+---
+
+<Base title="训练计划" description="4 周一轮：读 → 自测 → 补断点 → 模拟 → 复盘" toc={headings}>
+  <p class="kicker">04-notes · 训练计划</p>
+  <div class="prose">
+    <Content />
+  </div>
+</Base>
