@@ -45,7 +45,7 @@ principles: [diagnosis, request-chain, tradeoff, backpressure, stability-kit, ca
 
 ---
 
-## T1 分流（用六环定位，见原理 13）
+## T1 分流（用六环定位，见原理 2）
 
 ```
 QPS ×4，业务量不变

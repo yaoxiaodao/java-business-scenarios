@@ -1,0 +1,83 @@
+/**
+ * 原理层的七个类目 —— 每个类目是一个「问题域」，不是一次性的清单。
+ * 新原理先问：它回答哪一个问句？答不上来 → 说明它该被合并或还没想清。
+ */
+export interface PrincipleGroup {
+  id: string;
+  label: string;
+  question: string;
+  /** 放什么（边界） */
+  scope: string;
+  /** 未来可容纳（扩展性） */
+  future: string;
+  order: number;
+}
+
+export const PRINCIPLE_GROUPS: PrincipleGroup[] = [
+  {
+    id: 'method',
+    order: 1,
+    label: '思维与方法',
+    question: '怎么想、怎么答',
+    scope: '通用推导 / 拆解 / 排查 / 权衡 / 陷阱识别',
+    future: '估算方法、复盘方法、优先级模型、表达结构、学习法',
+  },
+  {
+    id: 'stability',
+    order: 2,
+    label: '流量与稳定',
+    question: '扛不扛得住',
+    scope: '容量·成本 / 排队·背压 / 限流熔断降级 / 可观测 / 容灾多活',
+    future: '混沌工程、SLO 与错误预算、自动扩缩容、容量规划',
+  },
+  {
+    id: 'data',
+    order: 3,
+    label: '数据与一致',
+    question: '数据对不对',
+    scope: '事务 / 读写一致性 / 对账 / 副本与延迟',
+    future: '缓存一致性、消息语义、CDC 与数据同步、数据质量',
+  },
+  {
+    id: 'domain',
+    order: 4,
+    label: '业务与领域',
+    question: '规则对不对',
+    scope: '建模 / 时间 / 幂等·状态机 / 资金账务与清结算',
+    future: '定价与优惠分摊、履约、风控规则、领域建模（DDD）',
+  },
+  {
+    id: 'performance',
+    order: 5,
+    label: '存储与性能',
+    question: '快不快、省不省',
+    scope: '索引·检索 / 内存与批处理 / 近似计算 / 连接模型',
+    future: '缓存体系、消息中间件、数据库内核、向量检索',
+  },
+  {
+    id: 'evolution',
+    order: 6,
+    label: '变更与工程',
+    question: '改得动吗',
+    scope: '分层·边界 / 测试 / 兼容·灰度·上线 / 服务拆分',
+    future: '重构节奏、架构演进、平台工程、契约与文档',
+  },
+  {
+    id: 'security',
+    order: 7,
+    label: '安全与对抗',
+    question: '会不会被打',
+    scope: '安全边界 / 权限模型 / 对抗性设计',
+    future: '合规与隐私、供应链安全、零信任、反欺诈',
+  },
+];
+
+export const GROUP_BY_ID: Record<string, PrincipleGroup> = Object.fromEntries(
+  PRINCIPLE_GROUPS.map((g) => [g.id, g]),
+);
+
+export const GROUP_IDS = PRINCIPLE_GROUPS.map((g) => g.id);
+
+export function groupLabel(id: string | undefined): string {
+  return (id && GROUP_BY_ID[id]?.label) || '未分类';
+}

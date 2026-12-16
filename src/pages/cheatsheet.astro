@@ -1,13 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { PRINCIPLE_GROUPS } from '../data/principleGroups';
 
 const principles = (await getCollection('principles')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-
-// 只打印有速查字段的（雷达篇 map 也有，一并展示）
 const cards = principles.filter((p) => p.data.tldr);
+
+// 按七个类目分区（打印时也是分区，方便按类目背）
+const groups = PRINCIPLE_GROUPS.map((g) => ({
+  ...g,
+  items: cards.filter((p) => (p.data.group ?? 'method') === g.id),
+})).filter((g) => g.items.length);
 ---
 
 <Base title="速查卡">
@@ -24,30 +29,42 @@ const cards = principles.filter((p) => p.data.tldr);
     </div>
   </div>
 
-  <div class="cards">
-    {cards.map((p) => (
-      <article class="cheat" id={p.data.id}>
-        <header>
-          <span class="no">#{p.data.order}</span>
-          <h2>
-            <a href={`/principles/${p.data.id}`}>{p.data.label}</a>
-          </h2>
-        </header>
-        <p class="tldr">{p.data.tldr}</p>
-        {p.data.checks.length > 0 && (
-          <ul class="checks">
-            {p.data.checks.map((c) => (
-              <li>{c}</li>
-            ))}
-          </ul>
-        )}
-      </article>
-    ))}
-  </div>
+  {groups.map((g) => (
+    <section class="cat">
+      <h2 class="cath">
+        <span class="cno">{String(g.order).padStart(2, '0')}</span>
+        {g.label} <span class="cq">· {g.question}</span>
+      </h2>
+      <div class="cards">
+        {g.items.map((p) => (
+          <article class="cheat" id={p.data.id}>
+            <header>
+              <span class="no">#{p.data.order}</span>
+              <h2>
+                <a href={`/principles/${p.data.id}`}>{p.data.label}</a>
+              </h2>
+            </header>
+            <p class="tldr">{p.data.tldr}</p>
+            {p.data.checks.length > 0 && (
+              <ul class="checks">
+                {p.data.checks.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>
 .cheat-head { margin-bottom: 30px; }
+.cat { margin-bottom: 34px; break-inside: avoid; }
+.cath { font-size: 19px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; }
+.cath .cno { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.cath .cq { color: var(--ink-3); font-size: 13px; font-weight: 400; }
 .cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
 .cheat {
   background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent);

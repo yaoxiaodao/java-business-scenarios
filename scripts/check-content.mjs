@@ -66,6 +66,8 @@ const gitFiles = (pattern) =>
 
 /* ---------------- 1. 原理层 ---------------- */
 
+const GROUPS = ['method', 'stability', 'data', 'domain', 'performance', 'evolution', 'security'];
+
 const SUB_PRINCIPLES = ['cache', 'async', 'shard', 'quota', 'lock', 'push', 'dtx', 'consistency'];
 
 const principleFiles = gitFiles('00-principles/*.md');
@@ -92,6 +94,7 @@ for (const f of principleFiles) {
     principleOrders.set(o, f);
   }
   // 速查卡依赖 frontmatter 的 tldr / checks——缺了速查卡那一条就是空的
+  if (!GROUPS.includes(fm.group)) err(`${f}: group 非法「${fm.group}」（应为 ${GROUPS.join('/')}）`);
   if (!fm.tldr) err(`${f}: 缺少 tldr（速查卡会缺一句话原则）`);
   if (!Array.isArray(fm.checks) || fm.checks.length < 3) {
     err(`${f}: checks 至少 3 条（速查卡的关键判据）`);

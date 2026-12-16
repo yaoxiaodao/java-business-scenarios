@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { findQuestionFile, typeOf } from '../lib/caseFiles';
+import { PRINCIPLE_GROUPS } from '../data/principleGroups';
 import { TYPES, TYPE_ORDER, layerLabel } from '../data/taxonomy';
 
 interface TocItem { depth: number; slug: string; text: string }
@@ -70,15 +71,23 @@ const byType = TYPE_ORDER.map((t) => ({
   ))}
 
   <p class="sb-label">原理</p>
-  {principles.map((p) => (
-    <a
-      class="sb-link"
-      href={`/principles/${p.data.id}`}
-      aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}
-    >
-      <span class="sb-id">#{p.data.order}</span>{p.data.label}
-    </a>
-  ))}
-  {kind === 'principle' && <a class="sb-link" href="/principles">全部原理</a>}
+  <a class="sb-link" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>全部原理（7 类）</a>
+  {PRINCIPLE_GROUPS.map((g) => {
+    const items = principles.filter((p) => (p.data.group ?? 'method') === g.id);
+    if (!items.length) return null;
+    const open = path.startsWith('/principles/') && items.some((p) => isCurrent(`/principles/${p.data.id}`));
+    return (
+      <details class="sb-group" open={open}>
+        <summary><span class="sb-link">{g.label} <span class="sb-n">{items.length}</span></span></summary>
+        <div class="sb-sub">
+          {items.map((p) => (
+            <a class="sb-link" href={`/principles/${p.data.id}`} aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}>
+              <span class="sb-id">#{p.data.order}</span>{p.data.label}
+            </a>
+          ))}
+        </div>
+      </details>
+    );
+  })}
 </aside>
 <div class="backdrop" id="backdrop"></div>

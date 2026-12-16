@@ -33,6 +33,8 @@ const principles = defineCollection({
   schema: z.object({
     id: z.string(),
     label: z.string(),
+    /** 类目（method / stability / data / domain / performance / evolution / security） */
+    group: z.string().default('method'),
     order: z.number().default(99),
     /** 速查卡用：一句话原则 */
     tldr: z.string().default(''),

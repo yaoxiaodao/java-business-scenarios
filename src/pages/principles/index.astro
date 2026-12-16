@@ -1,53 +1,89 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { PRINCIPLE_GROUPS } from '../../data/principleGroups';
 
-const principles = (await getCollection('principles')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order);
 const cases = await getCollection('cases');
 
 const usage = (pid: string) =>
   cases.filter((c) => c.data.principles.includes(pid)).map((c) => c.data);
+
+const groups = PRINCIPLE_GROUPS.map((g) => ({
+  ...g,
+  items: principles.filter((p) => (p.data.group ?? 'method') === g.id),
+})).filter((g) => g.items.length > 0);
 ---
 
-<Base title="原理">
+<Base title="原理" width="wide">
   <p class="kicker">00-principles</p>
   <h1>原理层</h1>
   <p class="lede">
-    这一层的目标是"几乎不变"。技术栈会换，但"每个手段都有代价""降级方向必须更保守"这类东西不会过期。
+    这一层按<strong>七个问题域</strong>组织——每个类目回答一个问句。
+    新原理先问：它回答哪一个问句？答不上来，就该被合并或还没想清。
   </p>
 
-  <div class="grid">
-    {principles.map((p) => (
-      <a class="card plink" href={`/principles/${p.data.id}`}>
-        <div class="row">
-          <span class="pill">#{p.data.order}</span>
-          <span class="muted small" style="margin-left:auto">
-            被 {usage(p.data.id).length} 个案例引用
-          </span>
-        </div>
-        <h3 style="margin:10px 0 6px">{p.data.label}</h3>
-        <p class="small muted">
-          {usage(p.data.id).length
-            ? usage(p.data.id).map((c) => `${c.id} ${c.title}`).join(' · ')
-            : p.data.id === 'map'
-              ? '雷达篇：列出还没练过的题型与场景，不参与覆盖率统计。'
-              : '还没有案例实例化它 —— 说明这条原理还没被真正验证过。'}
-        </p>
+  <nav class="catnav">
+    {groups.map((g) => (
+      <a href={`#${g.id}`}>
+        <span class="cno">{g.order}</span>
+        <span>{g.label}</span>
+        <span class="cq">{g.question}</span>
       </a>
     ))}
-  </div>
+  </nav>
 
-  <h2>待新增（缺口清单）</h2>
-  <p class="small muted">
-    出现在这里说明：某个案例的追问暴露了原理层缺一条，但文档还没写。缺口比收集更重要。
-  </p>
-  <ul class="small">
-  </ul>
+  {groups.map((g) => (
+    <section class="cat" id={g.id}>
+      <header>
+        <span class="cno big">{String(g.order).padStart(2, '0')}</span>
+        <div>
+          <h2>{g.label} <span class="q">· {g.question}</span></h2>
+          <p class="small muted">
+            放：{g.scope}
+            <span class="future">｜未来可容纳：{g.future}</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="grid two">
+        {g.items.map((p) => (
+          <a class="card plink" href={`/principles/${p.data.id}`}>
+            <div class="row">
+              <span class="pill">#{p.data.order}</span>
+              <span class="muted small" style="margin-left:auto">
+                被 {usage(p.data.id).length} 个案例引用
+              </span>
+            </div>
+            <h3>{p.data.label}</h3>
+            <p class="small muted">{p.data.tldr}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>
+.catnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 34px; }
+.catnav a {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 5px 13px; font-size: 13.5px; color: var(--ink);
+}
+.catnav a:hover { border-color: var(--accent); }
+.cno { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.cno.big { font-size: 20px; line-height: 1.2; }
+.cq { color: var(--ink-3); font-size: 12px; }
+
+.cat { margin-bottom: 38px; scroll-margin-top: 80px; }
+.cat > header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.cat h2 { margin: 0 0 4px; font-size: 21px; }
+.cat h2 .q { color: var(--ink-3); font-size: 15px; font-weight: 400; }
+.cat p.small { margin: 0; }
+.future { color: var(--ink-3); }
+
 .plink { border: 1px solid var(--line); color: inherit; }
 .plink:hover { border-color: var(--accent); }
+.plink h3 { margin: 10px 0 6px; }
 </style>

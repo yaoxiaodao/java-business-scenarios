@@ -65,7 +65,7 @@ principles: [consistency, idempotency, diagnosis, observability, reconciliation,
 <details>
 <summary>点开：观测、回退、幂等、沟通</summary>
 
-**① 观测（[原理 14](/principles/observability)）**
+**① 观测（[原理 9](/principles/observability)）**
 - 双库对比看板：行数、关键字段校验和、写入 QPS、复制延迟
 - **业务指标**：下单成功率、支付成功率、错误 Top5
 - 一条命令能查"某个 orderId 在新旧库里是否一致"
@@ -76,7 +76,7 @@ principles: [consistency, idempotency, diagnosis, observability, reconciliation,
 - **数据回灌**：新库在窗口内写入的数据，回退后旧库要能补上（双写保证）+ 一键补齐脚本
 - 演练记录：**这个回退动作必须在演练环境跑过至少一次**
 
-**③ 幂等（[原理 4](/principles/idempotency)）**
+**③ 幂等（[原理 16](/principles/idempotency)）**
 - 回退/重跑期间，同一批数据可能被处理两次 → 迁移脚本必须幂等（`INSERT ... ON DUPLICATE KEY` 或按主键 upsert）
 - 校验脚本也要幂等（可重复跑，不产生副作用）
 
