@@ -6,7 +6,7 @@ angle: 分摊不落库，退款那天就算不清
 layer: business
 stage: half
 order: 23
-principles: [modeling, idempotency, reconciliation]
+principles: [modeling, idempotency, reconciliation, settlement]
 ---
 
 # 023 · 优惠叠加与分摊怎么建模

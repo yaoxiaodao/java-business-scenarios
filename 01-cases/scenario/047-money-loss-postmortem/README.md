@@ -6,7 +6,7 @@ angle: 不追责，追「哪一层本该拦住它」
 layer: business
 stage: worked
 order: 47
-principles: [modeling, idempotency, diagnosis, dtx, testing, reconciliation]
+principles: [modeling, idempotency, diagnosis, dtx, testing, reconciliation, settlement]
 ---
 
 # 047 · 资损事故复盘：一笔重复扣款如何发生

@@ -6,7 +6,7 @@ angle: 一个 double 字段，两年后要用几百万行迁移来还
 layer: business
 stage: worked
 order: 22
-principles: [modeling, tradeoff]
+principles: [modeling, tradeoff, settlement]
 ---
 
 # 022 · 金额与精度怎么建模
