@@ -6,7 +6,7 @@ angle: 这不是排查题，是「判断要不要回滚」的决策题
 layer: runtime
 stage: worked
 order: 50
-principles: [diagnosis, request-chain, observability, rollout, tradeoff, stability-kit, compatibility]
+principles: [diagnosis, request-chain, observability, compatibility, tradeoff, stability-kit]
 ---
 
 # 050 · 发布后错误率上升 3%：5 分钟定位与决策
@@ -49,7 +49,7 @@ principles: [diagnosis, request-chain, observability, rollout, tradeoff, stabili
 
 ## 二、1–3 分钟：定位（为"能不能重发"服务，不是为好奇）
 
-**用六环缩小范围（[原理 16](/principles/request-chain)），每一环都有一个指标能看：**
+**用六环缩小范围（[原理 13](/principles/request-chain)），每一环都有一个指标能看：**
 
 | 环 | 看什么 | 本次现象 | 指向 |
 |---|---|---|---|
@@ -94,7 +94,7 @@ principles: [diagnosis, request-chain, observability, rollout, tradeoff, stabili
 |---|---|---|
 | **1. 缺少"发布前"的写路径检查** | 事务里加 MQ 这种错误没有 checklist 拦 | PR 模板加"事务内是否有远程调用/IO"检查项 |
 | **2. 告警是"整体错误率"** | 差点被平均值掩盖（灰度只占 30%） | **告警必须按版本/机器维度拆分**（这是本次能快速判断的关键） |
-| **3. 没有"快速关掉新逻辑"的开关** | 只能整包回滚 | 新逻辑默认包在特性开关里（[原理 19](/principles/security)） |
+| **3. 没有"快速关掉新逻辑"的开关** | 只能整包回滚 | 新逻辑默认包在特性开关里（[原理 15](/principles/security)） |
 
 **额外一条：这个 bug 本该被测试拦住**
 写一条集成测试：`createOrder` 在 MQ 超时的情况下，DB 连接应在 100 ms 内释放（045 的故障注入）。

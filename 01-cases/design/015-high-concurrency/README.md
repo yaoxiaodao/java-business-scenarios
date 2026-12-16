@@ -6,7 +6,7 @@ angle: 高并发不是一种架构，是四个动作的固定顺序
 layer: overview
 stage: full
 order: 15
-principles: [derivation, tradeoff, capacity, cache, async, shard, quota]
+principles: [derivation, tradeoff, capacity-cost, cache, async, shard, quota]
 ---
 
 # 015 · 如何设计一个高并发系统（总纲）

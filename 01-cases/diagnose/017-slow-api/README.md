@@ -6,7 +6,7 @@ angle: P99 和 P50 一起看，才能分清「全局慢」还是「少数慢」
 layer: runtime
 stage: half
 order: 17
-principles: [diagnosis, indexing, tradeoff, backpressure, stability-kit, approximation]
+principles: [diagnosis, search-index, tradeoff, backpressure, stability-kit, approximation]
 ---
 
 # 017 · 接口突然变慢，怎么定位

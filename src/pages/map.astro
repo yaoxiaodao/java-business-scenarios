@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const notes = await getCollection('notes');
+const entry = notes.find((n) => n.id === '业务场景地图');
+const { Content, headings } = await render(entry!);
+---
+
+<Base title="业务场景地图" description="题型 × 维度 × 缺口（雷达）" toc={headings} width="wide">
+  <p class="kicker">04-notes · 业务场景地图</p>
+  <div class="prose map">
+    <Content />
+  </div>
+</Base>
+
+<style>
+.map :global(table) { font-size: 13.5px; }
+.map :global(td:first-child) { white-space: nowrap; }
+</style>

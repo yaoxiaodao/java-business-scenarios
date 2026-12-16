@@ -28,7 +28,7 @@ principles: [modeling, idempotency, diagnosis, dtx, testing, reconciliation, set
 
 ---
 
-## 一、链条还原（六环反推，用原理 16）
+## 一、链条还原（六环反推，用原理 13）
 
 | 环 | 那 38 分钟里发生了什么 | 本该拦住它的机制 |
 |---|---|---|

@@ -6,7 +6,7 @@ angle: 距离不是算出来的，是先用索引筛出来的
 layer: persistence
 stage: half
 order: 5
-principles: [derivation, tradeoff, indexing, cache, shard, approximation]
+principles: [derivation, tradeoff, search-index, cache, shard, approximation]
 ---
 
 # 005 · 查离外卖员 5 公里的订单

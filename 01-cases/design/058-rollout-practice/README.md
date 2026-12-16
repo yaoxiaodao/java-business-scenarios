@@ -6,7 +6,7 @@ angle: 发布 ≠ 上线——把「代码上线」和「逻辑生效」拆开�
 layer: runtime
 stage: half
 order: 58
-principles: [rollout, consistency, diagnosis, stability-kit, compatibility]
+principles: [compatibility, consistency, diagnosis, stability-kit]
 ---
 
 # 058 · 一次灰度发布怎么做：开关、双写与回滚
