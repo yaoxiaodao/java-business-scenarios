@@ -6,7 +6,7 @@ angle: 先分清是「泄漏」还是「就是不够」，两者的处理完全�
 layer: runtime
 stage: half
 order: 18
-principles: [diagnosis, memory, tradeoff]
+principles: [diagnosis, memory, tradeoff, concurrency]
 ---
 
 # 018 · 内存持续上涨 / OOM 怎么排查

@@ -6,7 +6,7 @@ angle: 它们是「视图」，不是「新集合」
 layer: persistence
 stage: half
 order: 31
-principles: [pitfalls, memory]
+principles: [pitfalls, memory, concurrency]
 ---
 
 # 031 · `Arrays.asList` / `subList` 改不动也删不掉

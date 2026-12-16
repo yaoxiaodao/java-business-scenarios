@@ -70,6 +70,14 @@ export const PRINCIPLE_GROUPS: PrincipleGroup[] = [
     scope: '安全边界 / 权限模型 / 对抗性设计',
     future: '合规与隐私、供应链安全、零信任、反欺诈',
   },
+  {
+    id: 'concurrency',
+    order: 8,
+    label: '并发与运行时',
+    question: '代码在多线程下对不对',
+    scope: '可见性 / 原子性 / 有序性 / 锁 / 线程池与线程模型 / 内存与 GC',
+    future: '虚拟线程、协程、无锁结构、GC 调优、线程池治理',
+  },
 ];
 
 export const GROUP_BY_ID: Record<string, PrincipleGroup> = Object.fromEntries(

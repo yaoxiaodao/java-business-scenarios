@@ -184,6 +184,7 @@ tbody tr:hover td { background: #fff; }
 .prose details > *:not(summary):first-of-type { margin-top: 16px; }
 .prose details > *:not(summary):last-child { margin-bottom: 18px; }
 .prose details table { width: auto; min-width: 100%; }
+.prose h2 code, .prose h3 code { font-size: .78em; font-family: var(--mono); background: var(--paper-3); padding: 0 4px; border-radius: 4px; }
 .prose code { font-family: var(--mono); font-size: .88em; background: var(--paper-3); padding: 1.5px 5px; border-radius: 4px; color: var(--ink); }
 .prose pre { background: #221c15; color: #f2ead9; padding: 17px 19px; border-radius: 11px; overflow-x: auto; font-size: 13.5px; line-height: 1.65; }
 .prose pre code { background: none; padding: 0; color: inherit; }

@@ -71,7 +71,7 @@ const byType = TYPE_ORDER.map((t) => ({
   ))}
 
   <p class="sb-label">原理</p>
-  <a class="sb-link" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>全部原理（7 类）</a>
+  <a class="sb-link" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>全部原理（{PRINCIPLE_GROUPS.length} 类）</a>
   {PRINCIPLE_GROUPS.map((g) => {
     const items = principles.filter((p) => (p.data.group ?? 'method') === g.id);
     if (!items.length) return null;

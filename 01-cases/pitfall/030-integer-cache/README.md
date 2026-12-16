@@ -6,7 +6,7 @@ angle: "-128~127 之间是缓存对象，之外是不同对象"
 layer: business
 stage: half
 order: 30
-principles: [pitfalls, modeling]
+principles: [pitfalls, modeling, concurrency]
 ---
 
 # 030 · `Integer` 用 `==` 比较为什么有时对有时错

@@ -66,7 +66,7 @@ const gitFiles = (pattern) =>
 
 /* ---------------- 1. 原理层 ---------------- */
 
-const GROUPS = ['method', 'stability', 'data', 'domain', 'performance', 'evolution', 'security'];
+const GROUPS = ['method', 'stability', 'data', 'domain', 'performance', 'evolution', 'concurrency', 'security'];
 
 const SUB_PRINCIPLES = ['cache', 'async', 'shard', 'quota', 'lock', 'push', 'dtx', 'consistency'];
 
