@@ -6,7 +6,7 @@ angle: 不要用多个布尔字段拼状态，会长出非法组合
 layer: business
 stage: half
 order: 33
-principles: [modeling, idempotency, pitfalls, reconciliation, settlement]
+principles: [modeling, idempotency, pitfalls, reconciliation, settlement, transactions]
 ---
 
 # 033 · 订单状态机怎么建模

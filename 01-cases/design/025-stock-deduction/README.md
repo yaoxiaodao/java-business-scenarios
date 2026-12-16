@@ -6,7 +6,7 @@ angle: 同一道题，100 件和 100 万件要用完全不同的解
 layer: persistence
 stage: half
 order: 25
-principles: [derivation, tradeoff, lock, idempotency, cache, reconciliation]
+principles: [derivation, tradeoff, lock, idempotency, cache, reconciliation, transactions]
 ---
 
 # 025 · 库存扣减的五种做法与选型

@@ -6,7 +6,7 @@ angle: 锁的难点在「持有者是谁」和「过期了怎么办」
 layer: middleware
 stage: half
 order: 20
-principles: [pitfalls, lock, idempotency]
+principles: [pitfalls, lock, idempotency, transactions]
 ---
 
 # 020 · 分布式锁的三个经典错误

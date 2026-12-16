@@ -6,7 +6,7 @@ angle: 注解不是魔法，它靠代理，而代理会被自调用绕过
 layer: persistence
 stage: worked
 order: 19
-principles: [pitfalls, idempotency]
+principles: [pitfalls, idempotency, transactions]
 ---
 
 # 019 · `@Transactional` 为什么没生效

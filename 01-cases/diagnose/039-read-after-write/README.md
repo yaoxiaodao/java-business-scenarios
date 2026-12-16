@@ -6,7 +6,7 @@ angle: 不是登录的 bug，是「写主库、读从库」的时间差
 layer: persistence
 stage: half
 order: 39
-principles: [consistency, diagnosis, tradeoff, reconciliation]
+principles: [consistency, diagnosis, tradeoff, reconciliation, transactions]
 ---
 
 # 039 · 刚注册就登录失败（写后读不一致）

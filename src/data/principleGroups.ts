@@ -78,6 +78,14 @@ export const PRINCIPLE_GROUPS: PrincipleGroup[] = [
     scope: '可见性 / 原子性 / 有序性 / 锁 / 线程池与线程模型 / 内存与 GC',
     future: '虚拟线程、协程、无锁结构、GC 调优、线程池治理',
   },
+  {
+    id: 'database',
+    order: 9,
+    label: '数据库与事务',
+    question: '这条 SQL / 这个事务在并发下对不对',
+    scope: '事务边界 / 隔离级别 / MVCC / 行锁·间隙锁·死锁 / 乐观悲观锁 / 分片与迁移',
+    future: '分库分表中间件、在线 DDL、存储引擎原理、数据库选型',
+  },
 ];
 
 export const GROUP_BY_ID: Record<string, PrincipleGroup> = Object.fromEntries(
