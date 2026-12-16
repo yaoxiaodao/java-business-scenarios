@@ -6,7 +6,7 @@ angle: 轮询模型在千万级就直接死了
 layer: middleware
 stage: half
 order: 9
-principles: [derivation, tradeoff, async, shard, push]
+principles: [derivation, tradeoff, async, shard, push, backpressure]
 ---
 
 # 009 · 千万级实时聊天系统怎么设计

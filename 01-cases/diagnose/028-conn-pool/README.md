@@ -6,7 +6,7 @@ angle: 连接池耗尽几乎总是「某个地方没释放」或「某个地方�
 layer: persistence
 stage: half
 order: 28
-principles: [diagnosis, tradeoff, pitfalls]
+principles: [diagnosis, tradeoff, pitfalls, backpressure]
 ---
 
 # 028 · 数据库连接池耗尽，怎么查

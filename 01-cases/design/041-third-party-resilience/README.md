@@ -6,7 +6,7 @@ angle: 你控制不了对方，只能控制「自己被拖多久」
 layer: integration
 stage: half
 order: 41
-principles: [derivation, tradeoff, quota, consistency]
+principles: [derivation, tradeoff, quota, consistency, backpressure]
 ---
 
 # 041 · 第三方调用怎么治理（超时/重试/熔断）

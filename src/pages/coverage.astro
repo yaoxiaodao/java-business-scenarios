@@ -40,12 +40,12 @@ const uninstantiated = principles.filter(
 const stageLabel: Record<string, string> = { worked: '完整示范', half: '半留白', full: '全留白' };
 
 const nextBatch = [
-  { name: '综合题第四批', why: '0 点开售全链路、BFF 化、数据平台选型', diff: '综合题现有 6 篇' },
-  { name: '资金与对账专题', why: '清结算、日终对账、差异处理', diff: '024/047 只覆盖了一部分' },
-  { name: '容量与成本（原理 21）', why: '目前只有 051 综合题承载', diff: '缺独立原理' },
+  { name: '稳定性四件套选型', why: '限流/熔断/隔离/降级 分散在 5 篇案例，缺决策表', diff: '原理 21 之后最该补' },
+  { name: '近似计算与概率结构', why: 'Bloom/HLL/采样/Geohash 同一思想的四种形态', diff: '原理层 0 次提及' },
+  { name: '对账与守恒', why: '出现 19 篇案例但仍无专篇', diff: '一致性的最后一道' },
+  { name: '兼容性与接口演进', why: '只加不删/双写/版本化，回滚能力的前提', diff: '散在 026/044/058' },
+  { name: '资金与对账专题', why: '清结算、日终对账、差异处理', diff: '024/047 只覆盖一部分' },
   { name: '多活与容灾', why: '同城双活、异地多活、RTO/RPO', diff: '维度缺失' },
-  { name: '安全第四批', why: '越权自动化检测、密钥轮换落地', diff: '安全已有 6 篇' },
-  { name: '表达层持续打磨', why: '02-playbook 已有 4 篇（45 分钟脚本/追问/没做过/反问）', diff: '可加「模拟面试评分表」' },
 ];
 ---
 
