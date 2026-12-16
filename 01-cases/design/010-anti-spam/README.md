@@ -6,7 +6,7 @@ angle: 挡在应用层的方案，都会先被应用层自己的容量卡死
 layer: integration
 stage: half
 order: 10
-principles: [derivation, tradeoff, quota, cache, lock, stability-kit]
+principles: [derivation, tradeoff, quota, cache, lock, stability-kit, adversarial]
 ---
 
 # 010 · 接口被刷百万 QPS，怎么防

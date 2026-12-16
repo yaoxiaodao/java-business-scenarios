@@ -6,7 +6,7 @@ angle: 开放平台没有「登录态」——用密钥 + 签名 + 时间戳 + n
 layer: security
 stage: half
 order: 62
-principles: [security, idempotency]
+principles: [security, idempotency, time]
 ---
 
 # 062 · 开放平台接口怎么签名与防重放

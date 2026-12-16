@@ -6,7 +6,7 @@ angle: 「登录」和「鉴权」是两个量级完全不同的问题
 layer: integration
 stage: half
 order: 8
-principles: [derivation, tradeoff, cache, lock, idempotency]
+principles: [derivation, tradeoff, cache, lock, idempotency, permissions]
 ---
 
 # 008 · 如何实现一个登录功能

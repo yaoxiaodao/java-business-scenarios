@@ -6,7 +6,7 @@ angle: 90% 的越权不是没做鉴权，是只做了「登录校验」没做「
 layer: security
 stage: worked
 order: 52
-principles: [security, pitfalls]
+principles: [security, pitfalls, permissions]
 ---
 
 # 052 · 越权：为什么「登录了」不等于「能看」

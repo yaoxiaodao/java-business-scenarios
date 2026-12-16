@@ -6,7 +6,7 @@ angle: 隔离强度、成本、演进难度三者不可兼得——按租户体�
 layer: persistence
 stage: half
 order: 59
-principles: [security, shard, tradeoff]
+principles: [security, shard, tradeoff, permissions]
 ---
 
 # 059 · 多租户 SaaS 怎么做数据隔离

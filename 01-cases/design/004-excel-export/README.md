@@ -6,7 +6,7 @@ angle: 内存不在 Excel 那一层，在 JDBC 结果集那一层
 layer: runtime
 stage: half
 order: 4
-principles: [derivation, tradeoff, memory, quota]
+principles: [derivation, tradeoff, memory, quota, capacity-cost]
 ---
 
 # 004 · 百万级数据导出 Excel 不 OOM

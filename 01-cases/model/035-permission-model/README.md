@@ -6,7 +6,7 @@ angle: 从「谁能做什么」到「谁能对哪些数据做什么」
 layer: business
 stage: half
 order: 35
-principles: [modeling, tradeoff, cache]
+principles: [modeling, tradeoff, cache, permissions]
 ---
 
 # 035 · 权限模型怎么建模（RBAC 的边界在哪）

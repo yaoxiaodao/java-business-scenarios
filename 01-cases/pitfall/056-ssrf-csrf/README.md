@@ -6,7 +6,7 @@ angle: 你以为在跑自己的代码，其实在替攻击者发请求
 layer: security
 stage: half
 order: 56
-principles: [security, pitfalls]
+principles: [security, pitfalls, adversarial]
 ---
 
 # 056 · SSRF 与 CSRF：让服务器替你做事

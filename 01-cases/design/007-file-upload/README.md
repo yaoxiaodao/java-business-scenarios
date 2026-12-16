@@ -6,7 +6,7 @@ angle: 应用服务器一个字都不该存
 layer: integration
 stage: half
 order: 7
-principles: [derivation, tradeoff, async, lock]
+principles: [derivation, tradeoff, async, lock, capacity-cost]
 ---
 
 # 007 · 文件上传功能怎么设计

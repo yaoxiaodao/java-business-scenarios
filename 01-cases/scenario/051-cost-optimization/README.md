@@ -6,7 +6,7 @@ angle: 省钱不是砍机器，是找出「花钱但没用」的那部分
 layer: overview
 stage: worked
 order: 51
-principles: [capacity, tradeoff, request-chain, observability]
+principles: [capacity, tradeoff, request-chain, observability, capacity-cost]
 ---
 
 # 051 · 账单砍一半：成本优化的正确切入顺序

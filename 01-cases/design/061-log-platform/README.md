@@ -6,7 +6,7 @@ angle: 日志是「写多读少 + 可丢 + 可延后」——把它当搜索系�
 layer: middleware
 stage: half
 order: 61
-principles: [search-index, capacity, tradeoff, observability, backpressure, approximation]
+principles: [search-index, capacity, tradeoff, observability, backpressure, approximation, capacity-cost]
 ---
 
 # 061 · 日志平台：10 万 QPS 写日志还能查

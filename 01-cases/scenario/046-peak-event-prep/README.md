@@ -6,7 +6,7 @@ angle: 这是一道组合题——七条原理要同时成立，还要互相不�
 layer: overview
 stage: worked
 order: 46
-principles: [capacity, derivation, diagnosis, request-chain, testing, tradeoff, stability-kit, approximation]
+principles: [capacity, derivation, diagnosis, request-chain, testing, tradeoff, stability-kit, approximation, capacity-cost]
 ---
 
 # 046 · 大促战备：从容量规划到当天值守

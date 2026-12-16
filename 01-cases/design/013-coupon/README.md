@@ -6,7 +6,7 @@ angle: 和秒杀的差别是「每人限领」，瓶颈从库存变成幂等
 layer: business
 stage: half
 order: 13
-principles: [derivation, tradeoff, cache, async, lock, idempotency, approximation, reconciliation]
+principles: [derivation, tradeoff, cache, async, lock, idempotency, approximation, reconciliation, capacity-cost, adversarial]
 ---
 
 # 013 · 从零搭建 10W QPS 优惠券系统

@@ -6,7 +6,7 @@ angle: 上传的不是文件，是「会被执行的东西」
 layer: security
 stage: half
 order: 57
-principles: [security, pitfalls]
+principles: [security, pitfalls, time]
 ---
 
 # 057 · 反序列化与文件上传漏洞

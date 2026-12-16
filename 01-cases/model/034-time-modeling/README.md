@@ -6,7 +6,7 @@ angle: 「一天」是个陷阱——它不是 86400 秒
 layer: business
 stage: half
 order: 34
-principles: [modeling, indexing]
+principles: [modeling, indexing, time]
 ---
 
 # 034 · 时间、时区与有效期怎么建模
