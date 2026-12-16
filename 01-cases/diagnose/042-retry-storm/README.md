@@ -6,7 +6,7 @@ angle: 流量暴涨 4 倍，但业务量没变——这就是重试
 layer: integration
 stage: half
 order: 42
-principles: [diagnosis, request-chain, tradeoff, backpressure, stability-kit, capacity-cost]
+principles: [diagnosis, request-chain, tradeoff, backpressure, stability-kit, capacity-cost, dependency]
 ---
 
 # 042 · 一次抖动引发全站雪崩（重试风暴排查）

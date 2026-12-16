@@ -6,7 +6,7 @@ angle: 幂等键选错，等于没做幂等
 layer: integration
 stage: half
 order: 43
-principles: [idempotency, pitfalls, tradeoff, adversarial, settlement, messaging]
+principles: [idempotency, pitfalls, tradeoff, adversarial, settlement, messaging, dependency]
 ---
 
 # 043 · 重试导致重复下单（幂等键选错）

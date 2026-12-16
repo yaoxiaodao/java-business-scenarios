@@ -6,7 +6,7 @@ angle: 无界队列是最贵的错误——它让拒绝策略永远不触发
 layer: runtime
 stage: half
 order: 21
-principles: [pitfalls, diagnosis, tradeoff, backpressure, stability-kit, concurrency]
+principles: [pitfalls, diagnosis, tradeoff, backpressure, stability-kit, concurrency, dependency]
 ---
 
 # 021 · 线程池参数与打满排查
