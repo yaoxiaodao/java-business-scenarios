@@ -52,7 +52,7 @@ export const PRINCIPLE_GROUPS: PrincipleGroup[] = [
     label: '存储与性能',
     question: '快不快、省不省',
     scope: '索引·检索 / 内存与批处理 / 近似计算 / 连接模型',
-    future: '缓存体系、消息中间件、数据库内核、向量检索',
+    future: '消息中间件、数据库内核、压缩与编码、向量检索',
   },
   {
     id: 'evolution',
