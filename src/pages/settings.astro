@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import SettingsPanel from '../components/SettingsPanel.vue';
+---
+<Base title="AI 设置" kind="other">
+  <SettingsPanel client:only="vue" />
+</Base>

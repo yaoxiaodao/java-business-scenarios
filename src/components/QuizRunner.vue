@@ -9,6 +9,8 @@ const props = defineProps<{
   title: string;
   sections: QuizSection[];
   answerMap: Record<string, AnswerRef>;
+  /** 返回原文的地址（「我的案例」里用它指回 /my-cases） */
+  backHref?: string;
 }>();
 
 type Answer = 'ok' | 'stuck';
@@ -156,8 +158,8 @@ function answer(v: Answer) {
       label: q.label,
       qid: q.qid,
       text: q.text,
-      answerHref: ref0?.href,
-      answerLabel: ref0?.label,
+      answerHref: ref0?.href ?? props.backHref,
+      answerLabel: ref0?.label ?? (props.backHref ? '回我的案例' : undefined),
     });
     savedNotice.value = `已记入断点清单：${q.qid}`;
   } else {
@@ -248,7 +250,7 @@ function restart() {
       <p v-if="savedNotice" class="notice">
         {{ savedNotice }}
         <a v-if="currentAnswerRef" :href="currentAnswerRef.href">去读答案：{{ currentAnswerRef.label }}</a>
-        <a v-else :href="`/cases/${slug}`">回去读原文</a>
+        <a v-else :href="backHref ?? `/cases/${slug}`">回去读原文</a>
       </p>
       <p v-else-if="currentSection" class="sectiondesc">本组：{{ currentSection.desc }}</p>
     </div>
@@ -268,7 +270,7 @@ function restart() {
         </ul>
       </div>
       <div class="actions">
-        <a class="btn" :href="`/cases/${slug}`">回读原文</a>
+        <a class="btn" :href="backHref ?? `/cases/${slug}`">回读原文</a>
         <a class="btn ghost" href="/breakpoints">去断点清单</a>
         <button class="btn ghost" @click="restart">再测一遍</button>
       </div>

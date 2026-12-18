@@ -1,0 +1,149 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue';
+import { marked } from 'marked';
+import {
+  copyText, download, getMyCases, removeMyCase, toQuestionsFile, toReadmeFile, type MyCase,
+} from '../lib/myCases';
+import { parseQuestions } from '../lib/questions';
+import QuizRunner from './QuizRunner.vue';
+
+const list = ref<MyCase[]>([]);
+const openLid = ref<string | null>(null);
+const quizLid = ref<string | null>(null);
+const copied = ref('');
+
+function reload() {
+  list.value = getMyCases();
+}
+onMounted(reload);
+
+const quizCase = computed(() => list.value.find((c) => c.lid === quizLid.value) ?? null);
+const quizSections = computed(() =>
+  quizCase.value ? parseQuestions(quizCase.value.questions) : [],
+);
+
+function md(s: string) {
+  return marked.parse(s ?? '', { async: false }) as string;
+}
+
+function del(c: MyCase) {
+  if (!confirm(`删除「${c.meta.title}」？（只删本地，不影响任何站内内容）`)) return;
+  removeMyCase(c.lid);
+  if (openLid.value === c.lid) openLid.value = null;
+  if (quizLid.value === c.lid) quizLid.value = null;
+  reload();
+}
+
+async function copy(c: MyCase) {
+  await copyText(`${toReadmeFile(c)}\n\n<!-- questions.md below -->\n\n${toQuestionsFile(c)}`);
+  copied.value = c.lid;
+  setTimeout(() => (copied.value = ''), 1500);
+}
+
+function dateOf(ts: number) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+</script>
+
+<template>
+  <div class="mine">
+    <p class="kicker">我的案例（本地）</p>
+    <h1>AI 生成 / 自己收的案例</h1>
+    <p class="lede">
+      存在你自己的浏览器里（localStorage），<strong>不会进站内内容</strong>，也不会影响覆盖率。
+      可以在这里<strong>自测</strong>（复用站内自测器：30 秒计时 + 答不出进断点清单），
+      也可以<strong>导出</strong>成 README.md / questions.md 放进 <code>01-cases/</code> 变成正式案例。
+    </p>
+
+    <div class="row" style="margin: 18px 0">
+      <a class="btn" href="/ask">+ 用 AI 拆解一个场景</a>
+      <span class="small muted">共 {{ list.length }} 篇</span>
+    </div>
+
+    <p v-if="!list.length" class="empty">
+      还没有。去 <a href="/ask">/ask</a> 输入一个场景试试（需要先在
+      <a href="/settings">/settings</a> 配置模型）。
+    </p>
+
+    <!-- 自测模式 -->
+    <div v-if="quizCase" class="quizwrap">
+      <div class="row" style="margin-bottom: 12px">
+        <b>{{ quizCase.meta.title }} · 自测</b>
+        <button class="btn ghost sm" style="margin-left: auto" @click="quizLid = null">关闭自测</button>
+      </div>
+      <QuizRunner
+        :slug="`my-${quizCase.lid}`"
+        :title="quizCase.meta.title"
+        :sections="quizSections"
+        :answer-map="{}"
+        back-href="/my-cases"
+      />
+    </div>
+
+    <div v-for="c in list" :key="c.lid" class="card case">
+      <div class="row head">
+        <span class="pill">{{ String(c.order).padStart(3, '0') }}</span>
+        <span class="tag">{{ c.meta.type }}</span>
+        <span class="tag">{{ c.meta.layer }}</span>
+        <span class="small muted" style="margin-left: auto">{{ dateOf(c.createdAt) }}</span>
+      </div>
+      <h3>{{ c.meta.title }}</h3>
+      <p class="angle">{{ c.meta.angle }}</p>
+
+      <div class="row actions">
+        <button class="btn ghost sm" @click="openLid = openLid === c.lid ? null : c.lid">
+          {{ openLid === c.lid ? '收起' : '展开阅读' }}
+        </button>
+        <button class="btn sm" @click="quizLid = c.lid">自测（{{ parseQuestions(c.questions).reduce((n, s) => n + s.items.length, 0) }} 题）</button>
+        <button class="btn ghost sm" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.README.md`, toReadmeFile(c))">导出 README.md</button>
+        <button class="btn ghost sm" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.questions.md`, toQuestionsFile(c))">导出 questions.md</button>
+        <button class="btn ghost sm" @click="copy(c)">{{ copied === c.lid ? '已复制 ✓' : '复制全文' }}</button>
+        <button class="btn danger sm" @click="del(c)">删除</button>
+      </div>
+
+      <details v-if="openLid === c.lid" class="full" open>
+        <summary>原文</summary>
+        <div class="md" v-html="md(c.readme)" />
+        <div class="md" v-html="md(c.questions)" />
+        <p v-if="c.scenario" class="small muted" style="padding: 0 18px 14px">
+          原始输入：{{ c.scenario }}
+          <template v-if="c.qa?.length">
+            ｜ 确认了 {{ c.qa.length }} 条：{{ c.qa.map((x) => x.answer).join('；') }}
+          </template>
+        </p>
+      </details>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.mine { max-width: 940px; }
+.kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+h1 { margin: 0 0 8px; }
+.lede { color: var(--ink-2); max-width: 66ch; }
+.empty { background: var(--paper-2); border-radius: 10px; padding: 16px 18px; color: var(--ink-3); font-size: 14px; }
+.case { margin-bottom: 14px; }
+.head { margin-bottom: 8px; }
+.tag { font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); }
+.case h3 { margin: 4px 0 4px; }
+.angle { color: var(--ink-3); font-size: 13.5px; margin: 0 0 12px; }
+.btn.sm { padding: 5px 10px; font-size: 12.5px; }
+.full { margin-top: 14px; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+.full > summary { cursor: pointer; padding: 10px 15px; background: var(--paper-2); font-size: 13px; font-weight: 600; list-style: none; }
+.full > summary::-webkit-details-marker { display: none; }
+.full > summary::before { content: '▾ '; color: var(--accent); }
+.md { padding: 4px 18px; max-height: 520px; overflow: auto; }
+.md :deep(h1) { font-size: 21px; }
+.md :deep(h2) { font-size: 18px; margin: 20px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.md :deep(table) { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 12px 0; }
+.md :deep(th), .md :deep(td) { border: 1px solid var(--line); padding: 6px 9px; }
+.md :deep(th) { background: var(--paper-2); }
+.md :deep(blockquote) { margin: 12px 0; padding: 10px 14px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+.md :deep(code) { font-family: var(--mono); font-size: .88em; background: var(--paper-3); padding: 1px 5px; border-radius: 4px; }
+.md :deep(pre) { background: #221c15; color: #f2ead9; padding: 12px 14px; border-radius: 9px; overflow-x: auto; }
+.md :deep(pre code) { background: none; padding: 0; color: inherit; }
+.md :deep(details) { border: 1px solid var(--line-2); border-radius: 9px; padding: 8px 12px; margin: 10px 0; background: #fff; }
+.md :deep(summary) { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.quizwrap { margin-bottom: 20px; }
+</style>
