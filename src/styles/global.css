@@ -161,9 +161,14 @@ html.sb-collapsed .sidebar { padding-left: 0; padding-right: 0; opacity: 0; poin
 
 /* ================= 内容区 ================= */
 .content { min-width: 0; padding: 40px 44px 96px; }
-.content-inner { max-width: var(--content-max); }
+.content-inner { max-width: var(--content-max); margin-inline: auto; transition: max-width .22s ease; }
 .content-inner.wide { max-width: 1180px; }
 .content-inner.fluid { max-width: 100%; }
+
+/* 侧栏收起 = 内容区吃掉那 292px：放宽上限并居中，而不是整体左移留白 */
+html.sb-collapsed .content-inner { max-width: 1240px; }
+html.sb-collapsed .content-inner.wide { max-width: 1480px; }
+html.sb-collapsed .content { padding-left: 30px; padding-right: 30px; }
 
 footer.pagefoot { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; font-size: 13px; color: var(--ink-3); }
 
