@@ -235,8 +235,12 @@ export async function chat(
   // 非流式
   if (!opts.onDelta) {
     const json = await res.json();
-    const content = json?.choices?.[0]?.message?.content ?? '';
+    const choice = json?.choices?.[0];
+    const content = choice?.message?.content ?? '';
     if (!content) throw new Error('模型返回空内容');
+    if (choice?.finish_reason === 'length') {
+      throw new Error(`输出被截断（达到 max_tokens=${body.max_tokens}）——请减少单次生成量或调大 max_tokens`);
+    }
     return content;
   }
 
@@ -245,6 +249,7 @@ export async function chat(
   const decoder = new TextDecoder();
   let buf = '';
   let full = '';
+  let finish: string | null = null;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -258,7 +263,9 @@ export async function chat(
       if (payload === '[DONE]') continue;
       try {
         const j = JSON.parse(payload);
-        const delta: string = j?.choices?.[0]?.delta?.content ?? '';
+        const ch = j?.choices?.[0];
+        if (ch?.finish_reason) finish = ch.finish_reason;
+        const delta: string = ch?.delta?.content ?? '';
         if (delta) {
           full += delta;
           opts.onDelta(delta);
@@ -267,6 +274,9 @@ export async function chat(
         /* 忽略无法解析的行 */
       }
     }
+  }
+  if (finish === 'length') {
+    throw new Error(`输出被截断（达到 max_tokens=${body.max_tokens}）——请减少单次生成量或调大 max_tokens`);
   }
   if (!full) {
     // 有些端点不支持「流式 + json_object」：回退成非流式再试一次

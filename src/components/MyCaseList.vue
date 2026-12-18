@@ -95,9 +95,14 @@ function dateOf(ts: number) {
         <button class="btn ghost sm" @click="openLid = openLid === c.lid ? null : c.lid">
           {{ openLid === c.lid ? '收起' : '展开阅读' }}
         </button>
-        <button class="btn sm" @click="quizLid = c.lid">自测（{{ parseQuestions(c.questions).reduce((n, s) => n + s.items.length, 0) }} 题）</button>
+        <button
+          class="btn sm"
+          :disabled="!c.questions?.trim()"
+          :title="c.questions?.trim() ? '' : '这篇还没生成自测题'"
+          @click="quizLid = c.lid"
+        >{{ c.questions?.trim() ? `自测（${parseQuestions(c.questions).reduce((n, s) => n + s.items.length, 0)} 题）` : '无自测题' }}</button>
         <button class="btn ghost sm" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.README.md`, toReadmeFile(c))">导出 README.md</button>
-        <button class="btn ghost sm" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.questions.md`, toQuestionsFile(c))">导出 questions.md</button>
+        <button class="btn ghost sm" :disabled="!c.questions?.trim()" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.questions.md`, toQuestionsFile(c))">导出 questions.md</button>
         <button class="btn ghost sm" @click="copy(c)">{{ copied === c.lid ? '已复制 ✓' : '复制全文' }}</button>
         <button class="btn danger sm" @click="del(c)">删除</button>
       </div>
@@ -105,7 +110,8 @@ function dateOf(ts: number) {
       <details v-if="openLid === c.lid" class="full" open>
         <summary>原文</summary>
         <div class="md" v-html="md(c.readme)" />
-        <div class="md" v-html="md(c.questions)" />
+        <div v-if="c.questions?.trim()" class="md" v-html="md(c.questions)" />
+        <p v-else class="small muted" style="padding: 0 18px 12px">（这篇只生成了正文，还没有自测题）</p>
         <p v-if="c.scenario" class="small muted" style="padding: 0 18px 14px">
           原始输入：{{ c.scenario }}
           <template v-if="c.qa?.length">

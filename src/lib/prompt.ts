@@ -120,28 +120,43 @@ export function clarifyMessages(
   ];
 }
 
-const GENERATE_SCHEMA = `只输出 JSON（不要 markdown 围栏、不要解释），格式：
+const README_SCHEMA = `只输出 JSON（不要 markdown 围栏、不要解释），格式：
 {
   "meta": {
     "slug": "kebab-case-english-slug",
     "title": "中文标题（不含编号）",
     "angle": "一句话说清这个场景的独特矛盾",
-    "layer": "见上",
-    "type": "design",
+    "layer": "business | persistence | middleware | integration | runtime | security | quality | overview",
+    "type": "design | diagnose | pitfall | model | scenario",
     "principles": ["derivation", "tradeoff"],
     "stage": "half"
   },
-  "readme": "案例正文 markdown（不含 frontmatter，从引用块开始；S1–S5 标题原样）",
-  "questions": "追问链 markdown（A–D 四组，每题带缩进 3 空格的 <details> 参考答案）"
+  "readme": "案例正文 markdown（不含 frontmatter，从引用块开始）"
 }
 注意：
-- readme 里的二级标题必须原样是「## S1 定性 / ## S2 定量 / ## S3 找塌陷点 / ## S4 单手段加固 / ## S5 失效剧本」，最后要有「## 迁移提示」。
-- S4/S5 里用 <details><summary>点开：...</summary> ... </details> 折叠，折叠内小标题用 **L1 · ...** 而不是 ###。
-- questions 里四个组必须分别叫「## A 组 · 边界」「## B 组 · 失效」「## C 组 · 极端量级」「## D 组 · 迁移」，共 16–20 题，每题都必须有参考答案。
-- readme 里所有数字都是假设时，要写明「假设」。
-- 引用站内原理只写 id；引用站内案例写「同 001」这种形式。`;
+- readme 的二级标题（design 题）必须原样是「## S1 定性 / ## S2 定量 / ## S3 找塌陷点 / ## S4 单手段加固 / ## S5 失效剧本」，最后要有「## 迁移提示」。
+  （其他题型按对应模板写 4 个以上二级标题。）
+- S4/S5 用 <details><summary>点开：...</summary> ... </details> 折叠，折叠内小标题用 **L1 · ...** 而不是 ###。
+- 数字是假设时要写明「假设」。
+- 只写正文，**不要**在这一步输出追问链（下一步再生成）。`;
 
-export function generateMessages(
+const QUIZ_SCHEMA = (part: string) => `只输出 JSON（不要 markdown 围栏、不要解释），格式：
+{
+  "questions": "追问链 markdown 片段"
+}
+要求：
+- 这次只写两个组：${part === 'AB' ? '「## A 组 · 边界」和「## B 组 · 失效」' : '「## C 组 · 极端量级」和「## D 组 · 迁移」'}，每组 4 题（共 8 题）。
+- 每组内题目编号从 1 开始；题干下面空一行，缩进 3 空格写：
+     <details><summary>参考答案</summary>
+  
+     答案正文（2–4 句，说清判据与取舍）
+  
+     </details>
+- 每题都必须有参考答案。
+- 题目要针对案例正文里的具体取舍与代价，不要泛泛而谈。
+- 只输出这两组，不要写其他组。`;
+
+export function readmeMessages(
   c: Corpus,
   scenario: string,
   rounds: QARound[],
@@ -155,7 +170,32 @@ export function generateMessages(
     { role: 'system', content: buildSystem(c) },
     {
       role: 'user',
-      content: `场景：\n「${scenario}」${qa}\n\n信息已经足够。请按方法论生成一篇完整案例包（正文 + 追问链）。\n\n${GENERATE_SCHEMA}`,
+      content: `场景：\n「${scenario}」${qa}\n\n信息已经足够。第一步：先生成**案例正文**（meta + readme）。追问链下一步再生成。\n\n${README_SCHEMA}`,
+    },
+  ];
+}
+
+/** 追问链分两批（A/B 与 C/D），避免一次性输出太长被截断 */
+export function quizMessages(
+  c: Corpus,
+  scenario: string,
+  rounds: QARound[],
+  meta: unknown,
+  readme: string,
+  part: 'AB' | 'CD',
+): ChatMessage[] {
+  const qa =
+    rounds.length > 0
+      ? '\n\n确认到的信息：\n' +
+        rounds.map((r, i) => `${i + 1}. ${r.question}\n   回答：${r.answer}`).join('\n')
+      : '';
+  return [
+    { role: 'system', content: buildSystem(c) },
+    {
+      role: 'user',
+      content: `场景：\n「${scenario}」${qa}\n\n已生成的案例正文如下（元信息：${JSON.stringify(
+        meta,
+      )}）：\n\n-------\n${readme}\n-------\n\n现在第二步：基于这篇正文生成追问链的**其中两个组**。\n\n${QUIZ_SCHEMA(part)}`,
     },
   ];
 }
