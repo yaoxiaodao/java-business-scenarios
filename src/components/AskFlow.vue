@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { marked } from 'marked';
 import {
   chat, extractJSON, getAISettings, isConfigured, type AISettings, type ChatMessage,
@@ -10,8 +10,11 @@ import {
 } from '../lib/prompt';
 import { validateCase, type GeneratedCase, type ValidationResult } from '../lib/validateCase';
 import {
-  copyText, download, saveMyCase, toQuestionsFile, toReadmeFile, type MyCase,
+  copyText, download, getMyCases, saveMyCase, toQuestionsFile, toReadmeFile, type MyCase,
 } from '../lib/myCases';
+import {
+  clearSession, loadSession, saveSession, sinceText, type AskSession,
+} from '../lib/askSession';
 
 const EXAMPLES = [
   '设计一个门店排队叫号系统',
@@ -49,14 +52,85 @@ const corpus = ref<Corpus | null>(null);
 const elapsed = ref(0);
 const received = computed(() => streamText.value.length);
 let timer: number | undefined;
+let tick = 0;
 let t0 = 0;
 let abortCtl: AbortController | null = null;
+
+/** 上次请求是否被中断（页面刷新/关标签/后台被丢弃） */
+const interrupted = ref<{ kind: 'clarify' | 'generate'; at: number; chars: number } | null>(null);
 
 onMounted(async () => {
   settings.value = getAISettings();
   const res = await fetch('/corpus.json');
   corpus.value = await res.json();
+  restore();
 });
+
+function restore() {
+  const s = loadSession();
+  if (!s) return;
+  scenario.value = s.scenario ?? '';
+  rounds.value = s.rounds ?? [];
+  pending.value = s.pending ?? null;
+  result.value = s.result ?? null;
+  validation.value = s.validation ?? null;
+  // 已自动存入的案例：从本地库里取回真实对象（模板会用到 meta.type 等字段）
+  saved.value = s.savedLid ? (getMyCases().find((x) => x.lid === s.savedLid) ?? null) : null;
+  if (s.running) {
+    // 上次落盘时正在请求 → 说明中途断了（刷新/关页/被系统回收）
+    interrupted.value = {
+      kind: s.running,
+      at: s.updatedAt,
+      chars: (s.streamText ?? '').length,
+    };
+    streamText.value = s.streamText ?? '';
+    // 请求已经不在跑了：不要停在「生成中」的假状态
+    stage.value = s.pending ? 'clarify' : 'input';
+  } else {
+    stage.value = s.stage ?? 'input';
+  }
+}
+
+function snapshot(): AskSession {
+  return {
+    stage: stage.value,
+    scenario: scenario.value,
+    rounds: rounds.value,
+    pending: pending.value,
+    result: result.value,
+    validation: validation.value,
+    streamText: streamText.value,
+    running: busyStage.value === 'clarify' ? 'clarify' : busyStage.value === 'generate' ? 'generate' : null,
+    savedLid: saved.value?.lid ?? null,
+    updatedAt: Date.now(),
+  };
+}
+
+/** 页面正在卸载时不再落盘：否则 fetch 被中断 → finally → endBusy 会把 running 覆盖成 null，
+ *  下次打开就检测不到「上次中断了」 */
+let unloading = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => (unloading = true));
+  window.addEventListener('beforeunload', () => (unloading = true));
+}
+
+function persist() {
+  if (unloading) return;
+  saveSession(snapshot());
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && busyStage.value) {
+      elapsed.value = Math.round((performance.now() - t0) / 1000);
+      persist();
+    }
+  });
+}
+// 注意：不要在 unmount/beforeunload 时 persist —— 那时 busyStage 已经是空，
+// 会把「正在请求」的标记覆盖成 null，导致下次打开检测不到中断。
+// 输入框内容也要防丢失
+watch(scenario, () => persist());
 
 const ready = computed(() => Boolean(settings.value && isConfigured(settings.value)));
 const roundNo = computed(() => Math.floor(rounds.value.length / 3) + 1);
@@ -71,7 +145,10 @@ function beginBusy(kind: 'clarify' | 'generate') {
   if (timer) window.clearInterval(timer);
   timer = window.setInterval(() => {
     elapsed.value = Math.round((performance.now() - t0) / 1000);
+    tick = (tick + 1) % 6;
+    if (tick === 0) persist(); // 每 ~1.5s 落盘一次（含流式文本）
   }, 250);
+  persist();
 }
 
 function endBusy() {
@@ -79,6 +156,7 @@ function endBusy() {
   if (timer) window.clearInterval(timer);
   timer = undefined;
   abortCtl = null;
+  persist();
 }
 
 function cancel() {
@@ -106,6 +184,9 @@ function resetAll() {
   streamText.value = '';
   err.value = '';
   saved.value = null;
+  interrupted.value = null;
+  clearSession();
+  persist();
 }
 
 function pickExample(e: string) {
@@ -172,6 +253,7 @@ async function clarify() {
       questions: obj?.questions ?? [],
     };
 
+    persist();
     if (obj?.done && (obj.questions ?? []).length === 0) {
       endBusy();
       stage.value = 'generating';
@@ -229,7 +311,9 @@ async function generate() {
     await acceptJSON(raw, msgs);
   } catch (e) {
     if ((e as Error).name === 'AbortError') return;
-    err.value = (e as Error).message;
+    err.value = `生成中断：${(e as Error).message}`;
+    // 让用户能「重试这一步」，而不是看着任务凭空消失
+    interrupted.value = { kind: 'generate', at: Date.now(), chars: streamText.value.length };
     stage.value = 'clarify';
   } finally {
     endBusy();
@@ -272,12 +356,17 @@ async function acceptJSON(raw: string, msgs: ChatMessage[]) {
   result.value = data;
   validation.value = v;
   stage.value = 'done';
+  interrupted.value = null;
+  // 生成成功就自动存进「我的案例」——不用再点一次，避免关页面丢结果
+  if (!saved.value) save();
+  persist();
 }
 
 /* ---------------- 第 4 步：存 / 导出 ---------------- */
 
 function save() {
   if (!result.value) return;
+  if (saved.value?.lid) return;
   const existing = JSON.parse(localStorage.getItem('jbs:myCases') || '[]');
   const maxOrder = existing.reduce((m: number, x: { order?: number }) => Math.max(m, x.order ?? 0), 71);
   const mc: MyCase = {
@@ -290,6 +379,27 @@ function save() {
   };
   saveMyCase(mc);
   saved.value = mc;
+  persist();
+}
+
+async function retryInterrupted() {
+  const it = interrupted.value;
+  if (!it) return;
+  interrupted.value = null;
+  err.value = '';
+  if (it.kind === 'generate') {
+    await generate();
+  } else {
+    await clarify();
+  }
+}
+
+function dismissInterrupted() {
+  interrupted.value = null;
+  streamText.value = '';
+  if (stage.value === 'generating') stage.value = rounds.value.length ? 'clarify' : 'input';
+  err.value = '上次中断的任务已丢弃。';
+  persist();
 }
 
 function exportReadme() {
@@ -343,6 +453,23 @@ const renderedQ = computed(() => {
         信息够了就直接生成一篇完整案例（S1–S5 + 16 题 + 答案），并跑一遍站内校验。
       </p>
 
+      <!-- 上次中断 -->
+      <div v-if="interrupted" class="banner">
+        <b>上次的任务中断了</b>
+        <span class="small muted">
+          {{ interrupted.kind === 'generate' ? '正在生成案例包' : '正在拆解场景' }} ·
+          {{ sinceText(interrupted.at) }} · 已收到 {{ interrupted.chars }} 字
+        </span>
+        <span class="small muted">
+          （页面刷新、关标签、切到别的页面被系统回收都会中断——进度已存在本机）
+        </span>
+        <div class="row" style="margin-top: 8px">
+          <button class="btn sm" @click="retryInterrupted">重试这一步</button>
+          <button class="btn ghost sm" @click="dismissInterrupted">丢弃</button>
+        </div>
+        <pre v-if="interrupted.chars" class="stream" style="margin-top: 10px">{{ streamText.slice(-800) }}</pre>
+      </div>
+
       <!-- 输入 -->
       <section v-if="stage === 'input' && !busy" class="card">
         <textarea
@@ -363,7 +490,7 @@ const renderedQ = computed(() => {
       </section>
 
       <!-- 澄清 -->
-      <section v-if="stage === 'clarify' && pending && !busy" class="card">
+      <section v-if="stage === 'clarify' && pending && pending.questions.length > 0 && !busy" class="card">
         <p class="kicker">第 {{ roundNo }} 轮确认</p>
 
         <p class="understand">{{ pending.understanding }}</p>
@@ -562,6 +689,11 @@ textarea:focus { outline: none; border-color: var(--accent); }
 }
 .cin:disabled { opacity: .45; }
 
+.banner {
+  background: var(--warn-soft); border: 1px solid #e6d4a8; border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.banner b { font-size: 14px; }
 .working .wlabel { font-size: 14.5px; }
 .wmeta { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); flex-wrap: wrap; margin: 8px 0 10px; }
 .spinner {
