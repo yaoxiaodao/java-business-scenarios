@@ -35,7 +35,8 @@ const pending = ref<{
 
 const picked = reactive<Record<string, string>>({});
 const custom = reactive<Record<string, string>>({});
-const busy = ref(false);
+const busyStage = ref<'' | 'clarify' | 'generate'>('');
+const busy = computed(() => busyStage.value !== '');
 const err = ref('');
 const streamText = ref('');
 const result = ref<GeneratedCase | null>(null);
@@ -45,8 +46,11 @@ const saved = ref<MyCase | null>(null);
 const copied = ref(false);
 const settings = ref<AISettings | null>(null);
 const corpus = ref<Corpus | null>(null);
-let t0 = 0;
 const elapsed = ref(0);
+const received = computed(() => streamText.value.length);
+let timer: number | undefined;
+let t0 = 0;
+let abortCtl: AbortController | null = null;
 
 onMounted(async () => {
   settings.value = getAISettings();
@@ -58,7 +62,39 @@ const ready = computed(() => Boolean(settings.value && isConfigured(settings.val
 const roundNo = computed(() => Math.floor(rounds.value.length / 3) + 1);
 const st = computed(() => settings.value ?? getAISettings());
 
+function beginBusy(kind: 'clarify' | 'generate') {
+  busyStage.value = kind;
+  streamText.value = '';
+  elapsed.value = 0;
+  t0 = performance.now();
+  abortCtl = new AbortController();
+  if (timer) window.clearInterval(timer);
+  timer = window.setInterval(() => {
+    elapsed.value = Math.round((performance.now() - t0) / 1000);
+  }, 250);
+}
+
+function endBusy() {
+  busyStage.value = '';
+  if (timer) window.clearInterval(timer);
+  timer = undefined;
+  abortCtl = null;
+}
+
+function cancel() {
+  abortCtl?.abort();
+  endBusy();
+  err.value = '已取消。';
+}
+
+const stageLabel = computed(() =>
+  busyStage.value === 'generate'
+    ? '正在生成完整案例包（S1–S5 + 16 题 + 答案）…'
+    : '正在拆解场景、准备问题…',
+);
+
 function resetAll() {
+  endBusy();
   stage.value = 'input';
   pending.value = null;
   rounds.value = [];
@@ -92,30 +128,62 @@ async function start() {
 }
 
 async function clarify() {
-  busy.value = true;
+  beginBusy('clarify');
   err.value = '';
   try {
     const msgs = clarifyMessages(corpus.value!, scenario.value.trim(), rounds.value);
-    const raw = await chat(st.value, msgs, { json: true, temperature: 0.2, maxTokens: 1200 });
-    const j = extractJSON(raw) as typeof pending.value & { done?: boolean };
+    const raw = await chat(st.value, msgs, {
+      json: true,
+      temperature: 0.2,
+      maxTokens: 1500,
+      signal: abortCtl?.signal,
+      onDelta: (d) => (streamText.value += d),
+    });
+    let obj: typeof pending.value & { done?: boolean };
+    try {
+      obj = extractJSON(raw) as typeof obj;
+    } catch (e) {
+      // 解析失败：把错误和上下文回喂一次，让模型修 JSON
+      streamText.value = '';
+      const fix = [
+        ...msgs,
+        { role: 'assistant' as const, content: raw.slice(0, 4000) },
+        {
+          role: 'user' as const,
+          content: `你上一次的输出不是合法 JSON（${(e as Error).message.split('\n')[0]}）。请**重新只输出合法 JSON**，不要注释、不要多余逗号，所有字符串内的换行用 \\n 转义。`,
+        },
+      ];
+      const raw2 = await chat(st.value, fix, {
+        json: true,
+        temperature: 0.1,
+        maxTokens: 1500,
+        signal: abortCtl?.signal,
+        onDelta: (d) => (streamText.value += d),
+      });
+      obj = extractJSON(raw2) as typeof obj;
+    }
+
     pending.value = {
-      understanding: j?.understanding ?? '',
-      type: j?.type ?? 'design',
-      layer: j?.layer ?? 'overview',
-      similar: j?.similar ?? [],
-      principles: j?.principles ?? [],
-      questions: j?.questions ?? [],
+      understanding: obj?.understanding ?? '',
+      type: obj?.type ?? 'design',
+      layer: obj?.layer ?? 'overview',
+      similar: obj?.similar ?? [],
+      principles: obj?.principles ?? [],
+      questions: obj?.questions ?? [],
     };
-    if (j?.done && (j.questions ?? []).length === 0) {
+
+    if (obj?.done && (obj.questions ?? []).length === 0) {
+      endBusy();
       stage.value = 'generating';
       await generate();
-    } else {
-      stage.value = 'clarify';
+      return;
     }
+    stage.value = 'clarify';
   } catch (e) {
+    if ((e as Error).name === 'AbortError') return;
     err.value = (e as Error).message;
   } finally {
-    busy.value = false;
+    endBusy();
   }
 }
 
@@ -144,31 +212,27 @@ async function submitAnswers() {
 async function generate() {
   if (!corpus.value) return;
   stage.value = 'generating';
-  busy.value = true;
   err.value = '';
-  streamText.value = '';
   result.value = null;
   validation.value = null;
   repairNote.value = '';
-  elapsed.value = 0;
-  t0 = performance.now();
+  beginBusy('generate');
   const msgs: ChatMessage[] = generateMessages(corpus.value, scenario.value.trim(), rounds.value);
   try {
     const raw = await chat(st.value, msgs, {
       json: true,
       temperature: 0.35,
       maxTokens: 8000,
-      onDelta: (d) => {
-        streamText.value += d;
-        elapsed.value = Math.round((performance.now() - t0) / 1000);
-      },
+      signal: abortCtl?.signal,
+      onDelta: (d) => (streamText.value += d),
     });
     await acceptJSON(raw, msgs);
   } catch (e) {
+    if ((e as Error).name === 'AbortError') return;
     err.value = (e as Error).message;
     stage.value = 'clarify';
   } finally {
-    busy.value = false;
+    endBusy();
   }
 }
 
@@ -190,7 +254,7 @@ async function acceptJSON(raw: string, msgs: ChatMessage[]) {
   if (v.errors.length > 0) {
     repairNote.value = `首次校验未通过（${v.errors.length} 项），已把错误清单回喂给模型重试…`;
     const fix = repairMessages(c, msgs, raw, v.errors);
-    const raw2 = await chat(st.value, fix, { json: true, temperature: 0.2, maxTokens: 8000 });
+    const raw2 = await chat(st.value, fix, { json: true, temperature: 0.2, maxTokens: 8000, signal: abortCtl?.signal });
     try {
       const data2 = extractJSON(raw2) as GeneratedCase;
       const v2 = validateCase(data2, knownP, knownC);
@@ -280,7 +344,7 @@ const renderedQ = computed(() => {
       </p>
 
       <!-- 输入 -->
-      <section v-if="stage === 'input'" class="card">
+      <section v-if="stage === 'input' && !busy" class="card">
         <textarea
           v-model="scenario"
           rows="3"
@@ -299,7 +363,7 @@ const renderedQ = computed(() => {
       </section>
 
       <!-- 澄清 -->
-      <section v-if="stage === 'clarify' && pending" class="card">
+      <section v-if="stage === 'clarify' && pending && !busy" class="card">
         <p class="kicker">第 {{ roundNo }} 轮确认</p>
 
         <p class="understand">{{ pending.understanding }}</p>
@@ -356,15 +420,24 @@ const renderedQ = computed(() => {
         </div>
       </section>
 
-      <!-- 生成中 -->
-      <section v-if="stage === 'generating'" class="card">
+      <!-- 进行中（拆解 / 生成 统一进度卡） -->
+      <section v-if="busy" class="card working">
         <div class="row">
-          <span class="kicker" style="margin: 0">正在生成完整案例包…</span>
+          <span class="spinner" aria-hidden="true" />
+          <b class="wlabel">{{ stageLabel }}</b>
           <span class="small muted" style="margin-left: auto">已用 {{ elapsed }}s</span>
         </div>
         <div class="progress"><span /></div>
-        <pre v-if="streamText" class="stream">{{ streamText.slice(-4000) }}</pre>
-        <p class="small muted">生成 S1–S5 + 16 题 + 参考答案通常需要 30–90 秒，别刷新。</p>
+        <div class="wmeta">
+          <span>已收到 {{ received }} 字</span>
+          <span v-if="busyStage === 'clarify'">· 通常是 5–20 秒</span>
+          <span v-else>· 通常 30–90 秒，别刷新</span>
+          <button class="btn ghost sm" style="margin-left: auto" @click="cancel">取消</button>
+        </div>
+        <pre v-if="received > 0" class="stream">{{ streamText.slice(-3000) }}</pre>
+        <p v-else class="small muted" style="margin: 10px 0 0">
+          正在把语料（33 条原理 + 方法论）发给模型，等第一段返回…
+        </p>
       </section>
 
       <!-- 完成 -->
@@ -488,6 +561,15 @@ textarea:focus { outline: none; border-color: var(--accent); }
   border: 1px solid var(--line-2); background: #fff; color: var(--ink);
 }
 .cin:disabled { opacity: .45; }
+
+.working .wlabel { font-size: 14.5px; }
+.wmeta { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); flex-wrap: wrap; margin: 8px 0 10px; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto;
+  border: 2px solid var(--line-2); border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .progress { height: 3px; background: var(--paper-3); border-radius: 2px; overflow: hidden; margin: 12px 0; }
 .progress span { display: block; width: 30%; height: 100%; background: var(--accent); animation: slide 1.2s infinite; }

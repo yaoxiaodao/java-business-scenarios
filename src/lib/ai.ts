@@ -97,21 +97,110 @@ interface ChatOpts {
   signal?: AbortSignal;
 }
 
-/** 去掉 ```json 围栏并抽取第一个 JSON 对象 */
+/** 字符串内部裸换行/制表符 → 转义 */
+function escapeControlCharsInStrings(s: string): string {
+  let out = '';
+  let inStr = false;
+  let esc = false;
+  for (const ch of s) {
+    if (inStr) {
+      if (esc) { out += ch; esc = false; continue; }
+      if (ch === '\\') { out += ch; esc = true; continue; }
+      if (ch === '"') { inStr = false; out += ch; continue; }
+      if (ch === '\n') { out += '\\n'; continue; }
+      if (ch === '\r') { out += '\\r'; continue; }
+      if (ch === '\t') { out += '\\t'; continue; }
+      out += ch;
+    } else {
+      if (ch === '"') inStr = true;
+      out += ch;
+    }
+  }
+  return out;
+}
+
+/** 按大括号配平（字符串感知）截出第一个完整对象；未闭合则返回剩余部分（可能被截断） */
+export function balancedObject(text: string): string | null {
+  const start = text.indexOf('{');
+  if (start === -1) return null;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (inStr) {
+      if (esc) { esc = false; continue; }
+      if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') inStr = true;
+    else if (c === '{' || c === '[') depth++;
+    else if (c === '}' || c === ']') {
+      depth--;
+      if (depth === 0) return text.slice(start, i + 1);
+    }
+  }
+  return text.slice(start);
+}
+
+/** 对「差一点就合法」的 JSON 做逐级修复（不改变结构，只补语法） */
+export function repairJSON(src: string): string {
+  let t = src;
+  // 弯引号 → 直引号
+  t = t.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+  // 尾逗号
+  t = t.replace(/,\s*([}\]])/g, '$1');
+  // 字符串内裸换行
+  t = escapeControlCharsInStrings(t);
+  // 数组/对象之间缺逗号：} {   ] [   } "   ] "   } 123
+  t = t.replace(/([}\]])\s*\n\s*([{\["])/g, '$1,\n$2');
+  t = t.replace(/([}\]])\s*\n\s*(\d|-)/g, '$1,\n$2');
+  // 对象里两个键之间缺逗号： "a": 1 \n "b": 2
+  t = t.replace(/([^,{[\s])\s*\n\s*("(?:[^"\\]|\\.)*"\s*:)/g, '$1,\n$2');
+  // 数组里两个字符串之间缺逗号： "a" "b"（同一行或换行）
+  t = t.replace(/([[,]\s*"[^"\n]*")\s+("[^"\n]*")/g, '$1, $2');
+  // 数字/布尔之间缺逗号：1 2 / true false
+  t = t.replace(/([[,]\s*(?:-?\d+(?:\.\d+)?|true|false|null))\s+(-?\d|true|false|null|"|\{|\[)/g, '$1, $2');
+  return t;
+}
+
+/** 从错误信息里抽出出错位置附近的片段，便于回喂/展示 */
+export function errorContext(src: string, err: unknown): string {
+  const msg = (err as Error)?.message ?? String(err);
+  const m = msg.match(/position (\d+)/);
+  if (!m) return '';
+  const pos = Number(m[1]);
+  const a = Math.max(0, pos - 90);
+  const b = Math.min(src.length, pos + 90);
+  return `${src.slice(a, pos)}⟪HERE⟫${src.slice(pos, b)}`;
+}
+
+/** 去掉 ```json 围栏、抽取第一个 JSON 对象；失败会做逐级语法修复后再试一次 */
 export function extractJSON(text: string): unknown {
   let t = text.trim();
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) t = fence[1].trim();
-  const start = t.indexOf('{');
-  const end = t.lastIndexOf('}');
-  if (start === -1 || end === -1 || end < start) throw new Error('模型没有返回 JSON');
-  const slice = t.slice(start, end + 1);
-  try {
-    return JSON.parse(slice);
-  } catch {
-    // 常见脏字符：尾逗号
-    return JSON.parse(slice.replace(/,\s*([}\]])/g, '$1'));
+
+  const candidates: string[] = [];
+  const bal = balancedObject(t);
+  if (bal) candidates.push(bal);
+  const s = t.indexOf('{');
+  const e = t.lastIndexOf('}');
+  if (s !== -1 && e > s) candidates.push(t.slice(s, e + 1));
+
+  let lastErr: unknown = null;
+  for (const c of candidates) {
+    for (const attempt of [c, repairJSON(c)]) {
+      try {
+        return JSON.parse(attempt);
+      } catch (err) {
+        lastErr = err;
+      }
+    }
   }
+  const ctx = candidates.length ? errorContext(repairJSON(candidates[0]), lastErr) : t.slice(0, 200);
+  throw new Error(`模型返回的 JSON 无法解析：${(lastErr as Error)?.message ?? '未知'}\n${ctx}`);
 }
 
 export async function chat(
@@ -179,6 +268,11 @@ export async function chat(
       }
     }
   }
-  if (!full) throw new Error('模型返回空内容');
+  if (!full) {
+    // 有些端点不支持「流式 + json_object」：回退成非流式再试一次
+    const fallback = await chat(s, messages, { ...opts, onDelta: undefined });
+    opts.onDelta(fallback);
+    return fallback;
+  }
   return full;
 }
