@@ -108,6 +108,69 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         // 移动端点完导航自动收起
         document.querySelectorAll('.sidebar a').forEach((a) => a.addEventListener('click', () => mq.matches && closeDrawer()));
 
+        /* ---------- 侧栏：分栏切换 / 筛选 / 展开收起 / 定位当前项 ---------- */
+        const tabs = [...document.querySelectorAll('.sb-tab')];
+        const panels = [...document.querySelectorAll('.sb-panel')];
+        const showTab = (id) => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+          panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+        };
+        tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+        panels.forEach((panel) => {
+          const filter = panel.querySelector('.sb-filter');
+          const toggle = panel.querySelector('.sb-toggle');
+          const groups = [...panel.querySelectorAll('details.sb-group')];
+          const links = [...panel.querySelectorAll('.sb-sub a')];
+
+          // 筛选：按编号 / 标题 / slug 子串匹配；命中的组自动展开
+          if (filter) {
+            filter.addEventListener('input', () => {
+              const q = filter.value.trim().toLowerCase();
+              let hitTotal = 0;
+              groups.forEach((g) => {
+                const items = [...g.querySelectorAll('.sb-sub a')];
+                let hit = 0;
+                items.forEach((a) => {
+                  const ok = !q || (a.dataset.key || '').toLowerCase().includes(q);
+                  a.hidden = !ok;
+                  if (ok) hit++;
+                });
+                g.hidden = hit === 0;
+                if (q) g.open = hit > 0;
+                hitTotal += hit;
+              });
+              let empty = panel.querySelector('.sb-empty');
+              if (q && hitTotal === 0) {
+                if (!empty) {
+                  empty = document.createElement('p');
+                  empty.className = 'sb-empty';
+                  empty.textContent = '没有匹配项';
+                  panel.appendChild(empty);
+                }
+              } else if (empty) empty.remove();
+            });
+            filter.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') { filter.value = ''; filter.dispatchEvent(new Event('input')); filter.blur(); }
+            });
+          }
+
+          // 展开 / 收起全部
+          if (toggle) {
+            toggle.addEventListener('click', () => {
+              const visible = groups.filter((g) => !g.hidden);
+              const anyClosed = visible.some((g) => !g.open);
+              visible.forEach((g) => (g.open = anyClosed));
+            });
+          }
+
+          // 有当前项时，把它滚进视野（避免长列表里找不到自己在哪）
+          if (links.some((a) => a.getAttribute('aria-current') === 'page')) {
+            const cur = links.find((a) => a.getAttribute('aria-current') === 'page');
+            requestAnimationFrame(() => cur?.scrollIntoView({ block: 'center' }));
+          }
+        });
+
         // 阅读进度条
         const bar = document.getElementById('readbar');
         const onScroll = () => {

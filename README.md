@@ -5,6 +5,9 @@
 
 **内容即源码**：`00-principles/` 和 `01-cases/` 里的 Markdown 是唯一真实源，网站只是渲染层 + 记忆层。
 
+**左侧目录**：四个分栏（学习 6 / 案例 71 / 原理 33 / 工具 6）+ 栏内筛选 + 按当前页自动展开所在组。
+新增案例/原理无需改代码，分栏与计数自动更新。
+
 ```bash
 npm install && npm run dev    # http://localhost:4321
 npm run build                 # 静态产物到 dist/

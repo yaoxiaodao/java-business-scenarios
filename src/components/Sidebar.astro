@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { findQuestionFile, typeOf } from '../lib/caseFiles';
+import { typeOf } from '../lib/caseFiles';
 import { PRINCIPLE_GROUPS } from '../data/principleGroups';
 import { TYPES, TYPE_ORDER, layerLabel } from '../data/taxonomy';
 
@@ -9,7 +9,7 @@ interface Props {
   toc?: TocItem[];
   kind?: 'case' | 'principle' | 'other';
 }
-const { toc = [], kind = 'other' } = Astro.props;
+const { toc = [] } = Astro.props;
 
 const path = Astro.url.pathname;
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
@@ -24,72 +24,151 @@ const byType = TYPE_ORDER.map((t) => ({
   label: TYPES[t].label,
   items: cases.filter((c) => typeOf(c.id) === t),
 })).filter((g) => g.items.length > 0);
+
+const learnLinks = [
+  { href: '/', label: '学习路径' },
+  { href: '/progress', label: '我的进度' },
+  { href: '/breakpoints', label: '断点清单' },
+  { href: '/plan', label: '训练计划' },
+  { href: '/mock', label: '模拟面试评分' },
+  { href: '/coverage', label: '覆盖率' },
+];
+
+const toolLinks = [
+  { href: '/cheatsheet', label: '速查卡' },
+  { href: '/compare', label: '横向对比表' },
+  { href: '/glossary', label: '术语表' },
+  { href: '/map', label: '业务场景地图' },
+  { href: '/story', label: '项目讲述模板' },
+  { href: '/playbook', label: '面试表达层' },
+];
+
+/* 按当前 URL 决定默认展示哪一栏（不用 JS 也能对上） */
+const activeTab = path.startsWith('/cases')
+  ? 'case'
+  : path.startsWith('/principles')
+    ? 'principle'
+    : toolLinks.some((l) => path.startsWith(l.href))
+      ? 'tools'
+      : 'learn';
+
+const TABS = [
+  { id: 'learn', label: '学习', n: learnLinks.length },
+  { id: 'case', label: '案例', n: cases.length },
+  { id: 'principle', label: '原理', n: principles.length },
+  { id: 'tools', label: '工具', n: toolLinks.length },
+];
 ---
 
 <aside class="sidebar" id="sidebar">
   {tocItems.length > 0 && (
-    <>
-      <p class="sb-label">本文目录</p>
+    <details class="sb-toc" open>
+      <summary>本文目录</summary>
       <nav class="toc">
         {tocItems.map((h) => (
           <a href={`#${h.slug}`} class={h.depth === 3 ? 'd3' : ''}>{h.text}</a>
         ))}
       </nav>
-    </>
+    </details>
   )}
 
-  <p class="sb-label">学习</p>
-  <a class="sb-link" href="/" aria-current={isCurrent('/') ? 'page' : undefined}>学习路径</a>
-  <a class="sb-link" href="/progress" aria-current={isCurrent('/progress') ? 'page' : undefined}>我的进度</a>
-  <a class="sb-link" href="/breakpoints" aria-current={isCurrent('/breakpoints') ? 'page' : undefined}>断点清单</a>
-  <a class="sb-link" href="/coverage" aria-current={isCurrent('/coverage') ? 'page' : undefined}>覆盖率</a>
-  <a class="sb-link" href="/cheatsheet" aria-current={isCurrent('/cheatsheet') ? 'page' : undefined}>速查卡</a>
-  <a class="sb-link" href="/mock" aria-current={isCurrent('/mock') ? 'page' : undefined}>模拟面试评分</a>
-  <a class="sb-link" href="/plan" aria-current={isCurrent('/plan') ? 'page' : undefined}>训练计划</a>
-  <a class="sb-link" href="/story" aria-current={isCurrent('/story') ? 'page' : undefined}>项目讲述模板</a>
-  <a class="sb-link" href="/compare" aria-current={isCurrent('/compare') ? 'page' : undefined}>横向对比表</a>
-  <a class="sb-link" href="/glossary" aria-current={isCurrent('/glossary') ? 'page' : undefined}>术语表</a>
-  <a class="sb-link" href="/map" aria-current={isCurrent('/map') ? 'page' : undefined}>业务场景地图</a>
-  <a class="sb-link" href="/playbook" aria-current={path.startsWith('/playbook') ? 'page' : undefined}>面试表达层</a>
+  <div class="sb-tabs" role="tablist">
+    {TABS.map((t) => (
+      <button
+        class="sb-tab"
+        role="tab"
+        data-tab={t.id}
+        aria-selected={t.id === activeTab ? 'true' : 'false'}
+        title={t.id === 'case' ? `案例 ${t.n}` : t.id === 'principle' ? `原理 ${t.n}` : t.label}
+      >
+        {t.label}<span class="sb-tab-n">{t.n}</span>
+      </button>
+    ))}
+  </div>
 
-  <p class="sb-label">案例</p>
-  <a class="sb-link" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>全部案例</a>
-  {byType.map((g) => (
-    <details class="sb-group" open>
-      <summary><span class="sb-link">{g.label} <span class="sb-n">{g.items.length}</span></span></summary>
-      <div class="sb-sub">
-        {g.items.map((c) => (
-          <a
-            class="sb-link"
-            href={`/cases/${c.data.slug}`}
-            aria-current={isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`) ? 'page' : undefined}
-            title={layerLabel(c.data.layer)}
-          >
-            <span class="sb-id">{c.data.id}</span>{c.data.title}
-          </a>
-        ))}
-      </div>
-    </details>
-  ))}
+  {/* ---------- 学习 ---------- */}
+  <div class="sb-panel" data-panel="learn" hidden={activeTab !== 'learn'}>
+    {learnLinks.map((l) => (
+      <a class="sb-link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </div>
 
-  <p class="sb-label">原理</p>
-  <a class="sb-link" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>全部原理（{PRINCIPLE_GROUPS.length} 类）</a>
-  {PRINCIPLE_GROUPS.map((g) => {
-    const items = principles.filter((p) => (p.data.group ?? 'method') === g.id);
-    if (!items.length) return null;
-    const open = path.startsWith('/principles/') && items.some((p) => isCurrent(`/principles/${p.data.id}`));
-    return (
-      <details class="sb-group" open={open}>
-        <summary><span class="sb-link">{g.label} <span class="sb-n">{items.length}</span></span></summary>
-        <div class="sb-sub">
-          {items.map((p) => (
-            <a class="sb-link" href={`/principles/${p.data.id}`} aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}>
-              <span class="sb-id">#{p.data.order}</span>{p.data.label}
-            </a>
-          ))}
-        </div>
-      </details>
-    );
-  })}
+  {/* ---------- 案例 ---------- */}
+  <div class="sb-panel" data-panel="case" hidden={activeTab !== 'case'}>
+    <div class="sb-ctl">
+      <input class="sb-filter" type="search" placeholder="筛选案例（编号 / 标题）" aria-label="筛选案例" />
+      <button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button>
+    </div>
+    <a class="sb-link sb-home" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>
+      全部案例 <span class="sb-n">{cases.length}</span>
+    </a>
+    {byType.map((g) => {
+      const hasCur = g.items.some(
+        (c) => isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`),
+      );
+      return (
+        <details class="sb-group" open={hasCur}>
+          <summary>
+            <span class="sb-link">{g.label} <span class="sb-n">{g.items.length}</span></span>
+          </summary>
+          <div class="sb-sub">
+            {g.items.map((c) => (
+              <a
+                class="sb-link"
+                href={`/cases/${c.data.slug}`}
+                aria-current={isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`) ? 'page' : undefined}
+                title={layerLabel(c.data.layer)}
+                data-key={`${c.data.id} ${c.data.title} ${c.data.slug}`}
+              >
+                <span class="sb-id">{c.data.id}</span>{c.data.title}
+              </a>
+            ))}
+          </div>
+        </details>
+      );
+    })}
+  </div>
+
+  {/* ---------- 原理 ---------- */}
+  <div class="sb-panel" data-panel="principle" hidden={activeTab !== 'principle'}>
+    <div class="sb-ctl">
+      <input class="sb-filter" type="search" placeholder="筛选原理" aria-label="筛选原理" />
+      <button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button>
+    </div>
+    <a class="sb-link sb-home" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>
+      全部原理 <span class="sb-n">{principles.length}</span>
+    </a>
+    {PRINCIPLE_GROUPS.map((g) => {
+      const items = principles.filter((p) => (p.data.group ?? 'method') === g.id);
+      if (!items.length) return null;
+      const hasCur = items.some((p) => isCurrent(`/principles/${p.data.id}`));
+      return (
+        <details class="sb-group" open={hasCur}>
+          <summary>
+            <span class="sb-link">{g.label} <span class="sb-n">{items.length}</span></span>
+          </summary>
+          <div class="sb-sub">
+            {items.map((p) => (
+              <a
+                class="sb-link"
+                href={`/principles/${p.data.id}`}
+                aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}
+                data-key={`${p.data.order} ${p.data.label} ${p.data.id}`}
+              >
+                <span class="sb-id">#{p.data.order}</span>{p.data.label}
+              </a>
+            ))}
+          </div>
+        </details>
+      );
+    })}
+  </div>
+
+  {/* ---------- 工具 ---------- */}
+  <div class="sb-panel" data-panel="tools" hidden={activeTab !== 'tools'}>
+    {toolLinks.map((l) => (
+      <a class="sb-link" href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </div>
 </aside>
 <div class="backdrop" id="backdrop"></div>
