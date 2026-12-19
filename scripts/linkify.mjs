@@ -34,11 +34,12 @@ function frontmatter(text) {
   return out;
 }
 
-const files = execSync('git ls-files "01-cases/**/README.md" "00-principles/*.md" "04-notes/*.md" "02-playbook/*.md"', {
-  encoding: 'utf8',
-})
-  .trim()
-  .split('\n')
+// `-z` + core.quotepath=false：避免中文文件名被 git 转义（CI 上默认行为），否则会 ENOENT
+const files = execSync(
+  'git -c core.quotepath=false ls-files -z "01-cases/**/README.md" "00-principles/*.md" "04-notes/*.md" "02-playbook/*.md"',
+  { encoding: 'utf8' },
+)
+  .split('\0')
   .filter(Boolean);
 
 const caseById = new Map(); // "001" -> slug

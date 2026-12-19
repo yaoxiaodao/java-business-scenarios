@@ -58,10 +58,13 @@ function frontmatter(text) {
   return out;
 }
 
+/**
+ * 用 `-z`（NUL 分隔）+ core.quotepath=false：
+ * CI 上 git 默认会把中文文件名转义成 "\346\226..."，直接 open 会 ENOENT。
+ */
 const gitFiles = (pattern) =>
-  execSync(`git ls-files "${pattern}"`, { encoding: 'utf8' })
-    .trim()
-    .split('\n')
+  execSync(`git -c core.quotepath=false ls-files -z "${pattern}"`, { encoding: 'utf8' })
+    .split('\0')
     .filter(Boolean);
 
 /* ---------------- 1. 原理层 ---------------- */

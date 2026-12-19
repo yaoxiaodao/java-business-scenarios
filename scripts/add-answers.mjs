@@ -30,9 +30,10 @@ if (!file) {
 
 const data = JSON.parse(readFileSync(file, 'utf8'));
 
-const dirs = execSync('git ls-files "01-cases/**/questions.md"', { encoding: 'utf8' })
-  .trim()
-  .split('\n')
+const dirs = execSync('git -c core.quotepath=false ls-files -z "01-cases/**/questions.md"', {
+  encoding: 'utf8',
+})
+  .split('\0')
   .filter(Boolean);
 
 let touched = 0;
