@@ -100,24 +100,56 @@ if (typeof window !== 'undefined') {
 }
 
 function restore() {
-  const s = loadSession();
+  const s = loadSession() as (AskSession & {
+    /** 旧版会话格式（重构成三步之前） */
+    result?: { meta?: GeneratedMeta; readme?: string; questions?: string };
+    validation?: ValidationResult;
+    savedLid?: string;
+  }) | null;
   if (!s) return;
+
   scenario.value = s.scenario ?? '';
   rounds.value = s.rounds ?? [];
   pending.value = s.pending ?? null;
-  meta.value = s.meta ?? null;
-  readme.value = s.readme ?? '';
-  questions.value = s.questions ?? '';
-  readmeCheck.value = s.readmeCheck ?? null;
+
+  // 旧版会话迁移：result.{meta,readme,questions} / validation / savedLid
+  const legacy = s.result;
+  meta.value = s.meta ?? legacy?.meta ?? null;
+  readme.value = s.readme ?? legacy?.readme ?? '';
+  questions.value = s.questions ?? legacy?.questions ?? '';
+  readmeCheck.value = s.readmeCheck ?? s.validation ?? null;
   quizCheck.value = s.quizCheck ?? null;
-  saved.value = s.saved ?? null;
+
+  saved.value =
+    s.saved ??
+    (s.savedLid
+      ? (() => {
+          const hit = getMyCases().find((x) => x.lid === s.savedLid);
+          return hit
+            ? { lid: hit.lid, order: hit.order, type: hit.meta.type, slug: hit.meta.slug }
+            : null;
+        })()
+      : null);
+
   if (s.running) {
     interrupted.value = { kind: s.running, at: s.updatedAt, chars: (s.streamText ?? '').length };
     streamText.value = s.streamText ?? '';
-    stage.value = s.pending ? 'clarify' : 'input';
-  } else {
-    stage.value = (s.stage as Stage) ?? 'input';
   }
+
+  // 兜底：stage 和实际数据不匹配（旧版本遗留 / 半途落盘）→ 回落到能渲染的那一步
+  stage.value = resolveStage((s.stage as Stage) ?? 'input');
+}
+
+/** 保证 stage 一定对应「有内容可渲染」的界面，避免出现空白页（什么都看不到、也没输入框） */
+function resolveStage(want: Stage): Stage {
+  const hasClarify = Boolean(pending.value?.questions?.length);
+  const hasReadme = Boolean(meta.value && readme.value);
+
+  if (busyStage.value) return want; // 进行中由进度卡接管
+  if (want === 'clarify') return hasClarify ? 'clarify' : hasReadme ? 'readme' : 'input';
+  if (want === 'readme') return hasReadme ? 'readme' : hasClarify ? 'clarify' : 'input';
+  if (want === 'done') return hasReadme ? 'done' : hasClarify ? 'clarify' : 'input';
+  return 'input';
 }
 
 function snapshot(): AskSession {
@@ -168,6 +200,8 @@ function endBusy() {
   if (timer) window.clearInterval(timer);
   timer = undefined;
   abortCtl = null;
+  // 失败/中断后可能停在「没有内容可渲染」的 stage：回落到能渲染的那一步（避免空白页）
+  stage.value = resolveStage(stage.value);
   persist();
 }
 
@@ -558,7 +592,10 @@ const readyToExport = computed(
     </div>
 
     <template v-else>
-      <p class="kicker">AI 拆解 · 未收录的场景</p>
+      <div class="pagetop">
+        <p class="kicker" style="margin: 0">AI 拆解 · 未收录的场景</p>
+        <button v-if="stage !== 'input' && !busy" class="btn ghost sm" @click="resetAll">+ 新建一个场景</button>
+      </div>
       <h1>说一个你没见过的场景</h1>
       <p class="lede">
         三步走：<strong>先拆解+问几个关键问题</strong> → <strong>只生成案例正文</strong>（S1–S5 + 迁移提示）→
@@ -790,6 +827,8 @@ const readyToExport = computed(
 
 <style scoped>
 .ask { max-width: 900px; }
+.pagetop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pagetop .btn.sm { padding: 5px 10px; font-size: 12.5px; }
 .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 h1 { margin: 0 0 8px; }
 .lede { color: var(--ink-2); max-width: 66ch; }
