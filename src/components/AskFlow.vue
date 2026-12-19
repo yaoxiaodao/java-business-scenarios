@@ -270,6 +270,7 @@ async function clarify() {
       signal: abortCtl?.signal,
       onDelta: (d) => (streamText.value += d),
       onReset: () => (streamText.value = ''),
+      onContinue: (acc) => (streamText.value = acc),
     });
 
     let obj: typeof pending.value & { done?: boolean };
@@ -290,6 +291,7 @@ async function clarify() {
         signal: abortCtl?.signal,
         onDelta: (d) => (streamText.value += d),
         onReset: () => (streamText.value = ''),
+        onContinue: (acc) => (streamText.value = acc),
       });
       obj = extractJSON(raw2) as typeof obj;
     }
@@ -363,6 +365,7 @@ async function genReadme() {
       signal: abortCtl?.signal,
       onDelta: (d) => (streamText.value += d),
       onReset: () => (streamText.value = ''),
+      onContinue: (acc) => (streamText.value = acc),
     });
     let data: { meta: GeneratedMeta; readme: string };
     try {
@@ -439,6 +442,7 @@ async function genQuiz() {
         signal: abortCtl?.signal,
         onDelta: (d) => (streamText.value += d),
         onReset: () => (streamText.value = ''),
+        onContinue: (acc) => (streamText.value = acc),
       });
       let partText = '';
       try {
@@ -598,7 +602,7 @@ const readyToExport = computed(
     <template v-else>
       <div class="pagetop">
         <p class="kicker" style="margin: 0">AI 拆解 · 未收录的场景</p>
-        <button v-if="stage !== 'input' && !busy" class="btn ghost sm" @click="resetAll">+ 新建一个场景</button>
+        <button v-if="(stage !== 'input' || interrupted) && !busy" class="btn ghost sm" @click="resetAll">+ 新建一个场景</button>
       </div>
       <h1>说一个你没见过的场景</h1>
       <p class="lede">
@@ -620,6 +624,7 @@ const readyToExport = computed(
         <span class="small muted">
           （页面刷新、关标签、切到别的页面被系统回收都会中断——进度已存在本机）
         </span>
+        <p v-if="err" class="berr">{{ err }}</p>
         <div class="row" style="margin-top: 8px">
           <button class="btn sm" @click="retryInterrupted">重试这一步</button>
           <button class="btn ghost sm" @click="dismissInterrupted">丢弃</button>
@@ -628,7 +633,7 @@ const readyToExport = computed(
       </div>
 
       <!-- 输入 -->
-      <section v-if="stage === 'input' && !busy" class="card">
+      <section v-if="stage === 'input' && !busy && !interrupted" class="card">
         <textarea
           v-model="scenario"
           rows="3"
@@ -717,6 +722,9 @@ const readyToExport = computed(
         </div>
         <pre v-if="received > 0" class="stream">{{ streamText.slice(-3000) }}</pre>
         <p v-else class="small muted" style="margin: 10px 0 0">等第一段返回…</p>
+        <p v-if="received > 0" class="small muted" style="margin: 8px 0 0">
+          输出较长时，如果被模型上限截断，会自动「从断点续写」继续，最多续 3 次。
+        </p>
       </section>
 
       <!-- 正文已生成：等用户决定是否出题 -->
@@ -824,7 +832,7 @@ const readyToExport = computed(
         </p>
       </section>
 
-      <p v-if="err" class="err">{{ err }}</p>
+      <p v-if="err && !interrupted" class="err">{{ err }}</p>
     </template>
   </div>
 </template>
@@ -843,6 +851,7 @@ h1 { margin: 0 0 8px; }
 
 .banner { background: var(--warn-soft); border: 1px solid #e6d4a8; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 4px; }
 .banner b { font-size: 14px; }
+.berr { margin: 6px 0 0; font-size: 13px; color: var(--accent); }
 
 textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.6; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; color: var(--ink); resize: vertical; }
 textarea:focus { outline: none; border-color: var(--accent); }

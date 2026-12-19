@@ -96,6 +96,8 @@ interface ChatOpts {
   onDelta?: (text: string) => void;
   /** 重试前重置已累积的流（避免把两次输出拼在一起） */
   onReset?: () => void;
+  /** 续写开始时回调（已累积内容） */
+  onContinue?: (acc: string) => void;
   signal?: AbortSignal;
 }
 
@@ -205,30 +207,62 @@ export function extractJSON(text: string): unknown {
   throw new Error(`模型返回的 JSON 无法解析：${(lastErr as Error)?.message ?? '未知'}\n${ctx}`);
 }
 
-/** 输出被截断（达到 max_tokens）——调用方会自动放大 max_tokens 重试一次 */
+/** 输出被截断（达到 max_tokens）；带上已经收到的部分，便于「续写」*/
 class TruncatedError extends Error {
-  constructor(public maxTokens: number) {
+  constructor(public maxTokens: number, public partial = '') {
     super(`输出被截断（达到 max_tokens=${maxTokens}）`);
     this.name = 'TruncatedError';
   }
 }
+
+const CONTINUE_PROMPT = (acc: string) =>
+  `你上面的输出在中途被截断了。请**紧接着断点继续输出剩余内容**：
+- 不要重复已经输出的部分，不要重新开头，不要加任何解释或代码围栏；
+- 直接从断点处的下一个字符开始写（如果断在 JSON 字符串中间，就接着把字符串写完）。`;
+
+/** 单次调用的最大续写次数（每次都会带上已有内容继续） */
+const MAX_CONTINUE = 3;
 
 export async function chat(
   s: AISettings,
   messages: ChatMessage[],
   opts: ChatOpts = {},
 ): Promise<string> {
-  try {
-    return await chatOnce(s, messages, opts);
-  } catch (e) {
-    // 截断 → 放大 max_tokens 重试一次（模型不同上限不同，封顶 8000）
-    if (e instanceof TruncatedError && (opts.maxTokens ?? 3000) < 8000) {
-      const bigger = Math.min(8000, Math.max((opts.maxTokens ?? 3000) * 2, 4000));
-      opts.onReset?.();
-      return chatOnce(s, messages, { ...opts, maxTokens: bigger });
+  let acc = '';
+  let msgs = messages;
+  let maxTokens = opts.maxTokens ?? 3000;
+
+  for (let round = 0; round <= MAX_CONTINUE; round++) {
+    try {
+      const part = await chatOnce(s, msgs, { ...opts, maxTokens });
+      acc += part;
+      return acc;
+    } catch (e) {
+      if (!(e instanceof TruncatedError)) throw e;
+
+      // 收集已经输出的部分
+      acc += e.partial;
+      if (round === MAX_CONTINUE) {
+        throw new Error(
+          `输出连续 ${MAX_CONTINUE + 1} 次被截断（每次上限 ${maxTokens}），已收到 ${acc.length} 字仍未结束。可以换一个输出上限更大的模型，或在 /settings 里换个模型重试。`,
+        );
+      }
+
+      // 第 1 次截断：先尝试把 max_tokens 放大（模型上限允许的话）
+      if (round === 0 && maxTokens < 8000) {
+        maxTokens = Math.min(8000, Math.max(maxTokens * 2, 4000));
+      }
+      // 接着「续写」：把已有内容作为 assistant 消息，让模型从断点继续
+      msgs = [
+        ...messages,
+        { role: 'assistant', content: acc },
+        { role: 'user', content: CONTINUE_PROMPT(acc) },
+      ];
+      opts.onContinue?.(acc);
     }
-    throw e;
   }
+  /* istanbul ignore next */
+  return acc;
 }
 
 async function chatOnce(
@@ -266,7 +300,7 @@ async function chatOnce(
     const choice = json?.choices?.[0];
     const content = choice?.message?.content ?? '';
     if (!content) throw new Error('模型返回空内容');
-    if (choice?.finish_reason === 'length') throw new TruncatedError(Number(body.max_tokens));
+    if (choice?.finish_reason === 'length') throw new TruncatedError(Number(body.max_tokens), content);
     return content;
   }
 
@@ -301,7 +335,7 @@ async function chatOnce(
       }
     }
   }
-  if (finish === 'length') throw new TruncatedError(Number(body.max_tokens));
+  if (finish === 'length') throw new TruncatedError(Number(body.max_tokens), full);
   if (!full) {
     // 有些端点不支持「流式 + json_object」：回退成非流式再试一次
     const fallback = await chatOnce(s, messages, { ...opts, onDelta: undefined });
