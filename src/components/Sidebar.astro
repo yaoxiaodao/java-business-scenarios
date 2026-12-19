@@ -1,4 +1,5 @@
 ---
+import { u, stripBase } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import { typeOf } from '../lib/caseFiles';
 import { PRINCIPLE_GROUPS } from '../data/principleGroups';
@@ -11,7 +12,7 @@ interface Props {
 }
 const { toc = [] } = Astro.props;
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order);
 
@@ -91,7 +92,7 @@ const TABS = [
   {/* ---------- 学习 ---------- */}
   <div class="sb-panel" data-panel="learn" hidden={activeTab !== 'learn'}>
     {learnLinks.map((l) => (
-      <a class="sb-link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+      <a class="sb-link" href={u(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
   </div>
 
@@ -101,10 +102,10 @@ const TABS = [
       <input class="sb-filter" type="search" placeholder="筛选案例（编号 / 标题）" aria-label="筛选案例" />
       <button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button>
     </div>
-    <a class="sb-link sb-home" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>
+    <a class="sb-link sb-home" href={u("/cases")} aria-current={path === '/cases' ? 'page' : undefined}>
       全部案例 <span class="sb-n">{cases.length}</span>
     </a>
-    <a class="sb-link sb-home" href="/my-cases" aria-current={path.startsWith('/my-cases') ? 'page' : undefined}>
+    <a class="sb-link sb-home" href={u("/my-cases")} aria-current={path.startsWith('/my-cases') ? 'page' : undefined}>
       我的案例（本地）<span class="sb-n" id="myCasesCount"></span>
     </a>
     {byType.map((g) => {
@@ -120,7 +121,7 @@ const TABS = [
             {g.items.map((c) => (
               <a
                 class="sb-link"
-                href={`/cases/${c.data.slug}`}
+                href={u(`/cases/${c.data.slug}`)}
                 aria-current={isCurrent(`/cases/${c.data.slug}`) || path.startsWith(`/cases/${c.data.slug}/`) ? 'page' : undefined}
                 title={layerLabel(c.data.layer)}
                 data-key={`${c.data.id} ${c.data.title} ${c.data.slug}`}
@@ -140,7 +141,7 @@ const TABS = [
       <input class="sb-filter" type="search" placeholder="筛选原理" aria-label="筛选原理" />
       <button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button>
     </div>
-    <a class="sb-link sb-home" href="/principles" aria-current={isCurrent('/principles') ? 'page' : undefined}>
+    <a class="sb-link sb-home" href={u("/principles")} aria-current={isCurrent('/principles') ? 'page' : undefined}>
       全部原理 <span class="sb-n">{principles.length}</span>
     </a>
     {PRINCIPLE_GROUPS.map((g) => {
@@ -156,7 +157,7 @@ const TABS = [
             {items.map((p) => (
               <a
                 class="sb-link"
-                href={`/principles/${p.data.id}`}
+                href={u(`/principles/${p.data.id}`)}
                 aria-current={isCurrent(`/principles/${p.data.id}`) ? 'page' : undefined}
                 data-key={`${p.data.order} ${p.data.label} ${p.data.id}`}
               >
@@ -172,7 +173,7 @@ const TABS = [
   {/* ---------- 工具 ---------- */}
   <div class="sb-panel" data-panel="tools" hidden={activeTab !== 'tools'}>
     {toolLinks.map((l) => (
-      <a class="sb-link" href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+      <a class="sb-link" href={u(l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
   </div>
 </aside>

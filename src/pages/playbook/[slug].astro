@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
@@ -17,7 +18,7 @@ const { Content, headings } = await render(entry);
     <Content />
   </div>
   <p style="margin-top:34px;display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn ghost" href="/playbook">← 回到表达层</a>
-    <a class="btn ghost" href="/cases">挑一道案例练</a>
+    <a class="btn ghost" href={u("/playbook")}>← 回到表达层</a>
+    <a class="btn ghost" href={u("/cases")}>挑一道案例练</a>
   </p>
 </Base>

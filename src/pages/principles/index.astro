@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/paths';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { PRINCIPLE_GROUPS } from '../../data/principleGroups';
@@ -48,7 +49,7 @@ const groups = PRINCIPLE_GROUPS.map((g) => ({
 
       <div class="grid two">
         {g.items.map((p) => (
-          <a class="card plink" href={`/principles/${p.data.id}`}>
+          <a class="card plink" href={u(`/principles/${p.data.id}`)}>
             <div class="row">
               <span class="pill">#{p.data.order}</span>
               <span class="muted small" style="margin-left:auto">

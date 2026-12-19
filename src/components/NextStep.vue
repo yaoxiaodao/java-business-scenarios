@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import { getBreakpoints, getProgress } from '../lib/store';
 
@@ -29,7 +30,7 @@ const next = computed<Action | null>(() => {
   if (openBps.value > 0) {
     return {
       label: `先清断点：${openBps.value} 道答不出的题`,
-      href: '/breakpoints',
+      href: u('/breakpoints'),
       why: '断点是唯一的复习入口。别读新案例，先把这 ' + openBps.value + ' 道口述出来。',
       kind: 'go',
     };
@@ -38,7 +39,7 @@ const next = computed<Action | null>(() => {
   if (unread) {
     return {
       label: `精读 ${unread.id} ${unread.title}`,
-      href: `/cases/${unread.slug}`,
+      href: u(`/cases/${unread.slug}`),
       why: unread.stage === 'worked'
         ? '完整示范：先建立"高水平回答长什么样"的心理模型，别跳。'
         : '这一篇是留白版：先自己推 S4/S5，再对照。',
@@ -49,14 +50,14 @@ const next = computed<Action | null>(() => {
   if (unquizzed) {
     return {
       label: `自测 ${unquizzed.id} ${unquizzed.title}`,
-      href: `/cases/${unquizzed.slug}/quiz`,
+      href: u(`/cases/${unquizzed.slug}/quiz`),
       why: '读完立刻自测，比重读有效 2–3 倍。答不出的会自动进断点清单。',
       kind: 'quiz',
     };
   }
   return {
     label: first ? `重测 ${first.id}，或补新案例` : '补新案例',
-    href: first ? `/cases/${first.slug}/quiz` : '/coverage',
+    href: u(first ? `/cases/${first.slug}/quiz` : '/coverage'),
     why: '本轮已全部走完。看覆盖率视图，找还没被案例实例化的原理。',
     kind: 'go',
   };

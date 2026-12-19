@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import { dueBreakpoints, getBreakpoints, getProgress, type Breakpoint } from '../lib/store';
 
@@ -66,13 +67,13 @@ const bpGroups = computed(() => {
 });
 
 const nextHref = computed(() => {
-  if (due.value.length) return '/breakpoints';
-  if (openBps.value.length) return '/breakpoints';
+  if (due.value.length) return u('/breakpoints');
+  if (openBps.value.length) return u('/breakpoints');
   const unread = props.items.find((i) => !readSlugs.value.includes(i.slug));
-  if (unread) return `/cases/${unread.slug}`;
+  if (unread) return u(`/cases/${unread.slug}`);
   const unquizzed = props.items.find((i) => !quizSlugs.value.includes(i.slug));
-  if (unquizzed) return `/cases/${unquizzed.slug}/quiz`;
-  return '/coverage';
+  if (unquizzed) return u(`/cases/${unquizzed.slug}/quiz`);
+  return u('/coverage');
 });
 </script>
 
@@ -128,27 +129,27 @@ const nextHref = computed(() => {
       <li v-for="b in due" :key="b.id">
         <span class="qid">{{ b.qid }}</span>
         <span class="qtext">{{ b.text }}</span>
-        <a v-if="b.answerHref" class="fix" :href="b.answerHref">去补：{{ b.answerLabel }}</a>
-        <a v-else class="fix" :href="`/cases/${b.slug}`">回读原文</a>
+        <a v-if="b.answerHref" class="fix" :href="u(b.answerHref)">去补：{{ b.answerLabel }}</a>
+        <a v-else class="fix" :href="u(`/cases/${b.slug}`)">回读原文</a>
       </li>
     </ul>
-    <p v-if="due.length" class="small"><a href="/breakpoints">进入复习模式 →</a></p>
+    <p v-if="due.length" class="small"><a :href="u('/breakpoints')">进入复习模式 →</a></p>
 
     <h2>未清断点（按案例）</h2>
     <p v-if="!bpGroups.length" class="empty">
-      还没有断点。去 <a href="/cases">案例库</a> 做一次自测，答不出的会自动记进来。
+      还没有断点。去 <a :href="u('/cases')">案例库</a> 做一次自测，答不出的会自动记进来。
     </p>
     <div v-for="g in bpGroups" :key="g.slug" class="bpgroup">
       <div class="row">
-        <a class="bpTitle" :href="`/cases/${g.slug}`">{{ g.title }}</a>
+        <a class="bpTitle" :href="u(`/cases/${g.slug}`)">{{ g.title }}</a>
         <span class="num">{{ g.items.length }} 个</span>
       </div>
       <ul>
         <li v-for="b in g.items" :key="b.id">
           <span class="qid">{{ b.qid }}</span>
           <span class="qtext">{{ b.text }}</span>
-          <a v-if="b.answerHref" class="fix" :href="b.answerHref">补：{{ b.answerLabel }}</a>
-          <a v-else class="fix" :href="`/cases/${g.slug}`">回读原文</a>
+          <a v-if="b.answerHref" class="fix" :href="u(b.answerHref)">补：{{ b.answerLabel }}</a>
+          <a v-else class="fix" :href="u(`/cases/${g.slug}`)">回读原文</a>
         </li>
       </ul>
     </div>

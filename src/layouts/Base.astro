@@ -1,4 +1,5 @@
 ---
+import { u, stripBase } from '../lib/paths';
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import SearchBox from '../components/SearchBox.vue';
@@ -19,7 +20,7 @@ const {
   width = 'normal',
 } = Astro.props;
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const nav = [
   { href: '/', label: '学习路径' },
   { href: '/cases', label: '案例' },
@@ -54,11 +55,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <path d="M2 4h12M2 8h12M2 12h12" />
         </svg>
       </button>
-      <a class="brand" href="/">业务场景 <b>·</b> 思维训练</a>
+      <a class="brand" href={u("/")}>业务场景 <b>·</b> 思维训练</a>
       <SearchBox client:idle />
       <nav class="main-nav">
         {nav.map((n) => (
-          <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          <a href={u(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
         ))}
       </nav>
     </header>

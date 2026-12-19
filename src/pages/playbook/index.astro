@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/paths';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
@@ -15,7 +16,7 @@ const items = (await getCollection('playbook')).sort((a, b) => a.data.order - b.
 
   <div class="grid two" style="margin-top:26px">
     {items.map((it, i) => (
-      <a class="card pb" href={`/playbook/${it.id}`}>
+      <a class="card pb" href={u(`/playbook/${it.id}`)}>
         <div class="row"><span class="pill">{String(i + 1).padStart(2, '0')}</span></div>
         <h3>{it.data.title}</h3>
         <p class="small muted">{it.data.description}</p>
@@ -26,17 +27,17 @@ const items = (await getCollection('playbook')).sort((a, b) => a.data.order - b.
   <div class="card" style="margin-top:26px;border-color:var(--accent);background:#fff">
     <h3 style="margin-top:0">配套工具</h3>
     <p class="small" style="margin:6px 0 0">
-      <a href="/mock"><b>模拟面试评分表</b></a> —— 讲完后按 S1–S5 五档自评，系统会指出你最弱的那一档并给出修复链接。
+      <a href={u("/mock")}><b>模拟面试评分表</b></a> —— 讲完后按 S1–S5 五档自评，系统会指出你最弱的那一档并给出修复链接。
     </p>
   </div>
 
   <div class="card practice" style="margin-top:14px">
     <h3>练习用法</h3>
     <ol class="small">
-      <li>选 1 道案例（如 <a href="/cases/seckill">001 秒杀</a>），只读骨架，不看正文。</li>
+      <li>选 1 道案例（如 <a href={u("/cases/seckill")}>001 秒杀</a>），只读骨架，不看正文。</li>
       <li>对着「45 分钟讲解脚本」讲一遍，掐表；用文末「掐表自测」核对 6 项。</li>
       <li>想 2 个「不会的题」，用「没做过的场景怎么答」的三步答一遍。</li>
-      <li>被问倒的点 → 记进 <a href="/breakpoints">断点清单</a>（它会按间隔重复出现）。</li>
+      <li>被问倒的点 → 记进 <a href={u("/breakpoints")}>断点清单</a>（它会按间隔重复出现）。</li>
     </ol>
   </div>
 </Base>

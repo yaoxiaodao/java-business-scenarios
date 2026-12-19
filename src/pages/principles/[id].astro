@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
@@ -31,7 +32,7 @@ const related = cases
       <ul>
         {related.map((c) => (
           <li>
-            <a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a>
+            <a href={u(`/cases/${c.data.slug}`)}>{c.data.id} · {c.data.title}</a>
             <span class="muted small"> — {c.data.angle}</span>
           </li>
         ))}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import { RUBRIC, PENALTIES, PENALTY_CAP, scoreOf, levelOf } from '../data/rubric';
 
@@ -131,7 +132,7 @@ function exportMd() {
     </div>
 
     <p class="hint">
-      先对着 <a href="/playbook/01-45分钟脚本">45 分钟讲解脚本</a> 讲一遍（掐表），讲完再勾这里。
+      先对着 <a :href="u('/playbook/01-45分钟脚本')">45 分钟讲解脚本</a> 讲一遍（掐表），讲完再勾这里。
       已勾 {{ doneCount }} / {{ totalItems }} 项；扣分 <b>{{ score.penalty }}</b>（上限 {{ PENALTY_CAP }}）。
     </p>
 
@@ -150,7 +151,7 @@ function exportMd() {
         </li>
       </ul>
       <p v-if="doneCount > 0 && score.weakest.id === s.id && score.weakest.pct < 100" class="fix">
-        最弱一档 → 回去看 <a :href="s.fix.href">{{ s.fix.label }}</a>
+        最弱一档 → 回去看 <a :href="u(s.fix.href)">{{ s.fix.label }}</a>
       </p>
     </section>
 

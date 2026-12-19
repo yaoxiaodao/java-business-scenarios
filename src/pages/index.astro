@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.vue';
@@ -92,7 +93,7 @@ const typeGroups = TYPE_ORDER.map((t) => ({
       <h3 style="margin-bottom:10px">{g.label} <span class="cnt">{g.items.length}</span></h3>
       <div class="grid two">
         {g.items.map((c) => (
-          <a class="card caselink" href={`/cases/${c.data.slug}`}>
+          <a class="card caselink" href={u(`/cases/${c.data.slug}`)}>
             <div class="row">
               <span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span>
               <span class="muted small">{layerLabel(c.data.layer)}</span>
@@ -108,7 +109,7 @@ const typeGroups = TYPE_ORDER.map((t) => ({
   <h2>为什么它不会变成一个死掉的笔记库</h2>
   <p>
     新内容不是往文件夹里塞 Markdown，而是走<strong>双向索引</strong>：每个案例登记它用到哪几条原理，
-    每条原理自动列出被哪些案例实例化。<a href="/coverage">覆盖率视图</a>显示的不是成绩单，而是<strong>缺口</strong>——
+    每条原理自动列出被哪些案例实例化。<a href={u("/coverage")}>覆盖率视图</a>显示的不是成绩单，而是<strong>缺口</strong>——
     哪条原理还没有案例（你还没真懂）、哪个案例找不到原理支撑（原理层该补新条目）。
   </p>
 </Base>

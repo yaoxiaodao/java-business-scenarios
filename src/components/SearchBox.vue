@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 interface Doc {
@@ -24,7 +25,7 @@ async function ensureLoaded() {
   if (loaded.value) return;
   loaded.value = true;
   try {
-    const res = await fetch('/search.json');
+    const res = await fetch(u('/search.json'));
     docs.value = await res.json();
   } catch {
     docs.value = [];

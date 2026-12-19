@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { typeOf } from '../lib/caseFiles';
 import { TYPES, layerLabel } from '../data/taxonomy';
+import { u } from '../lib/paths';
 
 /** 去掉 Markdown 记号，只留可搜索的纯文本 */
 function plain(md: string): string {
@@ -30,7 +31,7 @@ export const GET: APIRoute = async () => {
       title: c.data.title,
       meta: `${TYPES[typeOf(c.id) as keyof typeof TYPES]?.label ?? typeOf(c.id)} · ${layerLabel(c.data.layer)}`,
       angle: c.data.angle,
-      url: `/cases/${c.data.slug}`,
+      url: u(`/cases/${c.data.slug}`),
       text: plain(c.body ?? '').slice(0, 6000),
     })),
     ...principles.map((p) => ({
@@ -40,7 +41,7 @@ export const GET: APIRoute = async () => {
       title: p.data.label,
       meta: '原理',
       angle: '',
-      url: `/principles/${p.data.id}`,
+      url: u(`/principles/${p.data.id}`),
       text: plain(p.body ?? '').slice(0, 6000),
     })),
     ...playbook.map((n) => ({
@@ -50,7 +51,7 @@ export const GET: APIRoute = async () => {
       title: n.data.title,
       meta: '表达层',
       angle: n.data.description,
-      url: `/playbook/${n.id}`,
+      url: u(`/playbook/${n.id}`),
       text: plain(n.body ?? '').slice(0, 8000),
     })),
     ...notes.map((n) => ({
@@ -60,7 +61,7 @@ export const GET: APIRoute = async () => {
       title: n.data.title,
       meta: '工具页',
       angle: n.data.description,
-      url: n.id === '术语表' ? '/glossary' : '/compare',
+      url: u(n.id === '术语表' ? '/glossary' : '/compare'),
       text: plain(n.body ?? '').slice(0, 8000),
     })),
   ];

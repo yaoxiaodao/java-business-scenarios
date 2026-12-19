@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MockScorecard from '../components/MockScorecard.vue';
@@ -34,7 +35,7 @@ const cases = (await getCollection('cases'))
     <h3>怎么用（15 分钟一轮）</h3>
     <ol class="small">
       <li>只读案例的 <strong>S1–S3</strong>（不读 S4/S5），然后合上。</li>
-      <li>对着 <a href="/playbook/01-45分钟脚本">45 分钟讲解脚本</a> 讲一遍，掐表。</li>
+      <li>对着 <a href={u("/playbook/01-45分钟脚本")}>45 分钟讲解脚本</a> 讲一遍，掐表。</li>
       <li>回来勾表 —— <strong>诚实勾</strong>，勾高了没意义（你是在测自己）。</li>
       <li>看「最弱一档」的修复链接 → 回到对应原理重练，不要重读整篇。</li>
       <li><strong>隔 3 天重讲同一题</strong>，比分数有没有涨。</li>

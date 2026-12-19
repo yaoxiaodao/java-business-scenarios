@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import BreakpointList from '../components/BreakpointList.vue';
 ---
@@ -22,7 +23,7 @@ import BreakpointList from '../components/BreakpointList.vue';
       <li>断点只能由"一次具体追问"触发，不能写"秒杀没搞懂"这种空话。</li>
       <li>只有能<strong>完整口述并答出追问</strong>，才能点「想起来了」。</li>
       <li>「还是不行」会把间隔重置为 1 天——这是重新学习，不是失败记录。</li>
-      <li>同一个断点出现 3 次以上 → 不是记忆问题，是原理层缺一条，去<a href="/coverage">覆盖率</a>登记缺口。</li>
+      <li>同一个断点出现 3 次以上 → 不是记忆问题，是原理层缺一条，去<a href={u("/coverage")}>覆盖率</a>登记缺口。</li>
     </ol>
   </div>
 </Base>

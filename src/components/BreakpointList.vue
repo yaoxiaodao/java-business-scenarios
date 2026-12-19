@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import {
   daysUntil,
@@ -116,7 +117,7 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
     </div>
 
     <p v-if="!list.length" class="empty">
-      还没有断点。去 <a href="/cases">案例</a> 做一次自测，答不出的题会自动记到这里。
+      还没有断点。去 <a :href="u('/cases')">案例</a> 做一次自测，答不出的题会自动记到这里。
     </p>
 
     <p v-else-if="tab === 'due' && !due.length" class="empty good">
@@ -144,8 +145,8 @@ const fmt = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false }
             <button v-if="b.status === 'open'" class="btn tiny ghost" @click="later(b.id)">推迟一天</button>
           </template>
           <button class="btn tiny ghost" @click="drop(b.id)">删除</button>
-          <a v-if="b.answerHref" class="link" :href="b.answerHref">去补：{{ b.answerLabel }}</a>
-          <a v-else class="link" :href="`/cases/${b.slug}`">回读原文</a>
+          <a v-if="b.answerHref" class="link" :href="u(b.answerHref)">去补：{{ b.answerLabel }}</a>
+          <a v-else class="link" :href="u(`/cases/${b.slug}`)">回读原文</a>
         </div>
       </li>
     </ul>

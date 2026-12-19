@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { marked } from 'marked';
 import {
@@ -97,7 +98,7 @@ async function loadCorpus(): Promise<Corpus> {
     const hit = sessionStorage.getItem(KEY);
     if (hit) return JSON.parse(hit) as Corpus;
   } catch { /* ignore */ }
-  const res = await fetch('/corpus.json');
+  const res = await fetch(u('/corpus.json'));
   const data = (await res.json()) as Corpus;
   try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch { /* ignore */ }
   return data;
@@ -685,9 +686,9 @@ const readyToExport = computed(
       <b>还没有配置模型</b>
       <p class="small muted">
         网站是静态的，AI 调用走你自己的 Key（存在浏览器本地）。去
-        <a href="/settings">/settings</a> 填一下，默认是 DeepSeek。
+        <a :href="u('/settings')">/settings</a> 填一下，默认是 DeepSeek。
       </p>
-      <a class="btn" href="/settings">去配置模型</a>
+      <a class="btn" :href="u('/settings')">去配置模型</a>
     </div>
 
     <template v-else>
@@ -771,7 +772,7 @@ const readyToExport = computed(
             <a
               v-for="s in pending.similar"
               :key="s.id"
-              :href="`/cases/${corpus?.cases.find((c) => c.id === s.id)?.slug ?? ''}`"
+              :href="u(`/cases/${corpus?.cases.find((c) => c.id === s.id)?.slug ?? ''}`)"
             >{{ s.id }}</a>
           </span>
         </div>
@@ -929,7 +930,7 @@ const readyToExport = computed(
         <div v-else-if="!quizDone" class="checks">
           <p class="chk-title ok">正文已通过校验 · 还没有自测题</p>
           <p class="small muted" style="margin: 6px 0 0">
-            可以现在生成，或以后在 <a href="/my-cases">我的案例</a> 里补。
+            可以现在生成，或以后在 <a :href="u('/my-cases')">我的案例</a> 里补。
           </p>
         </div>
 
@@ -946,7 +947,7 @@ const readyToExport = computed(
           <button v-if="!quizGroups.complete" class="btn" :disabled="busy" @click="genQuiz('AUTO')">
             {{ quizGroups.ab ? '继续生成 C / D 组（8 题）' : '生成自测题（16 题）' }}
           </button>
-          <a v-if="saved" class="btn ghost" href="/my-cases">去我的案例（可自测）→</a>
+          <a v-if="saved" class="btn ghost" :href="u('/my-cases')">去我的案例（可自测）→</a>
           <button class="btn ghost" @click="startEdit('readme')">编辑正文</button>
           <button class="btn ghost" :disabled="!quizDone" @click="startEdit('questions')">编辑自测题</button>
           <button class="btn ghost" @click="exportReadme">导出 README.md</button>

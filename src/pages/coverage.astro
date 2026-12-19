@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { typeOf } from '../lib/caseFiles';
@@ -73,13 +74,13 @@ const nextBatch = [
         const used = casesOf(p.data.id);
         return (
           <tr>
-            <td><a href={`/principles/${p.data.id}`}>{p.data.label}</a></td>
+            <td><a href={u(`/principles/${p.data.id}`)}>{p.data.label}</a></td>
             <td>
               {used.length
                 ? used.map((c, i) => (
                     <>
                       {i > 0 && ' · '}
-                      <a href={`/cases/${c.data.slug}`}>{c.data.id}</a>
+                      <a href={u(`/cases/${c.data.slug}`)}>{c.data.id}</a>
                     </>
                   ))
                 : <span class="muted">—</span>}
@@ -106,7 +107,7 @@ const nextBatch = [
           <td>{r.label}</td>
           <td>
             {r.cases.length
-              ? r.cases.map((c, i) => <>{i > 0 && ' · '}<a href={`/cases/${c.data.slug}`}>{c.data.id}</a></>)
+              ? r.cases.map((c, i) => <>{i > 0 && ' · '}<a href={u(`/cases/${c.data.slug}`)}>{c.data.id}</a></>)
               : <span class="muted">—</span>}
           </td>
           <td>
@@ -138,12 +139,12 @@ const nextBatch = [
     <tbody>
       {cases.map((c) => (
         <tr>
-          <td><a href={`/cases/${c.data.slug}`}>{c.data.id} · {c.data.title}</a></td>
+          <td><a href={u(`/cases/${c.data.slug}`)}>{c.data.id} · {c.data.title}</a></td>
           <td class="small">{TYPES[typeOf(c.id) as keyof typeof TYPES]?.label ?? typeOf(c.id)}</td>
           <td class="small muted">{layerLabel(c.data.layer)}</td>
           <td><span class={`pill ${c.data.stage}`}>{stageLabel[c.data.stage]}</span></td>
           <td>{c.data.principles.length} 条</td>
-          <td><a href={`/cases/${c.data.slug}/quiz`}>自测</a></td>
+          <td><a href={u(`/cases/${c.data.slug}/quiz`)}>自测</a></td>
         </tr>
       ))}
     </tbody>

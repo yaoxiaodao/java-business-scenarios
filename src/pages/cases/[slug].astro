@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ReadMarker from '../../components/ReadMarker.vue';
@@ -45,7 +46,7 @@ const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
       <span class={`pill ${d.stage}`}>{stageLabel[d.stage]}</span>
       {d.principles.map((pid) =>
         pmap.has(pid)
-          ? <a class="pill" href={`/principles/${pid}`}>{labelOf(pid)}</a>
+          ? <a class="pill" href={u(`/principles/${pid}`)}>{labelOf(pid)}</a>
           : <span class="pill">{labelOf(pid)}</span>
       )}
     </div>
@@ -59,13 +60,13 @@ const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
 
     <nav class="pager">
       {prev ? (
-        <a class="pitem" href={`/cases/${prev.slug}`}>
+        <a class="pitem" href={u(`/cases/${prev.slug}`)}>
           <span class="pdir">← 上一篇</span>
           <span class="ptitle">{prev.id} · {prev.title}</span>
         </a>
       ) : <span />}
       {next ? (
-        <a class="pitem right" href={`/cases/${next.slug}`}>
+        <a class="pitem right" href={u(`/cases/${next.slug}`)}>
           <span class="pdir">下一篇 →</span>
           <span class="ptitle">{next.id} · {next.title}</span>
         </a>
@@ -79,7 +80,7 @@ const typeLabel = TYPES[type as keyof typeof TYPES]?.label ?? type;
         <p class="small muted">
           自测才是学习，阅读只是热身。答不出的题会自动进断点清单——那才是这次练习的产出。
         </p>
-        <a class="btn" href={`/cases/${d.slug}/quiz`}>开始自测</a>
+        <a class="btn" href={u(`/cases/${d.slug}/quiz`)}>开始自测</a>
       </div>
     )}
 </Base>

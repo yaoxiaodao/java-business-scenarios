@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { QuizSection, QuizQuestion } from '../lib/questions';
 import type { AnswerRef } from '../lib/answers';
@@ -250,7 +251,7 @@ function restart() {
       <p v-if="savedNotice" class="notice">
         {{ savedNotice }}
         <a v-if="currentAnswerRef" :href="currentAnswerRef.href">去读答案：{{ currentAnswerRef.label }}</a>
-        <a v-else :href="backHref ?? `/cases/${slug}`">回去读原文</a>
+        <a v-else :href="backHref ?? u(`/cases/${slug}`)">回去读原文</a>
       </p>
       <p v-else-if="currentSection" class="sectiondesc">本组：{{ currentSection.desc }}</p>
     </div>
@@ -270,8 +271,8 @@ function restart() {
         </ul>
       </div>
       <div class="actions">
-        <a class="btn" :href="backHref ?? `/cases/${slug}`">回读原文</a>
-        <a class="btn ghost" href="/breakpoints">去断点清单</a>
+        <a class="btn" :href="backHref ?? u(`/cases/${slug}`)">回读原文</a>
+        <a class="btn ghost" :href="u('/breakpoints')">去断点清单</a>
         <button class="btn ghost" @click="restart">再测一遍</button>
       </div>
     </div>

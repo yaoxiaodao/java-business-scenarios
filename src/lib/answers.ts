@@ -1,4 +1,5 @@
 import type { Heading } from './types';
+import { u } from './paths';
 
 export interface AnswerRef {
   href: string;
@@ -68,12 +69,12 @@ export function buildAnswerMap(
     for (const re of patterns) {
       const hit = usable.find((h) => re.test(h.text));
       if (hit) {
-        map[letter] = { href: `/cases/${slug}#${hit.slug}`, label: hit.text };
+        map[letter] = { href: u(`/cases/${slug}#${hit.slug}`), label: hit.text };
         break;
       }
     }
     if (!map[letter] && firstBody) {
-      map[letter] = { href: `/cases/${slug}#${firstBody.slug}`, label: firstBody.text };
+      map[letter] = { href: u(`/cases/${slug}#${firstBody.slug}`), label: firstBody.text };
     }
   }
   return map;

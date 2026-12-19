@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import { marked } from 'marked';
 import {
@@ -23,7 +24,7 @@ let corpusCache: Corpus | null = null;
 
 async function corpus(): Promise<Corpus> {
   if (corpusCache) return corpusCache;
-  const res = await fetch('/corpus.json');
+  const res = await fetch(u('/corpus.json'));
   corpusCache = (await res.json()) as Corpus;
   return corpusCache;
 }
@@ -230,7 +231,7 @@ function dateOf(ts: number) {
     </p>
 
     <div class="row" style="margin: 18px 0 12px">
-      <a class="btn" href="/ask">+ 用 AI 拆解一个场景</a>
+      <a class="btn" :href="u('/ask')">+ 用 AI 拆解一个场景</a>
       <button v-if="list.length" class="btn ghost" @click="exportAllZip">导出全部（zip · 含目录结构）</button>
       <span class="small muted">共 {{ list.length }} 篇</span>
       <span v-if="zipNote" class="small" style="color: var(--good)">{{ zipNote }}</span>
@@ -260,8 +261,8 @@ function dateOf(ts: number) {
     </p>
 
     <p v-if="!list.length" class="empty">
-      还没有。去 <a href="/ask">/ask</a> 输入一个场景试试（需要先在
-      <a href="/settings">/settings</a> 配置模型）。
+      还没有。去 <a :href="u('/ask')">/ask</a> 输入一个场景试试（需要先在
+      <a :href="u('/settings')">/settings</a> 配置模型）。
     </p>
 
     <!-- 自测模式 -->
@@ -275,7 +276,7 @@ function dateOf(ts: number) {
         :title="quizCase.meta.title"
         :sections="quizSections"
         :answer-map="{}"
-        back-href="/my-cases"
+        back-:href="u('/my-cases')"
       />
     </div>
 
@@ -333,7 +334,7 @@ function dateOf(ts: number) {
 
       <p v-if="genLid === c.lid || genErr" class="small muted" style="margin: 8px 0 0">
         <template v-if="genLid === c.lid">{{ genNote }}</template>
-        <template v-else>{{ genErr }}（<a href="/settings">检查模型配置</a>）</template>
+        <template v-else>{{ genErr }}（<a :href="u('/settings')">检查模型配置</a>）</template>
       </p>
 
       <details v-if="openLid === c.lid" class="full" open>

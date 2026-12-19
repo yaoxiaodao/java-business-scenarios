@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import {
   DEFAULT_AI,
@@ -138,7 +139,7 @@ function reset() {
 
     <div class="actions">
       <button class="btn" @click="persist">{{ saved ? '已保存 ✓' : '保存' }}</button>
-      <a class="btn ghost" href="/ask">去试一下 →</a>
+      <a class="btn ghost" :href="u('/ask')">去试一下 →</a>
       <button class="btn danger" @click="reset">清除配置</button>
     </div>
   </div>
