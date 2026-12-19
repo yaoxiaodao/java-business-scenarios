@@ -45,7 +45,7 @@ export function updateMyCase(lid: string, patch: Partial<MyCase>): void {
 export function toReadmeFile(c: MyCase): string {
   const fm = [
     '---',
-    `id: "${c.order}"`,
+    `id: "${String(c.order).padStart(3, '0')}"`,
     `slug: ${c.meta.slug}`,
     `title: ${c.meta.title}`,
     `angle: ${c.meta.angle}`,
