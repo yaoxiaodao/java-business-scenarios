@@ -1,0 +1,1 @@
+var e=`/java-business-scenarios/`.replace(/\/+$/,``),t=e===`/`?``:e,n=e=>!t||!e.startsWith(`/`)||e===t||e.startsWith(t+`/`)?e:t+e;export{n as t};

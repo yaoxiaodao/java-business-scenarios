@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大促战备：从容量规划到当天值守 · 自测 · 业务场景思维训练</title><meta name="description" content="Java 业务场景思维训练库"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4380f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='serif' fill='%23fbf6ed' text-anchor='middle'%3E业%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/java-business-scenarios/_astro/Base.Be7pVUgP.css"><style>.raw[data-astro-cid-yboivn5b]{border-top:1px dashed var(--line);padding-top:16px}.raw[data-astro-cid-yboivn5b] summary[data-astro-cid-yboivn5b]{cursor:pointer;color:var(--ink-3);font-size:14px}.raw[data-astro-cid-yboivn5b] summary[data-astro-cid-yboivn5b]:hover{color:var(--accent)}
+</style><link rel="stylesheet" href="/java-business-scenarios/_astro/QuizRunner.Dy3xgIZH.css"></head><body><header class="topbar"><button class="icon-btn" id="drawerBtn" aria-label="切换目录" title="切换目录"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"></path></svg></button><a class="brand" href="/java-business-scenarios/">业务场景 <b>·</b> 思维训练</a><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z1J8lK0" prefix="s0" component-url="/java-business-scenarios/_astro/SearchBox.Duep55p2.js" component-export="default" renderer-url="/java-business-scenarios/_astro/client.B0-i8VoC.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;SearchBox&quot;,&quot;value&quot;:true}" await-children><div class="sb-root" data-v-54678437><button class="trigger" title="搜索 (⌘K)" data-v-54678437><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" data-v-54678437><circle cx="7" cy="7" r="4.5" data-v-54678437></circle><path d="M10.5 10.5L14 14" stroke-linecap="round" data-v-54678437></path></svg><span class="lbl" data-v-54678437>搜索</span><kbd data-v-54678437>⌘K</kbd></button><!----></div><!--astro:end--></astro-island><nav class="main-nav"><a href="/java-business-scenarios/">学习路径</a><a href="/java-business-scenarios/cases" aria-current="page">案例</a><a href="/java-business-scenarios/principles">原理</a><a href="/java-business-scenarios/progress">进度</a><a href="/java-business-scenarios/breakpoints">断点</a><a href="/java-business-scenarios/coverage">覆盖率</a><a href="/java-business-scenarios/cheatsheet">速查</a><a href="/java-business-scenarios/compare">对比</a><a href="/java-business-scenarios/glossary">术语</a><a href="/java-business-scenarios/playbook">表达</a><a href="/java-business-scenarios/ask">AI</a></nav></header><div class="readbar" id="readbar"></div><div class="body"><aside class="sidebar" id="sidebar"><div class="sb-tabs" role="tablist"><button class="sb-tab" role="tab" data-tab="learn" aria-selected="false" title="学习">学习<span class="sb-tab-n">6</span></button><button class="sb-tab" role="tab" data-tab="case" aria-selected="true" title="案例 71">案例<span class="sb-tab-n">71</span></button><button class="sb-tab" role="tab" data-tab="principle" aria-selected="false" title="原理 33">原理<span class="sb-tab-n">33</span></button><button class="sb-tab" role="tab" data-tab="tools" aria-selected="false" title="工具">工具<span class="sb-tab-n">8</span></button></div><div class="sb-panel" data-panel="learn" hidden><a class="sb-link" href="/java-business-scenarios/">学习路径</a><a class="sb-link" href="/java-business-scenarios/progress">我的进度</a><a class="sb-link" href="/java-business-scenarios/breakpoints">断点清单</a><a class="sb-link" href="/java-business-scenarios/plan">训练计划</a><a class="sb-link" href="/java-business-scenarios/mock">模拟面试评分</a><a class="sb-link" href="/java-business-scenarios/coverage">覆盖率</a></div><div class="sb-panel" data-panel="case"><div class="sb-ctl"><input class="sb-filter" type="search" placeholder="筛选案例（编号 / 标题）" aria-label="筛选案例"><button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button></div><a class="sb-link sb-home" href="/java-business-scenarios/cases">全部案例 <span class="sb-n">71</span></a><a class="sb-link sb-home" href="/java-business-scenarios/my-cases">我的案例（本地）<span class="sb-n" id="myCasesCount"></span></a><details class="sb-group"><summary><span class="sb-link">设计题 <span class="sb-n">34</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/cases/seckill" title="中间件" data-key="001 秒杀系统怎么设计 seckill"><span class="sb-id">001</span>秒杀系统怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/shorturl" title="持久层" data-key="002 短链系统怎么设计 shorturl"><span class="sb-id">002</span>短链系统怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/order-timeout" title="中间件" data-key="003 订单未支付超时自动关单 order-timeout"><span class="sb-id">003</span>订单未支付超时自动关单</a><a class="sb-link" href="/java-business-scenarios/cases/excel-export" title="运行时与稳定性" data-key="004 百万级数据导出 Excel 不 OOM excel-export"><span class="sb-id">004</span>百万级数据导出 Excel 不 OOM</a><a class="sb-link" href="/java-business-scenarios/cases/geo-orders" title="持久层" data-key="005 查离外卖员 5 公里的订单 geo-orders"><span class="sb-id">005</span>查离外卖员 5 公里的订单</a><a class="sb-link" href="/java-business-scenarios/cases/qps-100x" title="综合" data-key="006 系统 QPS 突然提升 100 倍，怎么设计 qps-100x"><span class="sb-id">006</span>系统 QPS 突然提升 100 倍，怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/file-upload" title="接口与集成" data-key="007 文件上传功能怎么设计 file-upload"><span class="sb-id">007</span>文件上传功能怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/login" title="接口与集成" data-key="008 如何实现一个登录功能 login"><span class="sb-id">008</span>如何实现一个登录功能</a><a class="sb-link" href="/java-business-scenarios/cases/chat" title="中间件" data-key="009 千万级实时聊天系统怎么设计 chat"><span class="sb-id">009</span>千万级实时聊天系统怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/anti-spam" title="接口与集成" data-key="010 接口被刷百万 QPS，怎么防 anti-spam"><span class="sb-id">010</span>接口被刷百万 QPS，怎么防</a><a class="sb-link" href="/java-business-scenarios/cases/redis-key-stats" title="持久层" data-key="011 一亿个 Redis key，如何高效统计 redis-key-stats"><span class="sb-id">011</span>一亿个 Redis key，如何高效统计</a><a class="sb-link" href="/java-business-scenarios/cases/weibo-feed" title="持久层" data-key="012 如何设计一个微博系统 weibo-feed"><span class="sb-id">012</span>如何设计一个微博系统</a><a class="sb-link" href="/java-business-scenarios/cases/coupon" title="业务层" data-key="013 从零搭建 10W QPS 优惠券系统 coupon"><span class="sb-id">013</span>从零搭建 10W QPS 优惠券系统</a><a class="sb-link" href="/java-business-scenarios/cases/membership" title="业务层" data-key="014 10W QPS 的会员系统怎么设计 membership"><span class="sb-id">014</span>10W QPS 的会员系统怎么设计</a><a class="sb-link" href="/java-business-scenarios/cases/high-concurrency" title="综合" data-key="015 如何设计一个高并发系统（总纲） high-concurrency"><span class="sb-id">015</span>如何设计一个高并发系统（总纲）</a><a class="sb-link" href="/java-business-scenarios/cases/distributed-transaction" title="中间件" data-key="024 分布式事务怎么保证数据一致 distributed-transaction"><span class="sb-id">024</span>分布式事务怎么保证数据一致</a><a class="sb-link" href="/java-business-scenarios/cases/stock-deduction" title="持久层" data-key="025 库存扣减的五种做法与选型 stock-deduction"><span class="sb-id">025</span>库存扣减的五种做法与选型</a><a class="sb-link" href="/java-business-scenarios/cases/gray-migration" title="持久层" data-key="026 不停机换库：灰度与双写迁移 gray-migration"><span class="sb-id">026</span>不停机换库：灰度与双写迁移</a><a class="sb-link" href="/java-business-scenarios/cases/layering" title="工程质量" data-key="036 代码分层与领域建模怎么划边界 layering"><span class="sb-id">036</span>代码分层与领域建模怎么划边界</a><a class="sb-link" href="/java-business-scenarios/cases/third-party-resilience" title="接口与集成" data-key="041 第三方调用怎么治理（超时/重试/熔断） third-party-resilience"><span class="sb-id">041</span>第三方调用怎么治理（超时/重试/熔断）</a><a class="sb-link" href="/java-business-scenarios/cases/outbox-practice" title="中间件" data-key="044 本地消息表怎么落地（分布式事务实操） outbox-practice"><span class="sb-id">044</span>本地消息表怎么落地（分布式事务实操）</a><a class="sb-link" href="/java-business-scenarios/cases/secrets" title="安全" data-key="054 敏感数据与密钥怎么管 secrets"><span class="sb-id">054</span>敏感数据与密钥怎么管</a><a class="sb-link" href="/java-business-scenarios/cases/es-search" title="中间件" data-key="055 商品搜索用 ES：为什么写完搜不到 es-search"><span class="sb-id">055</span>商品搜索用 ES：为什么写完搜不到</a><a class="sb-link" href="/java-business-scenarios/cases/rollout-practice" title="运行时与稳定性" data-key="058 一次灰度发布怎么做：开关、双写与回滚 rollout-practice"><span class="sb-id">058</span>一次灰度发布怎么做：开关、双写与回滚</a><a class="sb-link" href="/java-business-scenarios/cases/multi-tenant" title="持久层" data-key="059 多租户 SaaS 怎么做数据隔离 multi-tenant"><span class="sb-id">059</span>多租户 SaaS 怎么做数据隔离</a><a class="sb-link" href="/java-business-scenarios/cases/cdc-sync" title="中间件" data-key="060 数据同步（CDC / binlog 订阅）怎么保证不漏不乱序 cdc-sync"><span class="sb-id">060</span>数据同步（CDC / binlog 订阅）怎么保证不漏不乱序</a><a class="sb-link" href="/java-business-scenarios/cases/log-platform" title="中间件" data-key="061 日志平台：10 万 QPS 写日志还能查 log-platform"><span class="sb-id">061</span>日志平台：10 万 QPS 写日志还能查</a><a class="sb-link" href="/java-business-scenarios/cases/api-signature" title="安全" data-key="062 开放平台接口怎么签名与防重放 api-signature"><span class="sb-id">062</span>开放平台接口怎么签名与防重放</a><a class="sb-link" href="/java-business-scenarios/cases/multi-active-dr" title="综合" data-key="063 异地多活怎么选：同城双活还是单元化 multi-active-dr"><span class="sb-id">063</span>异地多活怎么选：同城双活还是单元化</a><a class="sb-link" href="/java-business-scenarios/cases/unitization" title="综合" data-key="064 单元化怎么落地：按用户切分的改造清单 unitization"><span class="sb-id">064</span>单元化怎么落地：按用户切分的改造清单</a><a class="sb-link" href="/java-business-scenarios/cases/authz-test" title="安全" data-key="065 越权怎么自动化发现（而不是靠人肉点） authz-test"><span class="sb-id">065</span>越权怎么自动化发现（而不是靠人肉点）</a><a class="sb-link" href="/java-business-scenarios/cases/key-rotation" title="安全" data-key="066 密钥轮换怎么落地（不停机、可回滚、能审计） key-rotation"><span class="sb-id">066</span>密钥轮换怎么落地（不停机、可回滚、能审计）</a><a class="sb-link" href="/java-business-scenarios/cases/cache-db-consistency" title="持久层" data-key="070 缓存和数据库双写一致性怎么保证 cache-db-consistency"><span class="sb-id">070</span>缓存和数据库双写一致性怎么保证</a><a class="sb-link" href="/java-business-scenarios/cases/message-ordering" title="中间件" data-key="071 同一订单的消息乱序到达怎么办 message-ordering"><span class="sb-id">071</span>同一订单的消息乱序到达怎么办</a></div></details><details class="sb-group"><summary><span class="sb-link">排查题 <span class="sb-n">9</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/cases/cpu-100" title="运行时与稳定性" data-key="016 线上 CPU 突然 100%，怎么排查 cpu-100"><span class="sb-id">016</span>线上 CPU 突然 100%，怎么排查</a><a class="sb-link" href="/java-business-scenarios/cases/slow-api" title="运行时与稳定性" data-key="017 接口突然变慢，怎么定位 slow-api"><span class="sb-id">017</span>接口突然变慢，怎么定位</a><a class="sb-link" href="/java-business-scenarios/cases/memory-leak" title="运行时与稳定性" data-key="018 内存持续上涨 / OOM 怎么排查 memory-leak"><span class="sb-id">018</span>内存持续上涨 / OOM 怎么排查</a><a class="sb-link" href="/java-business-scenarios/cases/mq-lag" title="中间件" data-key="027 MQ 堆积到百万条，怎么处理 mq-lag"><span class="sb-id">027</span>MQ 堆积到百万条，怎么处理</a><a class="sb-link" href="/java-business-scenarios/cases/conn-pool" title="持久层" data-key="028 数据库连接池耗尽，怎么查 conn-pool"><span class="sb-id">028</span>数据库连接池耗尽，怎么查</a><a class="sb-link" href="/java-business-scenarios/cases/cache-avalanche" title="中间件" data-key="029 缓存雪崩 / 击穿 / 穿透怎么区分与处理 cache-avalanche"><span class="sb-id">029</span>缓存雪崩 / 击穿 / 穿透怎么区分与处理</a><a class="sb-link" href="/java-business-scenarios/cases/read-after-write" title="持久层" data-key="039 刚注册就登录失败（写后读不一致） read-after-write"><span class="sb-id">039</span>刚注册就登录失败（写后读不一致）</a><a class="sb-link" href="/java-business-scenarios/cases/ws-reconnect" title="中间件" data-key="040 长连接频繁断开与重连风暴 ws-reconnect"><span class="sb-id">040</span>长连接频繁断开与重连风暴</a><a class="sb-link" href="/java-business-scenarios/cases/retry-storm" title="接口与集成" data-key="042 一次抖动引发全站雪崩（重试风暴排查） retry-storm"><span class="sb-id">042</span>一次抖动引发全站雪崩（重试风暴排查）</a></div></details><details class="sb-group"><summary><span class="sb-link">陷阱题 <span class="sb-n">14</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/cases/transactional" title="持久层" data-key="019 @Transactional 为什么没生效 transactional"><span class="sb-id">019</span>@Transactional 为什么没生效</a><a class="sb-link" href="/java-business-scenarios/cases/distributed-lock" title="中间件" data-key="020 分布式锁的三个经典错误 distributed-lock"><span class="sb-id">020</span>分布式锁的三个经典错误</a><a class="sb-link" href="/java-business-scenarios/cases/thread-pool" title="运行时与稳定性" data-key="021 线程池参数与打满排查 thread-pool"><span class="sb-id">021</span>线程池参数与打满排查</a><a class="sb-link" href="/java-business-scenarios/cases/integer-cache" title="业务层" data-key="030 Integer 用 == 比较为什么有时对有时错 integer-cache"><span class="sb-id">030</span>Integer 用 == 比较为什么有时对有时错</a><a class="sb-link" href="/java-business-scenarios/cases/collection-views" title="持久层" data-key="031 Arrays.asList / subList 改不动也删不掉 collection-views"><span class="sb-id">031</span>Arrays.asList / subList 改不动也删不掉</a><a class="sb-link" href="/java-business-scenarios/cases/async-swallow" title="运行时与稳定性" data-key="032 @Async 吞异常与线程池失控 async-swallow"><span class="sb-id">032</span>@Async 吞异常与线程池失控</a><a class="sb-link" href="/java-business-scenarios/cases/test-pyramid" title="工程质量" data-key="037 测试怎么写才有效（而不是摆样子） test-pyramid"><span class="sb-id">037</span>测试怎么写才有效（而不是摆样子）</a><a class="sb-link" href="/java-business-scenarios/cases/circular-dependency" title="工程质量" data-key="038 Spring 循环依赖与初始化顺序踩坑 circular-dependency"><span class="sb-id">038</span>Spring 循环依赖与初始化顺序踩坑</a><a class="sb-link" href="/java-business-scenarios/cases/idempotent-retry" title="接口与集成" data-key="043 重试导致重复下单（幂等键选错） idempotent-retry"><span class="sb-id">043</span>重试导致重复下单（幂等键选错）</a><a class="sb-link" href="/java-business-scenarios/cases/flaky-test" title="工程质量" data-key="045 测试不稳定 / 并发测不出来（怎么测才可信） flaky-test"><span class="sb-id">045</span>测试不稳定 / 并发测不出来（怎么测才可信）</a><a class="sb-link" href="/java-business-scenarios/cases/idor" title="安全" data-key="052 越权：为什么「登录了」不等于「能看」 idor"><span class="sb-id">052</span>越权：为什么「登录了」不等于「能看」</a><a class="sb-link" href="/java-business-scenarios/cases/injection-xss" title="安全" data-key="053 注入与 XSS：为什么「过滤」永远不够 injection-xss"><span class="sb-id">053</span>注入与 XSS：为什么「过滤」永远不够</a><a class="sb-link" href="/java-business-scenarios/cases/ssrf-csrf" title="安全" data-key="056 SSRF 与 CSRF：让服务器替你做事 ssrf-csrf"><span class="sb-id">056</span>SSRF 与 CSRF：让服务器替你做事</a><a class="sb-link" href="/java-business-scenarios/cases/deserialization-upload" title="安全" data-key="057 反序列化与文件上传漏洞 deserialization-upload"><span class="sb-id">057</span>反序列化与文件上传漏洞</a></div></details><details class="sb-group"><summary><span class="sb-link">建模题 <span class="sb-n">5</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/cases/money-precision" title="业务层" data-key="022 金额与精度怎么建模 money-precision"><span class="sb-id">022</span>金额与精度怎么建模</a><a class="sb-link" href="/java-business-scenarios/cases/discount-allocation" title="业务层" data-key="023 优惠叠加与分摊怎么建模 discount-allocation"><span class="sb-id">023</span>优惠叠加与分摊怎么建模</a><a class="sb-link" href="/java-business-scenarios/cases/order-state-machine" title="业务层" data-key="033 订单状态机怎么建模 order-state-machine"><span class="sb-id">033</span>订单状态机怎么建模</a><a class="sb-link" href="/java-business-scenarios/cases/time-modeling" title="业务层" data-key="034 时间、时区与有效期怎么建模 time-modeling"><span class="sb-id">034</span>时间、时区与有效期怎么建模</a><a class="sb-link" href="/java-business-scenarios/cases/permission-model" title="业务层" data-key="035 权限模型怎么建模（RBAC 的边界在哪） permission-model"><span class="sb-id">035</span>权限模型怎么建模（RBAC 的边界在哪）</a></div></details><details class="sb-group" open><summary><span class="sb-link">综合题 <span class="sb-n">9</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/cases/peak-event-prep" aria-current="page" title="综合" data-key="046 大促战备：从容量规划到当天值守 peak-event-prep"><span class="sb-id">046</span>大促战备：从容量规划到当天值守</a><a class="sb-link" href="/java-business-scenarios/cases/money-loss-postmortem" title="业务层" data-key="047 资损事故复盘：一笔重复扣款如何发生 money-loss-postmortem"><span class="sb-id">047</span>资损事故复盘：一笔重复扣款如何发生</a><a class="sb-link" href="/java-business-scenarios/cases/monolith-to-service" title="工程质量" data-key="048 单体拆微服务：拆到哪一步该停手 monolith-to-service"><span class="sb-id">048</span>单体拆微服务：拆到哪一步该停手</a><a class="sb-link" href="/java-business-scenarios/cases/migration-window" title="持久层" data-key="049 数据迁移的上线窗口：那一晚怎么过 migration-window"><span class="sb-id">049</span>数据迁移的上线窗口：那一晚怎么过</a><a class="sb-link" href="/java-business-scenarios/cases/post-release-error" title="运行时与稳定性" data-key="050 发布后错误率上升 3%：5 分钟定位与决策 post-release-error"><span class="sb-id">050</span>发布后错误率上升 3%：5 分钟定位与决策</a><a class="sb-link" href="/java-business-scenarios/cases/cost-optimization" title="综合" data-key="051 账单砍一半：成本优化的正确切入顺序 cost-optimization"><span class="sb-id">051</span>账单砍一半：成本优化的正确切入顺序</a><a class="sb-link" href="/java-business-scenarios/cases/launch-zero" title="综合" data-key="067 0 点开售全链路：从入口到落库怎么盘一遍 launch-zero"><span class="sb-id">067</span>0 点开售全链路：从入口到落库怎么盘一遍</a><a class="sb-link" href="/java-business-scenarios/cases/bff" title="接口与集成" data-key="068 BFF 该不该有：聚合层的取舍 bff"><span class="sb-id">068</span>BFF 该不该有：聚合层的取舍</a><a class="sb-link" href="/java-business-scenarios/cases/data-platform" title="综合" data-key="069 数据平台选型：报表慢、要实时，怎么选 data-platform"><span class="sb-id">069</span>数据平台选型：报表慢、要实时，怎么选</a></div></details></div><div class="sb-panel" data-panel="principle" hidden><div class="sb-ctl"><input class="sb-filter" type="search" placeholder="筛选原理" aria-label="筛选原理"><button class="sb-toggle" type="button" title="展开 / 收起全部">⇅</button></div><a class="sb-link sb-home" href="/java-business-scenarios/principles">全部原理 <span class="sb-n">33</span></a><details class="sb-group"><summary><span class="sb-link">思维与方法 <span class="sb-n">5</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/derivation" data-key="1 五步推导法 derivation"><span class="sb-id">#1</span>五步推导法</a><a class="sb-link" href="/java-business-scenarios/principles/request-chain" data-key="2 请求六环拆解法 request-chain"><span class="sb-id">#2</span>请求六环拆解法</a><a class="sb-link" href="/java-business-scenarios/principles/tradeoff" data-key="3 手段—代价字典 tradeoff"><span class="sb-id">#3</span>手段—代价字典</a><a class="sb-link" href="/java-business-scenarios/principles/diagnosis" data-key="4 排查路径 diagnosis"><span class="sb-id">#4</span>排查路径</a><a class="sb-link" href="/java-business-scenarios/principles/pitfalls" data-key="5 陷阱与失效模式 pitfalls"><span class="sb-id">#5</span>陷阱与失效模式</a></div></details><details class="sb-group"><summary><span class="sb-link">流量与稳定 <span class="sb-n">6</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/capacity-cost" data-key="6 容量与成本 capacity-cost"><span class="sb-id">#6</span>容量与成本</a><a class="sb-link" href="/java-business-scenarios/principles/backpressure" data-key="7 排队与背压 backpressure"><span class="sb-id">#7</span>排队与背压</a><a class="sb-link" href="/java-business-scenarios/principles/stability-kit" data-key="8 稳定性四件套 stability-kit"><span class="sb-id">#8</span>稳定性四件套</a><a class="sb-link" href="/java-business-scenarios/principles/observability" data-key="9 可观测性与告警 observability"><span class="sb-id">#9</span>可观测性与告警</a><a class="sb-link" href="/java-business-scenarios/principles/dr-multi-active" data-key="10 多活与容灾 dr-multi-active"><span class="sb-id">#10</span>多活与容灾</a><a class="sb-link" href="/java-business-scenarios/principles/dependency" data-key="33 依赖治理 dependency"><span class="sb-id">#33</span>依赖治理</a></div></details><details class="sb-group"><summary><span class="sb-link">数据与一致 <span class="sb-n">4</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/dtx" data-key="11 分布式事务与最终一致 dtx"><span class="sb-id">#11</span>分布式事务与最终一致</a><a class="sb-link" href="/java-business-scenarios/principles/consistency" data-key="12 一致性读写 consistency"><span class="sb-id">#12</span>一致性读写</a><a class="sb-link" href="/java-business-scenarios/principles/reconciliation" data-key="13 对账与守恒 reconciliation"><span class="sb-id">#13</span>对账与守恒</a><a class="sb-link" href="/java-business-scenarios/principles/messaging" data-key="32 消息与异步语义 messaging"><span class="sb-id">#32</span>消息与异步语义</a></div></details><details class="sb-group"><summary><span class="sb-link">业务与领域 <span class="sb-n">4</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/modeling" data-key="14 建模与数据正确性 modeling"><span class="sb-id">#14</span>建模与数据正确性</a><a class="sb-link" href="/java-business-scenarios/principles/time" data-key="15 时间与时钟 time"><span class="sb-id">#15</span>时间与时钟</a><a class="sb-link" href="/java-business-scenarios/principles/idempotency" data-key="16 幂等与状态机 idempotency"><span class="sb-id">#16</span>幂等与状态机</a><a class="sb-link" href="/java-business-scenarios/principles/settlement" data-key="17 资金与清结算 settlement"><span class="sb-id">#17</span>资金与清结算</a></div></details><details class="sb-group"><summary><span class="sb-link">存储与性能 <span class="sb-n">5</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/search-index" data-key="18 索引与检索 search-index"><span class="sb-id">#18</span>索引与检索</a><a class="sb-link" href="/java-business-scenarios/principles/memory" data-key="19 批处理与内存 memory"><span class="sb-id">#19</span>批处理与内存</a><a class="sb-link" href="/java-business-scenarios/principles/approximation" data-key="20 近似计算与概率结构 approximation"><span class="sb-id">#20</span>近似计算与概率结构</a><a class="sb-link" href="/java-business-scenarios/principles/push" data-key="21 长连接与推送 push"><span class="sb-id">#21</span>长连接与推送</a><a class="sb-link" href="/java-business-scenarios/principles/cache" data-key="31 缓存体系 cache"><span class="sb-id">#31</span>缓存体系</a></div></details><details class="sb-group"><summary><span class="sb-link">变更与工程 <span class="sb-n">4</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/layering" data-key="22 分层与边界 layering"><span class="sb-id">#22</span>分层与边界</a><a class="sb-link" href="/java-business-scenarios/principles/testing" data-key="23 测试策略 testing"><span class="sb-id">#23</span>测试策略</a><a class="sb-link" href="/java-business-scenarios/principles/compatibility" data-key="24 兼容性与上线 compatibility"><span class="sb-id">#24</span>兼容性与上线</a><a class="sb-link" href="/java-business-scenarios/principles/microservices" data-key="25 微服务拆分与康威定律 microservices"><span class="sb-id">#25</span>微服务拆分与康威定律</a></div></details><details class="sb-group"><summary><span class="sb-link">安全与对抗 <span class="sb-n">3</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/security" data-key="26 安全边界 security"><span class="sb-id">#26</span>安全边界</a><a class="sb-link" href="/java-business-scenarios/principles/permissions" data-key="27 权限模型 permissions"><span class="sb-id">#27</span>权限模型</a><a class="sb-link" href="/java-business-scenarios/principles/adversarial" data-key="28 对抗性设计 adversarial"><span class="sb-id">#28</span>对抗性设计</a></div></details><details class="sb-group"><summary><span class="sb-link">并发与运行时 <span class="sb-n">1</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/concurrency" data-key="29 并发正确性 concurrency"><span class="sb-id">#29</span>并发正确性</a></div></details><details class="sb-group"><summary><span class="sb-link">数据库与事务 <span class="sb-n">1</span></span></summary><div class="sb-sub"><a class="sb-link" href="/java-business-scenarios/principles/transactions" data-key="30 事务与隔离 transactions"><span class="sb-id">#30</span>事务与隔离</a></div></details></div><div class="sb-panel" data-panel="tools" hidden><a class="sb-link" href="/java-business-scenarios/ask">AI 拆解场景</a><a class="sb-link" href="/java-business-scenarios/settings">AI 设置</a><a class="sb-link" href="/java-business-scenarios/cheatsheet">速查卡</a><a class="sb-link" href="/java-business-scenarios/compare">横向对比表</a><a class="sb-link" href="/java-business-scenarios/glossary">术语表</a><a class="sb-link" href="/java-business-scenarios/map">业务场景地图</a><a class="sb-link" href="/java-business-scenarios/story">项目讲述模板</a><a class="sb-link" href="/java-business-scenarios/playbook">面试表达层</a></div></aside><div class="backdrop" id="backdrop"></div><main class="content"><div class="content-inner "><p class="kicker" data-astro-cid-yboivn5b>阶段 1 · 检索练习</p><h1 data-astro-cid-yboivn5b>大促战备：从容量规划到当天值守 · 自测</h1><p class="lede small" data-astro-cid-yboivn5b>不要回看原文。<strong data-astro-cid-yboivn5b>先自己口述 30 秒</strong>，再点「看参考答案」对照。 答不出就点「卡住了」，它会连同「答案在哪一节」一起记进断点清单。</p><div style="margin: 26px 0 36px" data-astro-cid-yboivn5b><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();</script><astro-island uid="Z256uYF" component-url="/java-business-scenarios/_astro/QuizRunner.A43DrhNU.js" component-export="default" renderer-url="/java-business-scenarios/_astro/client.B0-i8VoC.js" props="{&quot;slug&quot;:[0,&quot;peak-event-prep&quot;],&quot;title&quot;:[0,&quot;大促战备：从容量规划到当天值守&quot;],&quot;sections&quot;:[1,[[0,{&quot;letter&quot;:[0,&quot;A&quot;],&quot;label&quot;:[0,&quot;拆解&quot;],&quot;desc&quot;:[0,&quot;&quot;],&quot;items&quot;:[1,[[0,{&quot;n&quot;:[0,1],&quot;qid&quot;:[0,&quot;A1&quot;],&quot;text&quot;:[0,&quot;\&quot;扛住大促\&quot;这个目标，你会拆成哪几个可验证的子问题？&quot;],&quot;answer&quot;:[0,&quot;六个可验证子问题（每个挂一条原理）：① 峰值到底多少（07 容量）；② 哪个环节先崩（16 六环 + 07）；③ 扛不住时放弃什么（02 代价 + 01 S5）；④ 怎么 5 分钟定位（09 排查）；⑤ 改动怎么验证（15 测试）；⑥ 事后怎么复盘数字（07 + 12 对账）。核心：**把模糊目标拆成「可验证」的子问题**，每个都要有判据。&quot;]}],[0,{&quot;n&quot;:[0,2],&quot;qid&quot;:[0,&quot;A2&quot;],&quot;text&quot;:[0,&quot;为什么第一个要解决的问题是\&quot;峰值到底多少\&quot;而不是\&quot;怎么扩容\&quot;？&quot;],&quot;answer&quot;:[0,&quot;因为**所有容量推算都从峰值出发**：它是「要不要扩容/削峰/降级」的前提。不知道峰值就无法算容量表、无法判断哪个环节先崩。先扩容再问峰值 → 可能扩错地方（瓶颈在下游 DB 却扩了应用层）。所以顺序是「定量 → 找瓶颈 → 再定动作」。&quot;]}],[0,{&quot;n&quot;:[0,3],&quot;qid&quot;:[0,&quot;A3&quot;],&quot;text&quot;:[0,&quot;容量表为什么要逐环算上限？只看总 QPS 会漏掉什么？&quot;],&quot;answer&quot;:[0,&quot;因为**瓶颈是木桶**（最弱一环决定整体）。只看总 QPS 会漏：① 某个接口的 QPS 占比特别高（热点）；② DB 只有 3000 TPS（写路径先崩）；③ Redis 单 key 或单节点上限；④ 第三方限流（支付 5000 TPS）；⑤ 带宽。**逐环算上限取最小值**才能知道真正的天花板在哪。&quot;]}],[0,{&quot;n&quot;:[0,4],&quot;qid&quot;:[0,&quot;A4&quot;],&quot;text&quot;:[0,&quot;\&quot;哪个环节先崩\&quot;怎么验证？靠什么数据？&quot;],&quot;answer&quot;:[0,&quot;靠**压测**（逐级加压，观察每环的 RT/错误率/CPU，找到「首先变差」的那个环节）+ **监控数据**（历史峰值时哪一环的指标最先到顶）。还要看「依赖的自我限流」（第三方限流值）。**没有数据就没有判断**——不能靠猜。&quot;]}]]]}],[0,{&quot;letter&quot;:[0,&quot;B&quot;],&quot;label&quot;:[0,&quot;组合&quot;],&quot;desc&quot;:[0,&quot;&quot;],&quot;items&quot;:[1,[[0,{&quot;n&quot;:[0,1],&quot;qid&quot;:[0,&quot;B1&quot;],&quot;text&quot;:[0,&quot;20 万 QPS 下，缓存、异步、限流、扩容各承担什么职责？谁主要、谁兜底？&quot;],&quot;answer&quot;:[0,&quot;**缓存** = 减少（挡住读，承担主力，因为读 QPS 最大）；**异步** = 削平（把写/非核心变异步，削掉尖峰）；**限流** = 兜底（超过阈值直接拒绝，保命）；**扩容** = 分散（增加容量）。**主次**：缓存主力（成本最低收益最大），限流兜底（最后防线，保系统不死），异步削峰，扩容是「确实需要更多容量」时的手段。&quot;]}],[0,{&quot;n&quot;:[0,2],&quot;qid&quot;:[0,&quot;B2&quot;],&quot;text&quot;:[0,&quot;支付第三方限流 5000 TPS，而你有 2 万 TPS 要打过去，怎么做？&quot;],&quot;answer&quot;:[0,&quot;2 万 &gt; 5000 → **必须排队**：① **令牌桶限流**在 5000（匀速打过去）；② 剩下的进队列（本地/Redis/MQ），返回「支付处理中」，用户可查询；③ **请求合并**（如合并查询）；④ 异步化 + 回调。核心：**承诺总量，不承诺实时**（把 2 万 TPS 摊成 4 秒）。&quot;]}],[0,{&quot;n&quot;:[0,3],&quot;qid&quot;:[0,&quot;B3&quot;],&quot;text&quot;:[0,&quot;库存扣减和优惠券发放，在大促期间的防护策略有什么区别？&quot;],&quot;answer&quot;:[0,&quot;**库存扣减**：核心是「不超卖 + 极少量（100 件）→ 大量请求必然失败」→ 重点是**入口过滤**（挡掉 99.9%）+ Redis 预扣 + 分桶；**优惠券**：库存大（百万）+ 每人限领 → 重点是**限领幂等**（`SADD` 占位）+ 发完快速失败（售罄标记）。两者手段不同（秒杀重过滤，券重限领）。&quot;]}],[0,{&quot;n&quot;:[0,4],&quot;qid&quot;:[0,&quot;B4&quot;],&quot;text&quot;:[0,&quot;压测怎么设计才有意义？和线上真实流量的差异怎么补？&quot;],&quot;answer&quot;:[0,&quot;压测要**有意义**需：① **接近真实流量**（用线上流量回放/录制，而不是手写的简单请求）；② **按真实比例**（读:写 = 10:1、热点商品、参数分布）；③ **全链路**（不只是某个接口，包含 DB/缓存/MQ/第三方 mock）；④ **逐级加压**，找拐点；⑤ **预热**（冷启动不算）。差异补法：用「影子流量/回放」补真实分布，加上「热点构造」（构造大 V/爆款）。&quot;]}],[0,{&quot;n&quot;:[0,5],&quot;qid&quot;:[0,&quot;B5&quot;],&quot;text&quot;:[0,&quot;全链路压测会污染真实数据，你怎么隔离？&quot;],&quot;answer&quot;:[0,&quot;**影子库/影子表**（`test_` 前缀/独立 DB）+ **流量打标**（tag 标记压测流量）+ **下游 mock/隔离**（第三方用挡板/mock）。① 写操作进影子表，不污染真实数据；② 读可以走真实库（但要注意缓存污染 → 压测 key 加前缀）；③ 第三方用挡板（不真打钱）。**没有隔离手段就不开全链路压测**。&quot;]}]]]}],[0,{&quot;letter&quot;:[0,&quot;C&quot;],&quot;label&quot;:[0,&quot;取舍&quot;],&quot;desc&quot;:[0,&quot;&quot;],&quot;items&quot;:[1,[[0,{&quot;n&quot;:[0,1],&quot;qid&quot;:[0,&quot;C1&quot;],&quot;text&quot;:[0,&quot;缓存重度使用会带来不一致，哪些数据可以让步、哪些不行？判据是什么？&quot;],&quot;answer&quot;:[0,&quot;判据：**错了是「体验问题」还是「资损问题」**。可以让步的：商品详情、推荐、活动规则、榜单（旧几秒没事）；**不能让步**：库存、优惠券名额、余额、支付状态、订单状态（错了是钱）。所以：详情类重度缓存（长 TTL），交易类必须「以缓存为准 + DB 兜底 + 对账」或直接读主库。&quot;]}],[0,{&quot;n&quot;:[0,2],&quot;qid&quot;:[0,&quot;C2&quot;],&quot;text&quot;:[0,&quot;限流阈值按理论值还是按压测值定？为什么？&quot;],&quot;answer&quot;:[0,&quot;**按压测值**（而不是理论值）。原因：理论值是「理想情况」，线上有 GC/锁/网络/依赖抖动，实际容量只有理论的 60–80%。所以阈值按「**上次压测值的 80%**」设，且**可热更新**（大促前调高）。同时要**分层**（用户维度严格、全局宽松）。&quot;]}],[0,{&quot;n&quot;:[0,3],&quot;qid&quot;:[0,&quot;C3&quot;],&quot;text&quot;:[0,&quot;长期扩容和弹性扩容，大促当天你会选哪个？冷启动有什么坑？&quot;],&quot;answer&quot;:[0,&quot;**当天选「长期扩容」**（提前 1 小时扩好并**预热**）。弹性扩容的坑：① 冷启动（JVM/JIT/连接池/缓存都是冷的）→ 头几分钟处理能力很低（**假容量**）；② 容器启动要 2–5 分钟 → 尖峰已经过去了；③ 扩容本身可能带来一批重连/刷新。所以大促**不靠当天弹性**，靠提前扩容 + 预热。&quot;]}],[0,{&quot;n&quot;:[0,4],&quot;qid&quot;:[0,&quot;C4&quot;],&quot;text&quot;:[0,&quot;如果要砍 30% 的预算，你会砍掉哪一层？为什么？&quot;],&quot;answer&quot;:[0,&quot;砍**「想要但不是必须」**的那层：如推荐/评价/积分这些**非核心功能**（峰值期间直接关）、以及过度配置（如 3 副本→2、多级缓存中的一层）。**不能砍**的：限流、熔断、超时、幂等这些「保命」的防线。判据：删了它会不会立刻出事？不会 → 砍；会 → 留。&quot;]}],[0,{&quot;n&quot;:[0,5],&quot;qid&quot;:[0,&quot;C5&quot;],&quot;text&quot;:[0,&quot;主链路同步到哪一步为止？后面哪些可以异步？&quot;],&quot;answer&quot;:[0,&quot;主链路**同步到「可承诺」的点**：下单（生成订单 + 预扣库存/券）同步；**后续异步**：积分、通知/短信、发货单、推荐刷新、埋点、对账。判据：用户能不能接受「稍后到账」；错了是不是不可逆（钱/库存必须在同步里保）。核心：「**能异步的都异步**，但要保证「同步的部分」是必须的」。&quot;]}]]]}],[0,{&quot;letter&quot;:[0,&quot;D&quot;],&quot;label&quot;:[0,&quot;交付&quot;],&quot;desc&quot;:[0,&quot;&quot;],&quot;items&quot;:[1,[[0,{&quot;n&quot;:[0,1],&quot;qid&quot;:[0,&quot;D1&quot;],&quot;text&quot;:[0,&quot;老板问\&quot;能扛多少\&quot;，你怎么回答才既专业又不吹牛？&quot;],&quot;answer&quot;:[0,&quot;回答要**给区间 + 说清代价**：「当前架构稳态可扛 **15–18 万 QPS**；20 万峰值需要额外 20 台 + Redis 扩容 + 支付侧排队；如果只允许扩应用层，能扛 12 万，超出部分靠入口限流挡住」。**不要给单点数字**（20 万），也不要说「肯定没问题」。给区间 + 条件 + 降级方案，既专业又不吹牛。&quot;]}],[0,{&quot;n&quot;:[0,2],&quot;qid&quot;:[0,&quot;D2&quot;],&quot;text&quot;:[0,&quot;开关清单里的每个开关，必须满足哪三个条件？&quot;],&quot;answer&quot;:[0,&quot;三个条件：① **可远程开**（配置中心，秒级生效，不用发版）；② **演练过**（至少开过一次，否则当天第一次点就是事故）；③ **有明确触发阈值**（人判断会犹豫，阈值不会）+ 明确「关掉后用户看到什么、损失多少」（开关清单要写）。&quot;]}],[0,{&quot;n&quot;:[0,3],&quot;qid&quot;:[0,&quot;D3&quot;],&quot;text&quot;:[0,&quot;为什么要在 T-7 冻结变更？如果有紧急 bug 怎么办？&quot;],&quot;answer&quot;:[0,&quot;**T-7 冻结变更**是因为：大促前任何「小改动」都是最高风险源（历史事故多是「一个无关发布」引入的，[同 042](/cases/retry-storm)）。紧急 bug 怎么办：**必须双人复核 + 灰度（1%→10%）+ 有回滚方案 + 当天不做大改**。核心：不是「绝对不改」，是「**改的门槛提高**」（要评审、要灰度、要可回滚）。&quot;]}],[0,{&quot;n&quot;:[0,4],&quot;qid&quot;:[0,&quot;D4&quot;],&quot;text&quot;:[0,&quot;大促前\&quot;预热\&quot;具体做什么？为什么不做预热会\&quot;假容量\&quot;？&quot;],&quot;answer&quot;:[0,&quot;预热：① **缓存预热**（把热点商品/活动规则/库存加载到 Redis 与本地缓存）；② **连接池预热**（提前建好 DB/Redis 连接）；③ **JVM 预热**（JIT 编译：提前用流量打一遍）；④ **MQ 消费者预热**（启动消费、建立连接）；⑤ **限流阈值预热**（加载配置）。不做预热 → **「假容量」**（进程刚起来处理能力只有稳态的 20–50%，压测看起来能扛，真流量一来就崩）。&quot;]}]]]}],[0,{&quot;letter&quot;:[0,&quot;E&quot;],&quot;label&quot;:[0,&quot;评审&quot;],&quot;desc&quot;:[0,&quot;&quot;],&quot;items&quot;:[1,[[0,{&quot;n&quot;:[0,1],&quot;qid&quot;:[0,&quot;E1&quot;],&quot;text&quot;:[0,&quot;复盘时怎么界定\&quot;损失\&quot;？GMV 损失、用户损失、口碑损失怎么量化？&quot;],&quot;answer&quot;:[0,&quot;**损失要分层**：① **GMV 损失**（少卖了多少：对比预期/同期）；② **用户损失**（多少人受影响、多少人投诉/流失）；③ **成本损失**（赔付/券补偿/加班）；④ **口碑/品牌**（难量化，但可列「社交媒体提及/投诉量」）；⑤ **数据/账目**（要不要对账修复）。要**给出计算口径**（不是拍脑袋）。&quot;]}],[0,{&quot;n&quot;:[0,2],&quot;qid&quot;:[0,&quot;E2&quot;],&quot;text&quot;:[0,&quot;如果复盘结论是\&quot;某个服务没有扩容到位\&quot;，怎么避免变成甩锅会？&quot;],&quot;answer&quot;:[0,&quot;**先定调「复盘是找机制问题，不是找人」**：把讨论拉回「**防线/机制**」——问「哪一层本该拦住它，为什么没有」。方法：① 用「五道防线逐条判定真假」的结构（不是「谁写的代码」）；② 用「时间线 + 数据」而非情绪；③ 结论落到「**可验证的改进项**」（告警阈值、测试、评审规则），并且**责任到人 + deadline**。&quot;]}]]]}]]],&quot;answerMap&quot;:[0,{&quot;A&quot;:[0,{&quot;href&quot;:[0,&quot;/java-business-scenarios/cases/peak-event-prep#一拆解把大目标拆成-6-个子问题每个挂一条原理&quot;],&quot;label&quot;:[0,&quot;一、拆解（把大目标拆成 6 个子问题，每个挂一条原理）&quot;]}],&quot;B&quot;:[0,{&quot;href&quot;:[0,&quot;/java-business-scenarios/cases/peak-event-prep#五组合时的四组冲突综合题的核心&quot;],&quot;label&quot;:[0,&quot;五、组合时的四组冲突（综合题的核心）&quot;]}],&quot;C&quot;:[0,{&quot;href&quot;:[0,&quot;/java-business-scenarios/cases/peak-event-prep#五组合时的四组冲突综合题的核心&quot;],&quot;label&quot;:[0,&quot;五、组合时的四组冲突（综合题的核心）&quot;]}],&quot;D&quot;:[0,{&quot;href&quot;:[0,&quot;/java-business-scenarios/cases/peak-event-prep#四时间线第三个交付物&quot;],&quot;label&quot;:[0,&quot;四、时间线（第三个交付物）&quot;]}],&quot;E&quot;:[0,{&quot;href&quot;:[0,&quot;/java-business-scenarios/cases/peak-event-prep#这道题的评分点&quot;],&quot;label&quot;:[0,&quot;这道题的评分点&quot;]}]}],&quot;data-astro-cid-yboivn5b&quot;:[0,true]}" ssr client="only" opts="{&quot;name&quot;:&quot;QuizRunner&quot;,&quot;value&quot;:&quot;vue&quot;}"></astro-island></div><details class="raw" data-astro-cid-yboivn5b><summary data-astro-cid-yboivn5b>展开看评分标准与使用说明</summary><div class="prose" data-astro-cid-yboivn5b><h1 id="046-大促战备--追问链20-问">046 大促战备 · 追问链（20 问）</h1>
+<blockquote>
+<p>综合题：追问”组合”和”冲突”，不是单个知识点。
+五组：拆解 / 组合 / 取舍 / 交付 / 评审。</p>
+</blockquote>
+<hr>
+<h2 id="a-组--拆解">A 组 · 拆解</h2>
+<ol>
+<li>
+<p>“扛住大促”这个目标，你会拆成哪几个可验证的子问题？</p>
+<details><summary>参考答案</summary>
+<p>六个可验证子问题（每个挂一条原理）：① 峰值到底多少（07 容量）；② 哪个环节先崩（16 六环 + 07）；③ 扛不住时放弃什么（02 代价 + 01 S5）；④ 怎么 5 分钟定位（09 排查）；⑤ 改动怎么验证（15 测试）；⑥ 事后怎么复盘数字（07 + 12 对账）。核心：<strong>把模糊目标拆成「可验证」的子问题</strong>，每个都要有判据。</p>
+</details>
+</li>
+<li>
+<p>为什么第一个要解决的问题是”峰值到底多少”而不是”怎么扩容”？</p>
+<details><summary>参考答案</summary>
+<p>因为<strong>所有容量推算都从峰值出发</strong>：它是「要不要扩容/削峰/降级」的前提。不知道峰值就无法算容量表、无法判断哪个环节先崩。先扩容再问峰值 → 可能扩错地方（瓶颈在下游 DB 却扩了应用层）。所以顺序是「定量 → 找瓶颈 → 再定动作」。</p>
+</details>
+</li>
+<li>
+<p>容量表为什么要逐环算上限？只看总 QPS 会漏掉什么？</p>
+<details><summary>参考答案</summary>
+<p>因为<strong>瓶颈是木桶</strong>（最弱一环决定整体）。只看总 QPS 会漏：① 某个接口的 QPS 占比特别高（热点）；② DB 只有 3000 TPS（写路径先崩）；③ Redis 单 key 或单节点上限；④ 第三方限流（支付 5000 TPS）；⑤ 带宽。<strong>逐环算上限取最小值</strong>才能知道真正的天花板在哪。</p>
+</details>
+</li>
+<li>
+<p>“哪个环节先崩”怎么验证？靠什么数据？</p>
+<details><summary>参考答案</summary>
+<p>靠<strong>压测</strong>（逐级加压，观察每环的 RT/错误率/CPU，找到「首先变差」的那个环节）+ <strong>监控数据</strong>（历史峰值时哪一环的指标最先到顶）。还要看「依赖的自我限流」（第三方限流值）。<strong>没有数据就没有判断</strong>——不能靠猜。</p>
+</details>
+</li>
+</ol>
+<h2 id="b-组--组合">B 组 · 组合</h2>
+<ol start="5">
+<li>
+<p>20 万 QPS 下，缓存、异步、限流、扩容各承担什么职责？谁主要、谁兜底？</p>
+<details><summary>参考答案</summary>
+<p><strong>缓存</strong> = 减少（挡住读，承担主力，因为读 QPS 最大）；<strong>异步</strong> = 削平（把写/非核心变异步，削掉尖峰）；<strong>限流</strong> = 兜底（超过阈值直接拒绝，保命）；<strong>扩容</strong> = 分散（增加容量）。<strong>主次</strong>：缓存主力（成本最低收益最大），限流兜底（最后防线，保系统不死），异步削峰，扩容是「确实需要更多容量」时的手段。</p>
+</details>
+</li>
+<li>
+<p>支付第三方限流 5000 TPS，而你有 2 万 TPS 要打过去，怎么做？</p>
+<details><summary>参考答案</summary>
+<p>2 万 > 5000 → <strong>必须排队</strong>：① <strong>令牌桶限流</strong>在 5000（匀速打过去）；② 剩下的进队列（本地/Redis/MQ），返回「支付处理中」，用户可查询；③ <strong>请求合并</strong>（如合并查询）；④ 异步化 + 回调。核心：<strong>承诺总量，不承诺实时</strong>（把 2 万 TPS 摊成 4 秒）。</p>
+</details>
+</li>
+<li>
+<p>库存扣减和优惠券发放，在大促期间的防护策略有什么区别？</p>
+<details><summary>参考答案</summary>
+<p><strong>库存扣减</strong>：核心是「不超卖 + 极少量（100 件）→ 大量请求必然失败」→ 重点是<strong>入口过滤</strong>（挡掉 99.9%）+ Redis 预扣 + 分桶；<strong>优惠券</strong>：库存大（百万）+ 每人限领 → 重点是<strong>限领幂等</strong>（<code>SADD</code> 占位）+ 发完快速失败（售罄标记）。两者手段不同（秒杀重过滤，券重限领）。</p>
+</details>
+</li>
+<li>
+<p>压测怎么设计才有意义？和线上真实流量的差异怎么补？</p>
+<details><summary>参考答案</summary>
+<p>压测要<strong>有意义</strong>需：① <strong>接近真实流量</strong>（用线上流量回放/录制，而不是手写的简单请求）；② <strong>按真实比例</strong>（读:写 = 10:1、热点商品、参数分布）；③ <strong>全链路</strong>（不只是某个接口，包含 DB/缓存/MQ/第三方 mock）；④ <strong>逐级加压</strong>，找拐点；⑤ <strong>预热</strong>（冷启动不算）。差异补法：用「影子流量/回放」补真实分布，加上「热点构造」（构造大 V/爆款）。</p>
+</details>
+</li>
+<li>
+<p>全链路压测会污染真实数据，你怎么隔离？</p>
+<details><summary>参考答案</summary>
+<p><strong>影子库/影子表</strong>（<code>test_</code> 前缀/独立 DB）+ <strong>流量打标</strong>（tag 标记压测流量）+ <strong>下游 mock/隔离</strong>（第三方用挡板/mock）。① 写操作进影子表，不污染真实数据；② 读可以走真实库（但要注意缓存污染 → 压测 key 加前缀）；③ 第三方用挡板（不真打钱）。<strong>没有隔离手段就不开全链路压测</strong>。</p>
+</details>
+</li>
+</ol>
+<h2 id="c-组--取舍">C 组 · 取舍</h2>
+<ol start="10">
+<li>缓存重度使用会带来不一致，哪些数据可以让步、哪些不行？判据是什么？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>判据：<strong>错了是「体验问题」还是「资损问题」</strong>。可以让步的：商品详情、推荐、活动规则、榜单（旧几秒没事）；<strong>不能让步</strong>：库存、优惠券名额、余额、支付状态、订单状态（错了是钱）。所以：详情类重度缓存（长 TTL），交易类必须「以缓存为准 + DB 兜底 + 对账」或直接读主库。</p>
+   </details>
+<ol start="11">
+<li>限流阈值按理论值还是按压测值定？为什么？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p><strong>按压测值</strong>（而不是理论值）。原因：理论值是「理想情况」，线上有 GC/锁/网络/依赖抖动，实际容量只有理论的 60–80%。所以阈值按「<strong>上次压测值的 80%</strong>」设，且<strong>可热更新</strong>（大促前调高）。同时要<strong>分层</strong>（用户维度严格、全局宽松）。</p>
+   </details>
+<ol start="12">
+<li>长期扩容和弹性扩容，大促当天你会选哪个？冷启动有什么坑？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p><strong>当天选「长期扩容」</strong>（提前 1 小时扩好并<strong>预热</strong>）。弹性扩容的坑：① 冷启动（JVM/JIT/连接池/缓存都是冷的）→ 头几分钟处理能力很低（<strong>假容量</strong>）；② 容器启动要 2–5 分钟 → 尖峰已经过去了；③ 扩容本身可能带来一批重连/刷新。所以大促<strong>不靠当天弹性</strong>，靠提前扩容 + 预热。</p>
+   </details>
+<ol start="13">
+<li>如果要砍 30% 的预算，你会砍掉哪一层？为什么？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>砍**「想要但不是必须」<strong>的那层：如推荐/评价/积分这些</strong>非核心功能**（峰值期间直接关）、以及过度配置（如 3 副本→2、多级缓存中的一层）。<strong>不能砍</strong>的：限流、熔断、超时、幂等这些「保命」的防线。判据：删了它会不会立刻出事？不会 → 砍；会 → 留。</p>
+   </details>
+<ol start="14">
+<li>主链路同步到哪一步为止？后面哪些可以异步？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>主链路<strong>同步到「可承诺」的点</strong>：下单（生成订单 + 预扣库存/券）同步；<strong>后续异步</strong>：积分、通知/短信、发货单、推荐刷新、埋点、对账。判据：用户能不能接受「稍后到账」；错了是不是不可逆（钱/库存必须在同步里保）。核心：「<strong>能异步的都异步</strong>，但要保证「同步的部分」是必须的」。</p>
+   </details>
+<h2 id="d-组--交付">D 组 · 交付</h2>
+<ol start="15">
+<li>老板问”能扛多少”，你怎么回答才既专业又不吹牛？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>回答要<strong>给区间 + 说清代价</strong>：「当前架构稳态可扛 <strong>15–18 万 QPS</strong>；20 万峰值需要额外 20 台 + Redis 扩容 + 支付侧排队；如果只允许扩应用层，能扛 12 万，超出部分靠入口限流挡住」。<strong>不要给单点数字</strong>（20 万），也不要说「肯定没问题」。给区间 + 条件 + 降级方案，既专业又不吹牛。</p>
+   </details>
+<ol start="16">
+<li>开关清单里的每个开关，必须满足哪三个条件？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>三个条件：① <strong>可远程开</strong>（配置中心，秒级生效，不用发版）；② <strong>演练过</strong>（至少开过一次，否则当天第一次点就是事故）；③ <strong>有明确触发阈值</strong>（人判断会犹豫，阈值不会）+ 明确「关掉后用户看到什么、损失多少」（开关清单要写）。</p>
+   </details>
+<ol start="17">
+<li>为什么要在 T-7 冻结变更？如果有紧急 bug 怎么办？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p><strong>T-7 冻结变更</strong>是因为：大促前任何「小改动」都是最高风险源（历史事故多是「一个无关发布」引入的，<a href="/java-business-scenarios/cases/retry-storm">同 042</a>）。紧急 bug 怎么办：<strong>必须双人复核 + 灰度（1%→10%）+ 有回滚方案 + 当天不做大改</strong>。核心：不是「绝对不改」，是「<strong>改的门槛提高</strong>」（要评审、要灰度、要可回滚）。</p>
+   </details>
+<ol start="18">
+<li>大促前”预热”具体做什么？为什么不做预热会”假容量”？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p>预热：① <strong>缓存预热</strong>（把热点商品/活动规则/库存加载到 Redis 与本地缓存）；② <strong>连接池预热</strong>（提前建好 DB/Redis 连接）；③ <strong>JVM 预热</strong>（JIT 编译：提前用流量打一遍）；④ <strong>MQ 消费者预热</strong>（启动消费、建立连接）；⑤ <strong>限流阈值预热</strong>（加载配置）。不做预热 → <strong>「假容量」</strong>（进程刚起来处理能力只有稳态的 20–50%，压测看起来能扛，真流量一来就崩）。</p>
+   </details>
+<h2 id="e-组--评审">E 组 · 评审</h2>
+<ol start="19">
+<li>复盘时怎么界定”损失”？GMV 损失、用户损失、口碑损失怎么量化？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p><strong>损失要分层</strong>：① <strong>GMV 损失</strong>（少卖了多少：对比预期/同期）；② <strong>用户损失</strong>（多少人受影响、多少人投诉/流失）；③ <strong>成本损失</strong>（赔付/券补偿/加班）；④ <strong>口碑/品牌</strong>（难量化，但可列「社交媒体提及/投诉量」）；⑤ <strong>数据/账目</strong>（要不要对账修复）。要<strong>给出计算口径</strong>（不是拍脑袋）。</p>
+   </details>
+<ol start="20">
+<li>如果复盘结论是”某个服务没有扩容到位”，怎么避免变成甩锅会？</li>
+</ol>
+   <details><summary>参考答案</summary>
+<p><strong>先定调「复盘是找机制问题，不是找人」</strong>：把讨论拉回「<strong>防线/机制</strong>」——问「哪一层本该拦住它，为什么没有」。方法：① 用「五道防线逐条判定真假」的结构（不是「谁写的代码」）；② 用「时间线 + 数据」而非情绪；③ 结论落到「<strong>可验证的改进项</strong>」（告警阈值、测试、评审规则），并且<strong>责任到人 + deadline</strong>。</p>
+   </details>
+<hr>
+<h2 id="自评标准">自评标准</h2>
+<table>
+<thead>
+<tr>
+<th>答出情况</th>
+<th>对应级别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能给出扩容与压测方案</td>
+<td>中级：会做事</td>
+</tr>
+<tr>
+<td>有容量表/开关清单/时间线三件套</td>
+<td>准高级：能备仗</td>
+</tr>
+<tr>
+<td>说清四组冲突的判据 + 值班分流 + 给区间</td>
+<td>高级：能指挥</td>
+</tr>
+</tbody>
+</table></div></details><footer class="pagefoot">内容即源码：新增 <code>01-cases/&lt;编号&gt;-&lt;slug&gt;/README.md</code> 即自动出现在本站。</footer></div></main></div><script>
+      (() => {
+        const html = document.documentElement;
+        const KEY = 'jbs:sidebar';
+        const mq = window.matchMedia('(max-width: 1100px)');
+
+        // 记住桌面端的折叠状态
+        if (!mq.matches && localStorage.getItem(KEY) === 'collapsed') html.classList.add('sb-collapsed');
+
+        const btn = document.getElementById('drawerBtn');
+        const backdrop = document.getElementById('backdrop');
+        const closeDrawer = () => html.classList.remove('drawer-open');
+
+        btn?.addEventListener('click', () => {
+          if (mq.matches) {
+            html.classList.toggle('drawer-open');
+          } else {
+            html.classList.toggle('sb-collapsed');
+            localStorage.setItem(KEY, html.classList.contains('sb-collapsed') ? 'collapsed' : 'open');
+          }
+        });
+        backdrop?.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeDrawer();
+          if (e.key === '\\' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) {
+            e.preventDefault();
+            btn?.click();
+          }
+        });
+        mq.addEventListener('change', () => { closeDrawer(); html.classList.remove('sb-collapsed'); });
+        // 移动端点完导航自动收起
+        document.querySelectorAll('.sidebar a').forEach((a) => a.addEventListener('click', () => mq.matches && closeDrawer()));
+
+        /* ---------- 侧栏：分栏切换 / 筛选 / 展开收起 / 定位当前项 ---------- */
+        const tabs = [...document.querySelectorAll('.sb-tab')];
+        const panels = [...document.querySelectorAll('.sb-panel')];
+        const showTab = (id) => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+          panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+        };
+        tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+        panels.forEach((panel) => {
+          const filter = panel.querySelector('.sb-filter');
+          const toggle = panel.querySelector('.sb-toggle');
+          const groups = [...panel.querySelectorAll('details.sb-group')];
+          const links = [...panel.querySelectorAll('.sb-sub a')];
+
+          // 筛选：按编号 / 标题 / slug 子串匹配；命中的组自动展开
+          if (filter) {
+            filter.addEventListener('input', () => {
+              const q = filter.value.trim().toLowerCase();
+              let hitTotal = 0;
+              groups.forEach((g) => {
+                const items = [...g.querySelectorAll('.sb-sub a')];
+                let hit = 0;
+                items.forEach((a) => {
+                  const ok = !q || (a.dataset.key || '').toLowerCase().includes(q);
+                  a.hidden = !ok;
+                  if (ok) hit++;
+                });
+                g.hidden = hit === 0;
+                if (q) g.open = hit > 0;
+                hitTotal += hit;
+              });
+              let empty = panel.querySelector('.sb-empty');
+              if (q && hitTotal === 0) {
+                if (!empty) {
+                  empty = document.createElement('p');
+                  empty.className = 'sb-empty';
+                  empty.textContent = '没有匹配项';
+                  panel.appendChild(empty);
+                }
+              } else if (empty) empty.remove();
+            });
+            filter.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') { filter.value = ''; filter.dispatchEvent(new Event('input')); filter.blur(); }
+            });
+          }
+
+          // 展开 / 收起全部
+          if (toggle) {
+            toggle.addEventListener('click', () => {
+              const visible = groups.filter((g) => !g.hidden);
+              const anyClosed = visible.some((g) => !g.open);
+              visible.forEach((g) => (g.open = anyClosed));
+            });
+          }
+
+          // 有当前项时，把它滚进视野（避免长列表里找不到自己在哪）
+          if (links.some((a) => a.getAttribute('aria-current') === 'page')) {
+            const cur = links.find((a) => a.getAttribute('aria-current') === 'page');
+            requestAnimationFrame(() => cur?.scrollIntoView({ block: 'center' }));
+          }
+        });
+
+        // 侧栏「我的案例」数量（本地）
+        const myCount = document.getElementById('myCasesCount');
+        if (myCount) {
+          try {
+            const n = (JSON.parse(localStorage.getItem('jbs:myCases') || '[]') || []).length;
+            myCount.textContent = n ? String(n) : '';
+          } catch { /* ignore */ }
+        }
+
+        // 阅读进度条
+        const bar = document.getElementById('readbar');
+        const onScroll = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 目录高亮（滚动跟随）
+        const links = [...document.querySelectorAll('.toc a')];
+        if (links.length) {
+          const heads = links
+            .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+            .filter((x) => x.el);
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (!en.isIntersecting) return;
+                links.forEach((l) => l.classList.remove('active'));
+                const hit = heads.find((h) => h.el === en.target);
+                hit?.a.classList.add('active');
+              });
+            },
+            { rootMargin: '-80px 0px -68% 0px', threshold: 0 },
+          );
+          heads.forEach((h) => io.observe(h.el));
+        }
+      })();
+    </script></body></html>
