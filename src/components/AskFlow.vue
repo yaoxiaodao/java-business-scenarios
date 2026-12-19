@@ -57,6 +57,9 @@ const streamText = ref('');
 const repairNote = ref('');
 const saved = ref<{ lid: string; order: number; type: string; slug: string } | null>(null);
 const copied = ref(false);
+const editing = ref<null | 'readme' | 'questions'>(null);
+const draft = ref('');
+const editErr = ref('');
 const settings = ref<AISettings | null>(null);
 const corpus = ref<Corpus | null>(null);
 const elapsed = ref(0);
@@ -83,10 +86,22 @@ const quizCount = computed(() =>
 
 onMounted(async () => {
   settings.value = getAISettings();
-  const res = await fetch('/corpus.json');
-  corpus.value = await res.json();
+  corpus.value = await loadCorpus();
   restore();
 });
+
+/** 语料 20KB：会话内缓存一次，避免每次进 /ask 都重拉 */
+async function loadCorpus(): Promise<Corpus> {
+  const KEY = 'jbs:corpus:v1';
+  try {
+    const hit = sessionStorage.getItem(KEY);
+    if (hit) return JSON.parse(hit) as Corpus;
+  } catch { /* ignore */ }
+  const res = await fetch('/corpus.json');
+  const data = (await res.json()) as Corpus;
+  try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch { /* ignore */ }
+  return data;
+}
 
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => (unloading = true));
@@ -519,7 +534,11 @@ function skipQuiz() {
 
 function makeCase(t: string): MyCase {
   const existing = JSON.parse(localStorage.getItem('jbs:myCases') || '[]');
-  const maxOrder = existing.reduce((m: number, x: { order?: number }) => Math.max(m, x.order ?? 0), 71);
+  const siteMax = (corpus.value?.cases ?? []).reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
+  const maxOrder = existing.reduce(
+    (m: number, x: { order?: number }) => Math.max(m, x.order ?? 0),
+    Math.max(71, siteMax),
+  );
   return {
     lid: t,
     order: maxOrder + 1,
@@ -575,6 +594,52 @@ async function copyJson() {
   if (!mc) return;
   copied.value = await copyText(JSON.stringify({ meta: mc.meta, readme: mc.readme, questions: mc.questions }, null, 2));
   setTimeout(() => (copied.value = false), 1500);
+}
+
+/* ---------------- 编辑生成结果 ---------------- */
+
+function startEdit(kind: 'readme' | 'questions') {
+  editing.value = kind;
+  draft.value = kind === 'readme' ? readme.value : questions.value;
+  editErr.value = '';
+}
+
+function cancelEdit() {
+  editing.value = null;
+  draft.value = '';
+  editErr.value = '';
+}
+
+/** 保存手改：立刻重新校验，并同步回「我的案例」 */
+function saveEdit() {
+  const c = corpus.value;
+  if (!c || !meta.value) return;
+  const kind = editing.value;
+  if (!kind) return;
+
+  if (kind === 'readme') {
+    const text = draft.value;
+    if (!text.trim()) { editErr.value = '正文不能为空'; return; }
+    readme.value = text;
+    readmeCheck.value = validateReadme(meta.value, text, c.principles.map((p) => p.id), c.cases.map((x) => x.id));
+  } else {
+    const text = draft.value;
+    questions.value = text;
+    const complete = quizGroups.value.complete;
+    quizCheck.value = validateQuestions(text, complete ? 4 : 2);
+  }
+
+  // 自测题被清空 → 回到「只有正文」的状态
+  if (!questions.value.trim()) {
+    quizCheck.value = null;
+    stage.value = 'readme';
+  }
+
+  editing.value = null;
+  draft.value = '';
+  editErr.value = '';
+  syncSaved();
+  persist();
 }
 
 async function retryInterrupted() {
@@ -658,6 +723,25 @@ const readyToExport = computed(
         <pre v-if="interrupted.chars" class="stream" style="margin-top: 10px">{{ streamText.slice(-800) }}</pre>
       </div>
 
+        <!-- 编辑器（手改正文 / 自测题） -->
+        <div v-if="editing" class="editor">
+          <div class="row">
+            <b>{{ editing === 'readme' ? '编辑案例正文（markdown）' : '编辑自测题（markdown）' }}</b>
+            <span class="small muted">改完点保存，会重新校验并同步到「我的案例」</span>
+          </div>
+          <textarea class="editarea" v-model="draft" rows="16" spellcheck="false" />
+          <p v-if="editErr" class="berr">{{ editErr }}</p>
+          <div class="row" style="margin-top: 8px">
+            <button class="btn sm" @click="saveEdit">保存并重新校验</button>
+            <button class="btn ghost sm" @click="cancelEdit">取消</button>
+            <span class="small muted">
+              {{ editing === 'readme'
+                ? '标题要保留：## S1 定性 … ## S5 失效剧本、## 迁移提示'
+                : '题组用 ## A 组 · 边界 等；每题答案缩进 3 空格的 <details>' }}
+            </span>
+          </div>
+        </div>
+
       <!-- 输入 -->
       <section v-if="stage === 'input' && !busy && !interrupted" class="card">
         <textarea
@@ -671,7 +755,7 @@ const readyToExport = computed(
         </div>
         <div class="row">
           <button class="btn" :disabled="busy" @click="start">{{ busy ? '拆解中…' : '开始拆解' }}</button>
-          <span class="small muted">模型：{{ st.model }} · 约 1–2 分钱/次</span>
+          <span class="small muted">模型：{{ st.model }} · 完整三步约 4–6 分钱（拆解 1 次 + 正文 1 次 + 自测题 2 次）</span>
         </div>
       </section>
 
@@ -790,6 +874,11 @@ const readyToExport = computed(
           <div class="md" v-html="renderedQ" />
         </details>
 
+        <div class="row" style="margin-top: 10px">
+          <button class="btn ghost sm" @click="startEdit('readme')">编辑正文</button>
+          <button v-if="quizDone" class="btn ghost sm" @click="startEdit('questions')">编辑自测题</button>
+        </div>
+
         <div class="row actions">
           <button v-if="!quizGroups.ab" class="btn" :disabled="busy" @click="genQuiz('AB')">
             生成自测题（16 题 · 分两批）
@@ -858,6 +947,8 @@ const readyToExport = computed(
             {{ quizGroups.ab ? '继续生成 C / D 组（8 题）' : '生成自测题（16 题）' }}
           </button>
           <a v-if="saved" class="btn ghost" href="/my-cases">去我的案例（可自测）→</a>
+          <button class="btn ghost" @click="startEdit('readme')">编辑正文</button>
+          <button class="btn ghost" :disabled="!quizDone" @click="startEdit('questions')">编辑自测题</button>
           <button class="btn ghost" @click="exportReadme">导出 README.md</button>
           <button class="btn ghost" :disabled="!quizDone" @click="exportQuestions">导出 questions.md</button>
           <button class="btn ghost" @click="copyJson">{{ copied ? '已复制 JSON ✓' : '复制 JSON' }}</button>
@@ -961,6 +1052,13 @@ textarea:focus { outline: none; border-color: var(--accent); }
 .md :deep(details) { border: 1px solid var(--line-2); border-radius: 9px; padding: 8px 12px; margin: 10px 0; background: #fff; }
 .md :deep(summary) { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13.5px; }
 
+.editor { border: 1px solid var(--accent); border-radius: 11px; padding: 12px 14px; margin: 10px 0 14px; background: var(--paper); }
+.editarea {
+  width: 100%; margin-top: 8px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65;
+  border: 1px solid var(--line-2); border-radius: 9px; padding: 10px 12px;
+  background: #fff; color: var(--ink); resize: vertical;
+}
+.editarea:focus { outline: none; border-color: var(--accent); }
 .actions { margin-top: 14px; }
 .err { color: var(--accent); font-size: 13.5px; margin-top: 12px; }
 </style>

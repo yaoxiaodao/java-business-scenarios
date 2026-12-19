@@ -7,6 +7,7 @@ import {
 import { parseQuestions } from '../lib/questions';
 import QuizRunner from './QuizRunner.vue';
 import { generateQuiz, quizGroupState } from '../lib/genQuiz';
+import { validateQuestions, validateReadme } from '../lib/validateCase';
 import type { Corpus } from '../lib/prompt';
 import { updateMyCase } from '../lib/myCases';
 
@@ -55,6 +56,50 @@ async function genQuizFor(c: MyCase) {
 }
 
 const gs = (c: MyCase) => quizGroupState(c.questions || '');
+
+/* ---------- 编辑（手改正文 / 自测题） ---------- */
+const editLid = ref<string | null>(null);
+const editField = ref<'readme' | 'questions'>('readme');
+const editDraft = ref('');
+const editErr = ref('');
+const editCheck = ref<{ errors: string[]; warnings: string[] } | null>(null);
+
+function startEdit(c: MyCase, field: 'readme' | 'questions') {
+  editLid.value = c.lid;
+  editField.value = field;
+  editDraft.value = field === 'readme' ? c.readme : c.questions || '';
+  editErr.value = '';
+  editCheck.value = null;
+}
+
+function cancelEdit() {
+  editLid.value = null;
+  editDraft.value = '';
+  editErr.value = '';
+  editCheck.value = null;
+}
+
+async function saveEdit(c: MyCase) {
+  const text = editDraft.value;
+  if (editField.value === 'readme' && !text.trim()) {
+    editErr.value = '正文不能为空';
+    return;
+  }
+  try {
+    const cp = await corpus();
+    const v =
+      editField.value === 'readme'
+        ? validateReadme(c.meta, text, cp.principles.map((p) => p.id), cp.cases.map((x) => x.id))
+        : validateQuestions(text, quizGroupState(text).complete ? 4 : 2);
+    editErr.value = '';
+    editCheck.value = { errors: v.errors, warnings: v.warnings };
+    if (editField.value === 'readme') updateMyCase(c.lid, { readme: text });
+    else updateMyCase(c.lid, { questions: text });
+    reload();
+  } catch (e) {
+    editErr.value = (e as Error).message;
+  }
+}
 
 function reload() {
   list.value = getMyCases();
@@ -136,6 +181,8 @@ function dateOf(ts: number) {
       <p class="angle">{{ c.meta.angle }}</p>
 
       <div class="row actions">
+        <button class="btn ghost sm" @click="startEdit(c, 'readme')">编辑正文</button>
+        <button v-if="c.questions?.trim()" class="btn ghost sm" @click="startEdit(c, 'questions')">编辑自测题</button>
         <button class="btn ghost sm" @click="openLid = openLid === c.lid ? null : c.lid">
           {{ openLid === c.lid ? '收起' : '展开阅读' }}
         </button>
@@ -155,6 +202,22 @@ function dateOf(ts: number) {
           @click="genQuizFor(c)"
         >{{ genLid === c.lid ? (genNote || '生成中…') : gs(c).ab ? '补 C/D 组（AI）' : '生成自测题（AI）' }}</button>
         <button class="btn danger sm" @click="del(c)">删除</button>
+      </div>
+
+      <div v-if="editLid === c.lid" class="editor">
+        <div class="row">
+          <b>{{ editField === 'readme' ? '编辑案例正文（markdown）' : '编辑自测题（markdown）' }}</b>
+          <span class="small muted">保存即写入本地；校验不过会提示（不影响保存）</span>
+        </div>
+        <textarea v-model="editDraft" rows="16" spellcheck="false" />
+        <p v-if="editErr" class="errtx">{{ editErr }}</p>
+        <ul v-if="editCheck?.errors.length" class="errtx"><li v-for="e in editCheck.errors" :key="e">{{ e }}</li></ul>
+        <ul v-if="editCheck?.warnings.length" class="warntx"><li v-for="w in editCheck.warnings" :key="w">⚠ {{ w }}</li></ul>
+        <p v-if="editCheck && !editCheck.errors.length && !editCheck.warnings.length" class="oktx">✓ 校验通过</p>
+        <div class="row" style="margin-top: 8px">
+          <button class="btn sm" @click="saveEdit(c)">保存并重新校验</button>
+          <button class="btn ghost sm" @click="cancelEdit">关闭</button>
+        </div>
       </div>
 
       <p v-if="genLid === c.lid || genErr" class="small muted" style="margin: 8px 0 0">
@@ -206,5 +269,15 @@ h1 { margin: 0 0 8px; }
 .md :deep(pre code) { background: none; padding: 0; color: inherit; }
 .md :deep(details) { border: 1px solid var(--line-2); border-radius: 9px; padding: 8px 12px; margin: 10px 0; background: #fff; }
 .md :deep(summary) { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.editor { border: 1px solid var(--accent); border-radius: 11px; padding: 12px 14px; margin: 12px 0 4px; background: var(--paper); }
+.editor textarea {
+  width: 100%; margin-top: 8px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65;
+  border: 1px solid var(--line-2); border-radius: 9px; padding: 10px 12px; background: #fff; color: var(--ink);
+  resize: vertical;
+}
+.editor textarea:focus { outline: none; border-color: var(--accent); }
+.errtx { color: var(--accent); font-size: 12.5px; margin: 6px 0 0; padding-left: 14px; }
+.warntx { color: var(--warn); font-size: 12.5px; margin: 6px 0 0; padding-left: 14px; }
+.oktx { color: var(--good); font-size: 12.5px; margin: 6px 0 0; }
 .quizwrap { margin-bottom: 20px; }
 </style>
