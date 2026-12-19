@@ -94,6 +94,8 @@ interface ChatOpts {
   /** 要 JSON 输出（response_format），失败会回退到「靠提示词约束 + 抽 JSON」 */
   json?: boolean;
   onDelta?: (text: string) => void;
+  /** 重试前重置已累积的流（避免把两次输出拼在一起） */
+  onReset?: () => void;
   signal?: AbortSignal;
 }
 
@@ -203,7 +205,33 @@ export function extractJSON(text: string): unknown {
   throw new Error(`模型返回的 JSON 无法解析：${(lastErr as Error)?.message ?? '未知'}\n${ctx}`);
 }
 
+/** 输出被截断（达到 max_tokens）——调用方会自动放大 max_tokens 重试一次 */
+class TruncatedError extends Error {
+  constructor(public maxTokens: number) {
+    super(`输出被截断（达到 max_tokens=${maxTokens}）`);
+    this.name = 'TruncatedError';
+  }
+}
+
 export async function chat(
+  s: AISettings,
+  messages: ChatMessage[],
+  opts: ChatOpts = {},
+): Promise<string> {
+  try {
+    return await chatOnce(s, messages, opts);
+  } catch (e) {
+    // 截断 → 放大 max_tokens 重试一次（模型不同上限不同，封顶 8000）
+    if (e instanceof TruncatedError && (opts.maxTokens ?? 3000) < 8000) {
+      const bigger = Math.min(8000, Math.max((opts.maxTokens ?? 3000) * 2, 4000));
+      opts.onReset?.();
+      return chatOnce(s, messages, { ...opts, maxTokens: bigger });
+    }
+    throw e;
+  }
+}
+
+async function chatOnce(
   s: AISettings,
   messages: ChatMessage[],
   opts: ChatOpts = {},
@@ -238,9 +266,7 @@ export async function chat(
     const choice = json?.choices?.[0];
     const content = choice?.message?.content ?? '';
     if (!content) throw new Error('模型返回空内容');
-    if (choice?.finish_reason === 'length') {
-      throw new Error(`输出被截断（达到 max_tokens=${body.max_tokens}）——请减少单次生成量或调大 max_tokens`);
-    }
+    if (choice?.finish_reason === 'length') throw new TruncatedError(Number(body.max_tokens));
     return content;
   }
 
@@ -275,12 +301,10 @@ export async function chat(
       }
     }
   }
-  if (finish === 'length') {
-    throw new Error(`输出被截断（达到 max_tokens=${body.max_tokens}）——请减少单次生成量或调大 max_tokens`);
-  }
+  if (finish === 'length') throw new TruncatedError(Number(body.max_tokens));
   if (!full) {
     // 有些端点不支持「流式 + json_object」：回退成非流式再试一次
-    const fallback = await chat(s, messages, { ...opts, onDelta: undefined });
+    const fallback = await chatOnce(s, messages, { ...opts, onDelta: undefined });
     opts.onDelta(fallback);
     return fallback;
   }

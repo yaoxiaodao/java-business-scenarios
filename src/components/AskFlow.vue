@@ -266,9 +266,10 @@ async function clarify() {
   try {
     const msgs = clarifyMessages(corpus.value!, scenario.value.trim(), rounds.value);
     const raw = await chat(st.value, msgs, {
-      json: true, temperature: 0.2, maxTokens: 1500,
+      json: true, temperature: 0.2, maxTokens: 2500,
       signal: abortCtl?.signal,
       onDelta: (d) => (streamText.value += d),
+      onReset: () => (streamText.value = ''),
     });
 
     let obj: typeof pending.value & { done?: boolean };
@@ -285,9 +286,10 @@ async function clarify() {
         },
       ];
       const raw2 = await chat(st.value, fix, {
-        json: true, temperature: 0.1, maxTokens: 1500,
+        json: true, temperature: 0.1, maxTokens: 2500,
         signal: abortCtl?.signal,
         onDelta: (d) => (streamText.value += d),
+        onReset: () => (streamText.value = ''),
       });
       obj = extractJSON(raw2) as typeof obj;
     }
@@ -360,6 +362,7 @@ async function genReadme() {
       json: true, temperature: 0.35, maxTokens: 6000,
       signal: abortCtl?.signal,
       onDelta: (d) => (streamText.value += d),
+      onReset: () => (streamText.value = ''),
     });
     let data: { meta: GeneratedMeta; readme: string };
     try {
@@ -435,6 +438,7 @@ async function genQuiz() {
         json: true, temperature: 0.35, maxTokens: 4000,
         signal: abortCtl?.signal,
         onDelta: (d) => (streamText.value += d),
+        onReset: () => (streamText.value = ''),
       });
       let partText = '';
       try {
