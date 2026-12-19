@@ -172,6 +172,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           }
         });
 
+        // 侧栏「我的案例」数量（本地）
+        const myCount = document.getElementById('myCasesCount');
+        if (myCount) {
+          try {
+            const n = (JSON.parse(localStorage.getItem('jbs:myCases') || '[]') || []).length;
+            myCount.textContent = n ? String(n) : '';
+          } catch { /* ignore */ }
+        }
+
         // 阅读进度条
         const bar = document.getElementById('readbar');
         const onScroll = () => {

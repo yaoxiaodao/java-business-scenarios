@@ -36,7 +36,6 @@ const learnLinks = [
 
 const toolLinks = [
   { href: '/ask', label: 'AI 拆解场景' },
-  { href: '/my-cases', label: '我的案例（本地）' },
   { href: '/settings', label: 'AI 设置' },
   { href: '/cheatsheet', label: '速查卡' },
   { href: '/compare', label: '横向对比表' },
@@ -47,7 +46,7 @@ const toolLinks = [
 ];
 
 /* 按当前 URL 决定默认展示哪一栏（不用 JS 也能对上） */
-const activeTab = path.startsWith('/cases')
+const activeTab = path.startsWith('/cases') || path.startsWith('/my-cases')
   ? 'case'
   : path.startsWith('/principles')
     ? 'principle'
@@ -104,6 +103,9 @@ const TABS = [
     </div>
     <a class="sb-link sb-home" href="/cases" aria-current={path === '/cases' ? 'page' : undefined}>
       全部案例 <span class="sb-n">{cases.length}</span>
+    </a>
+    <a class="sb-link sb-home" href="/my-cases" aria-current={path.startsWith('/my-cases') ? 'page' : undefined}>
+      我的案例（本地）<span class="sb-n" id="myCasesCount"></span>
     </a>
     {byType.map((g) => {
       const hasCur = g.items.some(
