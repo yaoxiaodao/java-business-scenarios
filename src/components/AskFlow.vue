@@ -418,21 +418,32 @@ async function genReadme() {
 
 /* ---------------- 第 3 步：生成自测题（两批） ---------------- */
 
-async function genQuiz() {
+async function genQuiz(start: 'AUTO' | 'AB' | 'CD' = 'AUTO') {
   if (!corpus.value || !meta.value) return;
   const c = corpus.value;
   err.value = '';
-  quizCheck.value = null;
-  questions.value = '';
-  beginBusy('quiz', '正在生成自测题（A / B 组）…');
 
-  const parts: { part: 'AB' | 'CD'; need: number; label: string }[] = [
-    { part: 'AB', need: 2, label: '正在生成自测题（A / B 组）…' },
-    { part: 'CD', need: 2, label: '正在生成自测题（C / D 组）…' },
-  ];
+  // 已经有哪几组？只补缺的（A/B 成功、C/D 失败时不用重来）
+  const hasAB = quizGroups.value.ab;
+  const hasCD = quizGroups.value.cd;
+  if (start === 'AB' && hasAB) return;
+  if (start === 'CD' && hasCD) return;
+
+  const want: ('AB' | 'CD')[] =
+    start === 'CD' ? ['CD'] : start === 'AB' ? ['AB', 'CD'] : hasAB ? (hasCD ? ['AB'] : ['CD']) : ['AB', 'CD'];
+
+  if (!hasAB && start !== 'CD') questions.value = '';
+  quizCheck.value = null;
+  beginBusy('quiz', want[0] === 'AB' ? '正在生成自测题（A / B 组）…' : '正在生成自测题（C / D 组）…');
+
+  const parts: { part: 'AB' | 'CD'; need: number; label: string }[] = want.map((part) => ({
+    part,
+    need: 2,
+    label: part === 'AB' ? '正在生成自测题（A / B 组）…' : '正在生成自测题（C / D 组）…',
+  }));
 
   try {
-    let acc = '';
+    let acc = questions.value ? questions.value.trimEnd() + '\n\n' : '';
     for (const p of parts) {
       busyNote.value = p.label;
       streamText.value = '';
@@ -478,17 +489,24 @@ async function genQuiz() {
       persist();
     }
 
-    quizCheck.value = validateQuestions(questions.value, 4);
-    repairNote.value = '';
+    const complete = quizGroups.value.complete;
+    quizCheck.value = validateQuestions(questions.value, complete ? 4 : 2);
+    repairNote.value = complete ? '' : '只生成了 A/B 组（C/D 组没生成完），可以点「继续生成 C/D 组」。';
     interrupted.value = null;
     syncSaved();
   } catch (e) {
     if ((e as Error).name === 'AbortError') return;
-    err.value = `生成自测题中断：${(e as Error).message}`;
-    interrupted.value = { kind: 'quiz', at: Date.now(), chars: streamText.value.length };
+    // 已经有部分题目（如 A/B 组）→ 不进「中断横幅」，直接在正文卡上提示「继续生成」
+    if (questions.value.trim() && !quizGroups.value.complete) {
+      repairNote.value = `自测题只生成了一半（${(e as Error).message}）——点「继续生成 C / D 组」补齐。`;
+    } else {
+      err.value = `生成自测题中断：${(e as Error).message}`;
+      interrupted.value = { kind: 'quiz', at: Date.now(), chars: streamText.value.length };
+    }
   } finally {
     endBusy();
-    if (questions.value.trim()) stage.value = 'done';
+    if (quizGroups.value.complete) stage.value = 'done';
+    else if (questions.value.trim() && stage.value !== 'done') stage.value = 'readme';
   }
 }
 
@@ -566,7 +584,7 @@ async function retryInterrupted() {
   err.value = '';
   if (it.kind === 'clarify') await clarify();
   else if (it.kind === 'readme') await genReadme();
-  else await genQuiz();
+  else await genQuiz(quizGroups.value.ab ? 'CD' : 'AB');
 }
 
 function dismissInterrupted() {
@@ -582,6 +600,14 @@ const rendered = computed(() => (readme.value ? (marked.parse(readme.value, { as
 const renderedQ = computed(() =>
   questions.value ? (marked.parse(questions.value, { async: false }) as string) : '',
 );
+const quizGroups = computed(() => {
+  const t = questions.value || '';
+  const g = (L: string) => new RegExp(`^##\\s+${L}\\s*组`, 'm').test(t);
+  const ab = g('A') && g('B');
+  const cd = g('C') && g('D');
+  return { ab, cd, complete: ab && cd, partial: (ab || cd) && !(ab && cd) };
+});
+
 const readyToExport = computed(
   () => Boolean(readmeCheck.value && readmeCheck.value.errors.length === 0) || Boolean(saved.value),
 );
@@ -759,8 +785,18 @@ const readyToExport = computed(
           <div class="md" v-html="rendered" />
         </details>
 
+        <details v-if="quizDone" class="preview">
+          <summary>已生成的自测题（{{ quizCount }} 题）</summary>
+          <div class="md" v-html="renderedQ" />
+        </details>
+
         <div class="row actions">
-          <button class="btn" :disabled="busy" @click="genQuiz">生成自测题（16 题 · 分两批）</button>
+          <button v-if="!quizGroups.ab" class="btn" :disabled="busy" @click="genQuiz('AB')">
+            生成自测题（16 题 · 分两批）
+          </button>
+          <button v-else-if="!quizGroups.cd" class="btn" :disabled="busy" @click="genQuiz('CD')">
+            继续生成 C / D 组（8 题）
+          </button>
           <button class="btn ghost" :disabled="busy" @click="skipQuiz">先不加自测，直接看案例</button>
           <button class="btn ghost" :disabled="busy" @click="genReadme">重新生成正文</button>
           <button class="btn ghost" :disabled="!readyToExport" @click="exportReadme">导出 README.md</button>
@@ -818,7 +854,9 @@ const readyToExport = computed(
         </details>
 
         <div class="row actions">
-          <button v-if="!quizDone" class="btn" :disabled="busy" @click="genQuiz">生成自测题（16 题）</button>
+          <button v-if="!quizGroups.complete" class="btn" :disabled="busy" @click="genQuiz('AUTO')">
+            {{ quizGroups.ab ? '继续生成 C / D 组（8 题）' : '生成自测题（16 题）' }}
+          </button>
           <a v-if="saved" class="btn ghost" href="/my-cases">去我的案例（可自测）→</a>
           <button class="btn ghost" @click="exportReadme">导出 README.md</button>
           <button class="btn ghost" :disabled="!quizDone" @click="exportQuestions">导出 questions.md</button>

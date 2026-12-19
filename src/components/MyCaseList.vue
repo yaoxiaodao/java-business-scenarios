@@ -6,11 +6,55 @@ import {
 } from '../lib/myCases';
 import { parseQuestions } from '../lib/questions';
 import QuizRunner from './QuizRunner.vue';
+import { generateQuiz, quizGroupState } from '../lib/genQuiz';
+import type { Corpus } from '../lib/prompt';
+import { updateMyCase } from '../lib/myCases';
 
 const list = ref<MyCase[]>([]);
 const openLid = ref<string | null>(null);
 const quizLid = ref<string | null>(null);
 const copied = ref('');
+const genLid = ref<string | null>(null);
+const genNote = ref('');
+const genErr = ref('');
+let corpusCache: Corpus | null = null;
+
+async function corpus(): Promise<Corpus> {
+  if (corpusCache) return corpusCache;
+  const res = await fetch('/corpus.json');
+  corpusCache = (await res.json()) as Corpus;
+  return corpusCache;
+}
+
+/** 给「只有正文」的案例补自测题（A/B、C/D 分两批） */
+async function genQuizFor(c: MyCase) {
+  genLid.value = c.lid;
+  genErr.value = '';
+  genNote.value = '准备中…';
+  try {
+    const cp = await corpus();
+    const r = await generateQuiz(cp, {
+      meta: c.meta, readme: c.readme, scenario: c.scenario, qa: c.qa, existing: c.questions,
+    }, (n) => (genNote.value = n));
+    if (r.questions) updateMyCase(c.lid, { questions: r.questions });
+    reload();
+    const st = quizGroupState(r.questions);
+    if (r.errors.length) {
+      genNote.value = '';
+      genErr.value = `${st.partial ? '只生成了 A/B 组，' : ''}${r.errors[0]}`;
+    } else {
+      genNote.value = '';
+      genErr.value = '';
+    }
+  } catch (e) {
+    genErr.value = (e as Error).message;
+    genNote.value = '';
+  } finally {
+    genLid.value = null;
+  }
+}
+
+const gs = (c: MyCase) => quizGroupState(c.questions || '');
 
 function reload() {
   list.value = getMyCases();
@@ -104,8 +148,19 @@ function dateOf(ts: number) {
         <button class="btn ghost sm" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.README.md`, toReadmeFile(c))">导出 README.md</button>
         <button class="btn ghost sm" :disabled="!c.questions?.trim()" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.questions.md`, toQuestionsFile(c))">导出 questions.md</button>
         <button class="btn ghost sm" @click="copy(c)">{{ copied === c.lid ? '已复制 ✓' : '复制全文' }}</button>
+        <button
+          v-if="!gs(c).complete"
+          class="btn ghost sm"
+          :disabled="genLid === c.lid"
+          @click="genQuizFor(c)"
+        >{{ genLid === c.lid ? (genNote || '生成中…') : gs(c).ab ? '补 C/D 组（AI）' : '生成自测题（AI）' }}</button>
         <button class="btn danger sm" @click="del(c)">删除</button>
       </div>
+
+      <p v-if="genLid === c.lid || genErr" class="small muted" style="margin: 8px 0 0">
+        <template v-if="genLid === c.lid">{{ genNote }}</template>
+        <template v-else>{{ genErr }}（<a href="/settings">检查模型配置</a>）</template>
+      </p>
 
       <details v-if="openLid === c.lid" class="full" open>
         <summary>原文</summary>
