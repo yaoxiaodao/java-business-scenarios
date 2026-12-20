@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED"/>
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F"/>
+    <text x="104" y="98" font-size="20" fill="#A4380F">09 / 12 · 工具</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">六个工具页：从速查到模拟面试</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1"/>
+  </g>
+
+  <g id="tool-cheat" data-pptx-bounds="80 196 348 180">
+    <rect x="80" y="196" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="104" y="246" font-family="SimSun, Georgia" font-size="34" fill="#171310">速查卡</text>
+    <text x="104" y="296" font-size="26" fill="#453C33">33 条原则，可打印</text>
+    <text x="104" y="338" font-size="26" fill="#6B5E50">面试前 10 分钟用</text>
+  </g>
+
+  <g id="tool-compare" data-pptx-bounds="452 196 348 180">
+    <rect x="452" y="196" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="476" y="246" font-family="SimSun, Georgia" font-size="34" fill="#171310">横向对比表</text>
+    <text x="476" y="296" font-size="26" fill="#453C33">库存 / 一致性 / 缓存</text>
+    <text x="476" y="338" font-size="26" fill="#6B5E50">什么时候用哪个</text>
+  </g>
+
+  <g id="tool-glossary" data-pptx-bounds="824 196 348 180">
+    <rect x="824" y="196" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="848" y="246" font-family="SimSun, Georgia" font-size="34" fill="#171310">术语表</text>
+    <text x="848" y="296" font-size="26" fill="#453C33">80+ 术语，一句话定义</text>
+    <text x="848" y="338" font-size="26" fill="#6B5E50">全站可搜</text>
+  </g>
+
+  <g id="tool-map" data-pptx-bounds="80 396 348 180">
+    <rect x="80" y="396" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="104" y="446" font-family="SimSun, Georgia" font-size="34" fill="#171310">场景地图</text>
+    <text x="104" y="496" font-size="26" fill="#453C33">题型 × 维度 × 缺口</text>
+    <text x="104" y="538" font-size="26" fill="#6B5E50">还有哪些没练过</text>
+  </g>
+
+  <g id="tool-plan" data-pptx-bounds="452 396 348 180">
+    <rect x="452" y="396" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="476" y="446" font-family="SimSun, Georgia" font-size="34" fill="#171310">训练计划</text>
+    <text x="476" y="496" font-size="26" fill="#453C33">四周一轮，每周 5 天</text>
+    <text x="476" y="538" font-size="26" fill="#6B5E50">读 → 自测 → 模拟</text>
+  </g>
+
+  <g id="tool-mock" data-pptx-bounds="824 396 348 180">
+    <rect x="824" y="396" width="348" height="180" rx="14" fill="#F4ECDD"/>
+    <text x="848" y="446" font-family="SimSun, Georgia" font-size="34" fill="#171310">模拟面试评分</text>
+    <text x="848" y="496" font-size="26" fill="#453C33">六档权重 + 六条扣分</text>
+    <text x="848" y="538" font-size="26" fill="#6B5E50">最弱一档直接定位</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 616 1120 44">
+    <text x="80" y="644" font-size="16" fill="#6B5E50">学 / 查 / 练 / 评：四个动作都有对应页面；全部离线可用</text>
+  </g>
+</svg>

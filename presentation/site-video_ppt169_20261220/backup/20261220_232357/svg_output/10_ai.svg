@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED"/>
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F"/>
+    <text x="104" y="98" font-size="20" fill="#A4380F">10 / 12 · AI 拆解</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">没有收录的场景，让 AI 按方法论拆</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1"/>
+  </g>
+
+  <g id="ai-step-1" data-pptx-bounds="80 196 340 280">
+    <g id="p10-arrow-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="80 206 340 62" fill="#A4380F" stroke="none">
+      <path d="M 80 206 L 389 206 L 420 237 L 389 268 L 80 268 L 111 237 Z"/>
+    </g>
+    <text x="250" y="249" font-family="SimSun, Georgia" font-size="34" fill="#FBF6ED" text-anchor="middle">拆解 + 追问</text>
+    <text x="100" y="330" font-size="26" fill="#453C33">先拆解，再反问<tspan x="100" dy="44">每题 2–4 个备选</tspan><tspan x="100" dy="44">信息够了才生成</tspan></text>
+  </g>
+
+  <g id="ai-step-2" data-pptx-bounds="470 196 340 280">
+    <g id="p10-arrow-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="470 206 340 62" fill="#A4380F" stroke="none">
+      <path d="M 470 206 L 779 206 L 810 237 L 779 268 L 470 268 L 501 237 Z"/>
+    </g>
+    <text x="640" y="249" font-family="SimSun, Georgia" font-size="34" fill="#FBF6ED" text-anchor="middle">只生成正文</text>
+    <text x="490" y="330" font-size="26" fill="#453C33">S1–S5 + 迁移提示<tspan x="490" dy="44">先读，再决定下一步</tspan><tspan x="490" dy="44">可编辑、可重生成</tspan></text>
+  </g>
+
+  <g id="ai-step-3" data-pptx-bounds="860 196 340 280">
+    <g id="p10-arrow-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="860 206 340 62" fill="#A4380F" stroke="none">
+      <path d="M 860 206 L 1169 206 L 1200 237 L 1169 268 L 860 268 L 891 237 Z"/>
+    </g>
+    <text x="1030" y="249" font-family="SimSun, Georgia" font-size="34" fill="#FBF6ED" text-anchor="middle">自测题</text>
+    <text x="880" y="330" font-size="26" fill="#453C33">分两批：A/B → C/D<tspan x="880" dy="44">每批单独校验</tspan><tspan x="880" dy="44">答不出的进断点</tspan></text>
+  </g>
+
+  <g id="ai-check" data-pptx-bounds="80 500 1120 60">
+    <text x="80" y="536" font-size="32" fill="#A4380F">站内校验：章节 / 题数 / 答案 / 原理 id / 禁用句</text>
+  </g>
+
+  <g id="ai-mine" data-pptx-bounds="80 560 1120 60">
+    <text x="80" y="596" font-size="26" fill="#453C33">存入「我的案例」· 可自测 · 可导出 · Key 只存在浏览器本地</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 624 1120 44">
+    <text x="80" y="650" font-size="16" fill="#6B5E50">校验不过会把错误清单回喂给模型重试一次；正文过了校验才自动存草稿</text>
+  </g>
+</svg>

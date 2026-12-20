@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="ending" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#A4380F"/>
+
+  <g id="end-kicker" data-pptx-bounds="80 104 1120 56">
+    <text x="80" y="140" font-size="20" fill="#F7D79C">今天就能开始</text>
+  </g>
+
+  <g id="end-steps" data-pptx-bounds="80 180 1120 220">
+    <text x="80" y="240" font-size="32" fill="#FBF6ED">① 打开 001 秒杀，只读到 S3 就停<tspan x="80" dy="60">② 去做一次自测（30 秒一题）</tspan><tspan x="80" dy="60">③ 答不出的，只补那一处</tspan></text>
+  </g>
+
+  <g id="end-url" data-pptx-bounds="80 420 1120 160" font-family="SimSun, Georgia" font-size="46" fill="#FFD9A8">
+    <text x="80" y="482">yaoxiaodao.github.io<tspan x="80" dy="64">java-business-scenarios</tspan></text>
+  </g>
+
+  <g id="end-footnote" data-pptx-bounds="80 616 1120 44">
+    <text x="80" y="644" font-size="16" fill="#F6E3D9">开源可自部署 · 欢迎 PR 你的场景 · Key 与进度只存本地</text>
+  </g>
+</svg>

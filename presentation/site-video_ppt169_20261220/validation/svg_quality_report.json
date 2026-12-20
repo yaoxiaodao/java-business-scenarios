@@ -1,0 +1,939 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "9133eba233da6ad1196ff6fad26779b56077f1659151dbeda331140e7f9fca88",
+    "file_count": 12,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "b1db63ce72ef56e751b2d48200976ae192f306852e5712a9ac7ca7df2b4562f7"
+      },
+      {
+        "file": "02_gap.svg",
+        "sha256": "fe169003d30cfed725ffdae5da6c7acd9626f70e18e401fff7c83674c01c6d38"
+      },
+      {
+        "file": "03_what.svg",
+        "sha256": "e66104aada1e70eb546dff1bd47edb409a4dce283dc26c6036b54daa8067628a"
+      },
+      {
+        "file": "04_method.svg",
+        "sha256": "4a041f6453b3f754e00c89440ee2dc28adc05d798b2428faeff502135d0ac9ec"
+      },
+      {
+        "file": "05_case.svg",
+        "sha256": "41cd5d2c99a266641224c191f6b0fdcf9b49b9af8b29890479b09273fe5d33d6"
+      },
+      {
+        "file": "06_loop.svg",
+        "sha256": "f830d94ecf50ac6bd62c52fd577c041a23b0f4262490617998c3c636bd50e155"
+      },
+      {
+        "file": "07_types.svg",
+        "sha256": "9209f92338401ec8c217f134db3f962e7ad2f94b4c8b4f00f31dbf01b00297b3"
+      },
+      {
+        "file": "08_principles.svg",
+        "sha256": "ca04fba7a2b1f226cadf66b8e84a77d21f3b4a8fb418e9d4e84e727d8b5b3144"
+      },
+      {
+        "file": "09_tools.svg",
+        "sha256": "115e61b5cddc90810697fbfa888d24d32a8b02b2316821710bc89e1d66bc858a"
+      },
+      {
+        "file": "10_ai.svg",
+        "sha256": "c45318e41772274fc72e288e867f5aa7f0c5ceedecd31f7fa3034113973eb1fe"
+      },
+      {
+        "file": "11_how.svg",
+        "sha256": "72d989ed6616b92097c9631ccae03819b4d43ad937c8e568bcc35ff449e3aaf9"
+      },
+      {
+        "file": "12_start.svg",
+        "sha256": "bcde210982dfb35d68b323c6ed37379498970e65b84b1e665155637b8b1a1542"
+      }
+    ]
+  },
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 0,
+      "issues": []
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#453C33": [
+        "03_what.svg",
+        "04_method.svg",
+        "05_case.svg",
+        "07_types.svg",
+        "09_tools.svg",
+        "10_ai.svg",
+        "11_how.svg"
+      ],
+      "#F6E3D9": [
+        "01_cover.svg",
+        "12_start.svg"
+      ],
+      "#F7D79C": [
+        "01_cover.svg",
+        "12_start.svg"
+      ],
+      "#FFD9A8": [
+        "01_cover.svg",
+        "12_start.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 12,
+    "totals": {
+      "text_elements": 186,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 77,
+      "preset_shapes": 8,
+      "page_frame_elements": 12,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 2,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 0,
+    "geometry_elements": {
+      "circle": 9,
+      "ellipse": 0,
+      "line": 18,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 50
+    },
+    "preset_names": {
+      "chevron": 8
+    },
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 6,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 6,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#F6E3D9",
+            "#F7D79C",
+            "#FFD9A8"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "b1db63ce72ef56e751b2d48200976ae192f306852e5712a9ac7ca7df2b4562f7"
+    },
+    {
+      "file": "02_gap.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/02_gap.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "fe169003d30cfed725ffdae5da6c7acd9626f70e18e401fff7c83674c01c6d38"
+    },
+    {
+      "file": "03_what.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/03_what.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "e66104aada1e70eb546dff1bd47edb409a4dce283dc26c6036b54daa8067628a"
+    },
+    {
+      "file": "04_method.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/04_method.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 28,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 5,
+            "preset_names": {
+              "chevron": 5
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "4a041f6453b3f754e00c89440ee2dc28adc05d798b2428faeff502135d0ac9ec"
+    },
+    {
+      "file": "05_case.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/05_case.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 9,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 9,
+        "tspan_elements": 7,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "41cd5d2c99a266641224c191f6b0fdcf9b49b9af8b29890479b09273fe5d33d6"
+    },
+    {
+      "file": "06_loop.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/06_loop.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 9,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "f830d94ecf50ac6bd62c52fd577c041a23b0f4262490617998c3c636bd50e155"
+    },
+    {
+      "file": "07_types.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/07_types.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 5,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "9209f92338401ec8c217f134db3f962e7ad2f94b4c8b4f00f31dbf01b00297b3"
+    },
+    {
+      "file": "08_principles.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/08_principles.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 32,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 11,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 32,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "ca04fba7a2b1f226cadf66b8e84a77d21f3b4a8fb418e9d4e84e727d8b5b3144"
+    },
+    {
+      "file": "09_tools.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/09_tools.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 21,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 8,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 21,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "115e61b5cddc90810697fbfa888d24d32a8b02b2316821710bc89e1d66bc858a"
+    },
+    {
+      "file": "10_ai.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/10_ai.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 11,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 3,
+            "preset_names": {
+              "chevron": 3
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 11,
+        "tspan_elements": 6,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "c45318e41772274fc72e288e867f5aa7f0c5ceedecd31f7fa3034113973eb1fe"
+    },
+    {
+      "file": "11_how.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/11_how.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 11,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 11,
+        "tspan_elements": 2,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "72d989ed6616b92097c9631ccae03819b4d43ad937c8e568bcc35ff449e3aaf9"
+    },
+    {
+      "file": "12_start.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/12_start.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 4,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 4,
+        "tspan_elements": 3,
+        "contextual_values": {
+          "colors": [
+            "#F6E3D9",
+            "#F7D79C",
+            "#FFD9A8"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "bcde210982dfb35d68b323c6ed37379498970e65b84b1e665155637b8b1a1542"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="cover" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#A4380F" />
+
+  <g id="cover-kicker" data-pptx-bounds="80 104 900 56">
+    <text x="80" y="140" font-size="20" fill="#F7D79C">Java 业务场景 · 思维训练库</text>
+  </g>
+
+  <g id="cover-title" data-pptx-bounds="80 176 920 356" font-family="SimSun, Georgia" font-size="82" fill="#FBF6ED">
+    <text x="80" y="270">面试高级岗</text>
+    <text x="80" y="374">考的不是答案</text>
+    <text x="80" y="478" fill="#FFD9A8">是推导链</text>
+  </g>
+
+  <g id="cover-facts" data-pptx-bounds="80 548 920 44">
+    <text x="80" y="580" font-size="32" fill="#F6E3D9">71 个案例 · 33 条原理 · 1176 条追问</text>
+  </g>
+
+  <g id="cover-url" data-pptx-bounds="80 606 920 44">
+    <text x="80" y="634" font-size="16" fill="#F6E3D9">yaoxiaodao.github.io/java-business-scenarios</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">07 / 12 · 题型</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">五种题型，五种答题模板</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="type-design" data-pptx-bounds="80 200 356 230">
+    <rect x="80" y="200" width="356" height="230" rx="14" fill="#F4ECDD" />
+    <text x="104" y="250" font-family="SimSun, Georgia" font-size="34" fill="#171310">设计题</text>
+    <text x="104" y="286" font-size="20" fill="#6B5E50">考：取舍与推导</text>
+    <text fill="#453C33" font-size="26" x="104" y="332">S1 定性 → S2 定量</text><text fill="#453C33" font-size="26" x="104" y="372">S3 塌陷点 → S4 加固</text><text fill="#453C33" font-size="26" x="104" y="412">S5 失效剧本</text></g>
+
+  <g id="type-diagnose" data-pptx-bounds="462 200 356 230">
+    <rect x="462" y="200" width="356" height="230" rx="14" fill="#F4ECDD" />
+    <text x="486" y="250" font-family="SimSun, Georgia" font-size="34" fill="#171310">排查题</text>
+    <text x="486" y="286" font-size="20" fill="#6B5E50">考：定位路径与工具</text>
+    <text fill="#453C33" font-size="26" x="486" y="332">止血 → 分流 → 定位</text><text fill="#453C33" font-size="26" x="486" y="372">→ 根因 → 预防</text></g>
+
+  <g id="type-pitfall" data-pptx-bounds="844 200 356 230">
+    <rect x="844" y="200" width="356" height="230" rx="14" fill="#F4ECDD" />
+    <text x="868" y="250" font-family="SimSun, Georgia" font-size="34" fill="#171310">陷阱题</text>
+    <text x="868" y="286" font-size="20" fill="#6B5E50">考：机制与边界</text>
+    <text fill="#453C33" font-size="26" x="868" y="332">为什么错 → 何时必现</text><text fill="#453C33" font-size="26" x="868" y="372">→ 正确写法</text><text fill="#453C33" font-size="26" x="868" y="412">（哪种修正无效）</text></g>
+
+  <g id="type-model" data-pptx-bounds="80 454 544 192">
+    <rect x="80" y="454" width="544" height="192" rx="14" fill="#F4ECDD" />
+    <text x="104" y="504" font-family="SimSun, Georgia" font-size="34" fill="#171310">建模题</text>
+    <text x="104" y="540" font-size="20" fill="#6B5E50">考：数据正确性（算错只能迁移数据）</text>
+    <text x="104" y="588" font-size="26" fill="#453C33">约束 → 模型 → 边界 → 反例</text>
+  </g>
+
+  <g id="type-scenario" data-pptx-bounds="656 454 544 192">
+    <rect x="656" y="454" width="544" height="192" rx="14" fill="#F4ECDD" />
+    <text x="680" y="504" font-family="SimSun, Georgia" font-size="34" fill="#171310">综合题</text>
+    <text x="680" y="540" font-size="20" fill="#6B5E50">考：跨原理的组合与冲突</text>
+    <text x="680" y="588" font-size="26" fill="#453C33">拆解 → 组合 → 取舍 → 交付 → 评审</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">05 / 12 · 案例</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">案例是半留白的：先自己推，再对照</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="card-readme" data-pptx-bounds="80 196 580 448">
+    <rect x="80" y="200" width="580" height="436" rx="14" fill="#F4ECDD" stroke="#DFD2BC" stroke-width="1" />
+    <text x="112" y="254" font-family="SimSun, Georgia" font-size="34" fill="#171310">案例正文</text>
+    <text x="112" y="306" font-size="26" fill="#453C33">S1 定性 — 唯一不可让的约束<tspan x="112" dy="44">S2 定量 — 三个数落纸</tspan><tspan x="112" dy="44">S3 找塌陷点 — v0 第一个崩在哪</tspan><tspan x="112" dy="44" fill="#A4380F">▸ S4 单手段加固 · 折叠</tspan><tspan x="112" dy="44" fill="#A4380F">▸ S5 失效剧本 · 折叠</tspan></text>
+    <line x1="112" y1="520" x2="628" y2="520" stroke="#DFD2BC" stroke-width="1" />
+    <text x="112" y="562" font-size="26" fill="#6B5E50">先想，再展开看参考</text>
+  </g>
+
+  <g id="card-quiz" data-pptx-bounds="700 196 500 448">
+    <rect x="700" y="200" width="500" height="436" rx="14" fill="#FBF6ED" stroke="#DFD2BC" stroke-width="1" />
+    <text x="732" y="254" font-family="SimSun, Georgia" font-size="34" fill="#171310">自测</text>
+    <text x="732" y="306" font-size="26" fill="#453C33">30 秒口述计时<tspan x="732" dy="44">看参考答案（默认收起）</tspan><tspan x="732" dy="44">答不上 → 点「卡住了」</tspan><tspan x="732" dy="44" fill="#A4380F">→ 自动进断点清单</tspan></text>
+    <line x1="732" y1="520" x2="1168" y2="520" stroke="#DFD2BC" stroke-width="1" />
+    <text x="732" y="562" font-size="26" fill="#6B5E50">答完结算 20 题里对了几道</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 648 1120 40">
+    <text x="80" y="672" font-size="16" fill="#6B5E50">每篇 16–20 题，每题都有参考答案；答不出就出断点</text>
+  </g>
+</svg>

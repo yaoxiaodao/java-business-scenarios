@@ -1,0 +1,496 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "target": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "df58ca5ad1570c3eb198f3570e8107c928734b4a534d6d2571ebf745a4f73bd4",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "13832039252d542212f3a373ca8f148d99b9922b5dcac9dd28df93b1a6f1005c"
+      },
+      {
+        "file": "02_gap.svg",
+        "sha256": "5b37db0c049a0c18d9c812442c8efe44f9fe3045f9b2226ab97437ab8655fcc7"
+      },
+      {
+        "file": "03_what.svg",
+        "sha256": "6ecb27cc8d9a34c944d75674f69c5b5f97965fa7f6ae8ce4cf5c8f7aa691a554"
+      },
+      {
+        "file": "04_method.svg",
+        "sha256": "9231c431c6d02c0b83ea43c5de80254a69003bd6eecf87c05eb433d5b4e53460"
+      },
+      {
+        "file": "05_case.svg",
+        "sha256": "4a5525b7d514cacf6664857f3dc62e8595782c9fac8accfd0521482f239ad248"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "warnings": 5,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 6,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[4]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[10]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "02_gap.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (17 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[10]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[11]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "03_what.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[9]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "04_method.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (17 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[13]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[14]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "05_case.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (13 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[11]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "05_case.svg",
+          "message": "Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id=\"card-readme\"> x=112.0, y=306.0..394.0, 3 lines; <g id=\"card-readme\"> x=112.0, y=438.0..482.0, 2 lines; <g id=\"card-quiz\"> x=732.0, y=306.0..394.0, 3 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#453C33": [
+        "03_what.svg",
+        "04_method.svg",
+        "05_case.svg"
+      ],
+      "#F6E3D9": [
+        "01_cover.svg"
+      ],
+      "#F7D79C": [
+        "01_cover.svg"
+      ],
+      "#FFD9A8": [
+        "01_cover.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 78,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 21,
+      "preset_shapes": 5,
+      "page_frame_elements": 5,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 1,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 0,
+    "geometry_elements": {
+      "circle": 0,
+      "ellipse": 0,
+      "line": 9,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 12
+    },
+    "preset_names": {
+      "chevron": 5
+    },
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[4]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[10]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 6,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 6,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#F6E3D9",
+            "#F7D79C",
+            "#FFD9A8"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "13832039252d542212f3a373ca8f148d99b9922b5dcac9dd28df93b1a6f1005c"
+    },
+    {
+      "file": "02_gap.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/02_gap.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (17 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[10]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[11]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "5b37db0c049a0c18d9c812442c8efe44f9fe3045f9b2226ab97437ab8655fcc7"
+    },
+    {
+      "file": "03_what.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/03_what.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[9]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "6ecb27cc8d9a34c944d75674f69c5b5f97965fa7f6ae8ce4cf5c8f7aa691a554"
+    },
+    {
+      "file": "04_method.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/04_method.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (17 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[13]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[14]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 28,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 5,
+            "preset_names": {
+              "chevron": 5
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Georgia, Consolas",
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "9231c431c6d02c0b83ea43c5de80254a69003bd6eecf87c05eb433d5b4e53460"
+    },
+    {
+      "file": "05_case.svg",
+      "path": "/Users/yaojianfeng/workspace/idea/java-business-scenarios/presentation/site-video_ppt169_20261220/svg_output/05_case.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (13 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[11]:font-family 'Microsoft YaHei, Segoe UI' -> None; text[12]:font-family 'Microsoft YaHei, Segoe UI' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id=\"card-readme\"> x=112.0, y=306.0..394.0, 3 lines; <g id=\"card-readme\"> x=112.0, y=438.0..482.0, 2 lines; <g id=\"card-quiz\"> x=732.0, y=306.0..394.0, 3 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Segoe UI",
+          "SimSun, Georgia"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#453C33"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "4a5525b7d514cacf6664857f3dc62e8595782c9fac8accfd0521482f239ad248"
+    }
+  ]
+}

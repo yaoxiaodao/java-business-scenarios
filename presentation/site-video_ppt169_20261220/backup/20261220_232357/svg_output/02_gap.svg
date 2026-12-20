@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">02 / 12 · 分野</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">中级给方案，高级先问约束</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="compare-table" data-pptx-bounds="80 204 1120 396">
+    <rect x="80" y="212" width="1120" height="52" rx="10" fill="#F4ECDD" />
+    <text x="104" y="247" font-size="20" fill="#6B5E50">维度</text>
+    <text x="300" y="247" font-size="20" fill="#6B5E50">中级回答</text>
+    <text x="640" y="247" font-size="20" fill="#A4380F">高级回答</text>
+
+    <text x="104" y="330" font-size="26" fill="#171310">入口</text>
+    <text x="300" y="330" font-size="26" fill="#6B5E50">直接给方案</text>
+    <text x="640" y="330" font-size="26" fill="#171310">先问规模、读写比、一致性、SLA</text>
+    <line x1="80" y1="356" x2="1200" y2="356" stroke="#DFD2BC" stroke-width="1" />
+
+    <text x="104" y="412" font-size="26" fill="#171310">过程</text>
+    <text x="300" y="412" font-size="26" fill="#6B5E50">一步跳到终态</text>
+    <text x="640" y="412" font-size="26" fill="#171310">v0 → 找塌陷点 → 逐步加固</text>
+    <line x1="80" y1="438" x2="1200" y2="438" stroke="#DFD2BC" stroke-width="1" />
+
+    <text x="104" y="494" font-size="26" fill="#171310">深度</text>
+    <text x="300" y="494" font-size="26" fill="#6B5E50">讲技术名词</text>
+    <text x="640" y="494" font-size="26" fill="#171310">讲为什么此时才需要、代价是什么</text>
+    <line x1="80" y1="520" x2="1200" y2="520" stroke="#DFD2BC" stroke-width="1" />
+
+    <text x="104" y="576" font-size="26" fill="#171310">收尾</text>
+    <text x="300" y="576" font-size="26" fill="#6B5E50">讲完就停</text>
+    <text x="640" y="576" font-size="26" fill="#171310">主动说失效模式与降级方向</text>
+  </g>
+
+  <g id="takeaway" data-pptx-bounds="80 612 1120 52">
+    <text x="80" y="648" font-size="32" fill="#A4380F">技术被 AI 抹平之后，拉开差距的是「没见过也敢推」</text>
+  </g>
+</svg>

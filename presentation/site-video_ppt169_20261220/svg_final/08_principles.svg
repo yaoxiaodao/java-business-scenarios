@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED"/>
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F"/>
+    <text x="104" y="98" font-size="20" fill="#A4380F">08 / 12 · 原理</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">33 条原理，九个问题域，双向索引</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1"/>
+  </g>
+
+  <g id="domain-01" data-pptx-bounds="80 200 356 80">
+    <rect x="80" y="200" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="96" y="252" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">01</text>
+    <text x="164" y="238" font-size="26" fill="#171310">思维与方法</text>
+    <text x="164" y="266" font-size="20" fill="#6B5E50">怎么想、怎么答</text>
+  </g>
+
+  <g id="domain-02" data-pptx-bounds="462 200 356 80">
+    <rect x="462" y="200" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="478" y="252" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">02</text>
+    <text x="546" y="238" font-size="26" fill="#171310">流量与稳定</text>
+    <text x="546" y="266" font-size="20" fill="#6B5E50">扛不扛得住</text>
+  </g>
+
+  <g id="domain-03" data-pptx-bounds="844 200 356 80">
+    <rect x="844" y="200" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="860" y="252" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">03</text>
+    <text x="928" y="238" font-size="26" fill="#171310">数据与一致</text>
+    <text x="928" y="266" font-size="20" fill="#6B5E50">数据对不对</text>
+  </g>
+
+  <g id="domain-04" data-pptx-bounds="80 288 356 80">
+    <rect x="80" y="288" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="96" y="340" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">04</text>
+    <text x="164" y="326" font-size="26" fill="#171310">业务与领域</text>
+    <text x="164" y="354" font-size="20" fill="#6B5E50">规则对不对</text>
+  </g>
+
+  <g id="domain-05" data-pptx-bounds="462 288 356 80">
+    <rect x="462" y="288" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="478" y="340" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">05</text>
+    <text x="546" y="326" font-size="26" fill="#171310">存储与性能</text>
+    <text x="546" y="354" font-size="20" fill="#6B5E50">快不快、省不省</text>
+  </g>
+
+  <g id="domain-06" data-pptx-bounds="844 288 356 80">
+    <rect x="844" y="288" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="860" y="340" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">06</text>
+    <text x="928" y="326" font-size="26" fill="#171310">变更与工程</text>
+    <text x="928" y="354" font-size="20" fill="#6B5E50">改得动吗</text>
+  </g>
+
+  <g id="domain-07" data-pptx-bounds="80 376 356 80">
+    <rect x="80" y="376" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="96" y="428" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">07</text>
+    <text x="164" y="414" font-size="26" fill="#171310">安全与对抗</text>
+    <text x="164" y="442" font-size="20" fill="#6B5E50">会不会被打</text>
+  </g>
+
+  <g id="domain-08" data-pptx-bounds="462 376 356 80">
+    <rect x="462" y="376" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="478" y="428" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">08</text>
+    <text x="546" y="414" font-size="26" fill="#171310">并发与运行时</text>
+    <text x="546" y="442" font-size="20" fill="#6B5E50">多线程下对不对</text>
+  </g>
+
+  <g id="domain-09" data-pptx-bounds="844 376 356 80">
+    <rect x="844" y="376" width="356" height="80" rx="12" fill="#F4ECDD"/>
+    <text x="860" y="428" font-family="Georgia, Consolas" font-size="40" fill="#A4380F">09</text>
+    <text x="928" y="414" font-size="26" fill="#171310">数据库与事务</text>
+    <text x="928" y="442" font-size="20" fill="#6B5E50">事务、隔离与锁</text>
+  </g>
+
+  <g id="index-note" data-pptx-bounds="80 480 1120 100">
+    <text x="80" y="524" font-size="32" fill="#A4380F">原理 ↔ 案例：双向登记，覆盖率显示的是缺口</text>
+    <text x="80" y="566" font-size="20" fill="#6B5E50">每条原理登记被哪些案例验证；每个案例登记用到哪几条原理；当前 0 悬空引用</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 620 1120 44">
+    <text x="80" y="646" font-size="16" fill="#6B5E50">九个问题域：思维方法 / 流量与稳定 / 数据与一致 / 业务与领域 / 存储与性能 / 变更与工程 / 安全与对抗 / 并发与运行时 / 数据库与事务</text>
+  </g>
+</svg>

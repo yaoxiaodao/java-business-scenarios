@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">11 / 12 · 实现</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">内容即源码：写一篇 Markdown 就够</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="source" data-pptx-bounds="80 216 380 232">
+    <rect x="80" y="220" width="360" height="220" rx="14" fill="#F4ECDD" />
+    <text x="104" y="270" font-size="26" fill="#171310">Markdown + frontmatter</text>
+    <text fill="#6B5E50" font-size="20" x="104" y="316">00-principles / 01-cases</text><text fill="#6B5E50" font-size="20" x="104" y="352">frontmatter 就是索引</text><text fill="#6B5E50" font-size="20" x="104" y="388">新增 = 加一个目录</text></g>
+
+  <g id="outputs" data-pptx-bounds="480 216 720 256">
+    <text x="480" y="252" font-size="26" fill="#171310">写一篇，自动长出：</text>
+    <rect x="480" y="282" width="6" height="26" fill="#A4380F" />
+    <text x="500" y="304" font-size="26" fill="#453C33">案例页 + 自测（quiz）</text>
+    <rect x="480" y="330" width="6" height="26" fill="#A4380F" />
+    <text x="500" y="352" font-size="26" fill="#453C33">搜索索引（⌘K）</text>
+    <rect x="480" y="378" width="6" height="26" fill="#A4380F" />
+    <text x="500" y="400" font-size="26" fill="#453C33">双向索引 + 覆盖率</text>
+    <rect x="480" y="426" width="6" height="26" fill="#C97A15" />
+    <text x="500" y="448" font-size="26" fill="#453C33">corpus.json → AI 的系统提示词</text>
+  </g>
+
+  <g id="stack" data-pptx-bounds="80 484 1120 60">
+    <text x="80" y="522" font-size="32" fill="#A4380F">Astro + Vue 岛屿 · 纯静态 · localStorage · GitHub Pages</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 584 1120 44">
+    <text x="80" y="610" font-size="16" fill="#6B5E50">新加一条原理 → 重新构建 → AI 自动认得，提示词不用改</text>
+  </g>
+</svg>

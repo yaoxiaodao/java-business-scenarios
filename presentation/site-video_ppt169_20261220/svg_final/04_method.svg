@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">04 / 12 · 方法</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">五步推导法：陌生场景也能现场推</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="step-1" data-pptx-bounds="80 200 200 360">
+    <g id="p04-arrow-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="80 208 200 60" fill="#A4380F" stroke="none">
+      <path d="M 80 208 L 250 208 L 280 238 L 250 268 L 80 268 L 110 238 Z" />
+    </g>
+    <text x="180" y="252" font-family="Georgia, Consolas" font-size="40" fill="#FBF6ED" text-anchor="middle">S1</text>
+    <text x="92" y="330" font-family="SimSun, Georgia" font-size="34" fill="#171310">定性</text>
+    <text x="92" y="420" font-size="26" fill="#453C33">唯一不可让</text>
+    <text x="92" y="460" font-size="26" fill="#453C33">的约束</text>
+  </g>
+
+  <g id="step-2" data-pptx-bounds="310 200 200 360">
+    <g id="p04-arrow-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="310 208 200 60" fill="#A4380F" stroke="none">
+      <path d="M 310 208 L 480 208 L 510 238 L 480 268 L 310 268 L 340 238 Z" />
+    </g>
+    <text x="410" y="252" font-family="Georgia, Consolas" font-size="40" fill="#FBF6ED" text-anchor="middle">S2</text>
+    <text x="322" y="330" font-family="SimSun, Georgia" font-size="34" fill="#171310">定量</text>
+    <text x="322" y="420" font-size="26" fill="#453C33">峰值 QPS</text>
+    <text x="322" y="460" font-size="26" fill="#453C33">数据量</text>
+    <text x="322" y="500" font-size="26" fill="#453C33">时效要求</text>
+  </g>
+
+  <g id="step-3" data-pptx-bounds="540 200 200 360">
+    <g id="p04-arrow-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="540 208 200 60" fill="#C97A15" stroke="none">
+      <path d="M 540 208 L 710 208 L 740 238 L 710 268 L 540 268 L 570 238 Z" />
+    </g>
+    <text x="640" y="252" font-family="Georgia, Consolas" font-size="40" fill="#FBF6ED" text-anchor="middle">S3</text>
+    <text x="552" y="330" font-family="SimSun, Georgia" font-size="34" fill="#C97A15">找塌陷点</text>
+    <text x="552" y="420" font-size="26" fill="#453C33">v0 最笨实现</text>
+    <text x="552" y="460" font-size="26" fill="#453C33">只修第一个</text>
+    <text x="552" y="500" font-size="26" fill="#453C33">崩的点</text>
+  </g>
+
+  <g id="step-4" data-pptx-bounds="770 200 200 360">
+    <g id="p04-arrow-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="770 208 200 60" fill="#A4380F" stroke="none">
+      <path d="M 770 208 L 940 208 L 970 238 L 940 268 L 770 268 L 800 238 Z" />
+    </g>
+    <text x="870" y="252" font-family="Georgia, Consolas" font-size="40" fill="#FBF6ED" text-anchor="middle">S4</text>
+    <text x="782" y="330" font-family="SimSun, Georgia" font-size="34" fill="#171310">加固</text>
+    <text x="782" y="420" font-size="26" fill="#453C33">单手段</text>
+    <text x="782" y="460" font-size="26" fill="#453C33">换到什么</text>
+    <text x="782" y="500" font-size="26" fill="#453C33">付出什么</text>
+    <text x="782" y="540" font-size="26" fill="#453C33">何时才需要</text>
+  </g>
+
+  <g id="step-5" data-pptx-bounds="1000 200 200 360">
+    <g id="p04-arrow-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="1000 208 200 60" fill="#A4380F" stroke="none">
+      <path d="M 1000 208 L 1170 208 L 1200 238 L 1170 268 L 1000 268 L 1030 238 Z" />
+    </g>
+    <text x="1100" y="252" font-family="Georgia, Consolas" font-size="40" fill="#FBF6ED" text-anchor="middle">S5</text>
+    <text x="1012" y="330" font-family="SimSun, Georgia" font-size="34" fill="#171310">失效</text>
+    <text x="1012" y="420" font-size="26" fill="#453C33">挂后退化成</text>
+    <text x="1012" y="460" font-size="26" fill="#453C33">兜底是什么</text>
+    <text x="1012" y="500" font-size="26" fill="#453C33">用户看到什么</text>
+  </g>
+
+  <g id="takeaway" data-pptx-bounds="80 584 1120 60">
+    <text x="80" y="622" font-size="32" fill="#A4380F">只修第一个塌陷点；一次只加一个手段，并写下代价</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Segoe UI">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF6ED" />
+
+  <g id="header" data-pptx-bounds="80 56 1120 140">
+    <rect x="80" y="70" width="6" height="84" fill="#A4380F" />
+    <text x="104" y="98" font-size="20" fill="#A4380F">03 / 12 · 它是什么</text>
+    <text x="104" y="150" font-family="SimSun, Georgia" font-size="46" fill="#171310">把「推导链」做成可以练的题</text>
+    <line x1="80" y1="182" x2="1200" y2="182" stroke="#DFD2BC" stroke-width="1" />
+  </g>
+
+  <g id="lead" data-pptx-bounds="80 220 1120 56">
+    <text x="80" y="256" font-size="32" fill="#453C33">每个案例都要求写清：把数字落纸 · 说出代价 · 说清失效</text>
+  </g>
+
+  <g id="stats" data-pptx-bounds="80 316 1120 244">
+    <text x="80" y="452" font-family="Georgia, Consolas" font-size="104" fill="#A4380F">71</text>
+    <text x="80" y="508" font-size="20" fill="#6B5E50">个案例（设计 / 排查 / 陷阱 / 建模 / 综合）</text>
+
+    <text x="470" y="452" font-family="Georgia, Consolas" font-size="104" fill="#A4380F">33</text>
+    <text x="470" y="508" font-size="20" fill="#6B5E50">条原理，分九个问题域</text>
+
+    <text x="830" y="452" font-family="Georgia, Consolas" font-size="104" fill="#C97A15">1176</text>
+    <text x="830" y="508" font-size="20" fill="#6B5E50">条追问，每条都带参考答案</text>
+  </g>
+
+  <g id="footnote" data-pptx-bounds="80 624 1120 44">
+    <text x="80" y="650" font-size="16" fill="#6B5E50">数据来自站点覆盖率页：71 案例 / 33 原理 / 0 悬空引用</text>
+  </g>
+</svg>

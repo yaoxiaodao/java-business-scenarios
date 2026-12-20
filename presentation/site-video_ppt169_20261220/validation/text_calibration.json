@@ -1,0 +1,131 @@
+{
+  "roles": {
+    "body": {
+      "family": "Microsoft YaHei, Segoe UI",
+      "size": 26.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.6,
+      "latin_chars_per_100px": 7.5,
+      "caps_chars_per_100px": 6.9,
+      "digits_chars_per_100px": 6.6,
+      "citation_chars_per_100px": 6.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1722.5,
+        "slide": "P09",
+        "text": "缓存三兄弟）· 术语表（80+ 术语，全站可搜）· 场景地图（题型 × 维度缺…"
+      }
+    },
+    "title": {
+      "family": "SimSun, Georgia",
+      "size": 46.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.9,
+      "latin_chars_per_100px": 3.9,
+      "caps_chars_per_100px": 3.2,
+      "digits_chars_per_100px": 3.5,
+      "citation_chars_per_100px": 3.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1197.2,
+        "slide": "P11",
+        "text": "内容即源码：写一篇 Markdown，站点自己长出页面"
+      }
+    },
+    "subtitle": {
+      "family": "SimSun, Georgia",
+      "size": 34.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.6,
+      "latin_chars_per_100px": 5.2,
+      "caps_chars_per_100px": 4.3,
+      "digits_chars_per_100px": 4.8,
+      "citation_chars_per_100px": 4.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1911.0,
+        "slide": "P11",
+        "text": "站点只是渲染层与记忆层：Markdown 是唯一真实源，新增原理/案例后重新构…"
+      }
+    },
+    "annotation": {
+      "family": "Microsoft YaHei, Segoe UI",
+      "size": 20.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.7,
+      "latin_chars_per_100px": 9.7,
+      "caps_chars_per_100px": 9.0,
+      "digits_chars_per_100px": 8.6,
+      "citation_chars_per_100px": 9.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "cover_title": {
+      "family": "SimSun, Georgia",
+      "size": 82.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.1,
+      "latin_chars_per_100px": 2.2,
+      "caps_chars_per_100px": 1.8,
+      "digits_chars_per_100px": 2.0,
+      "citation_chars_per_100px": 2.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "data": {
+      "family": "Georgia, Consolas",
+      "size": 40.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.2,
+      "latin_chars_per_100px": 4.8,
+      "caps_chars_per_100px": 3.3,
+      "digits_chars_per_100px": 4.1,
+      "citation_chars_per_100px": 4.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "footnote": {
+      "family": "Microsoft YaHei, Segoe UI",
+      "size": 16.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.9,
+      "latin_chars_per_100px": 12.1,
+      "caps_chars_per_100px": 11.2,
+      "digits_chars_per_100px": 10.7,
+      "citation_chars_per_100px": 11.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "hero": {
+      "family": "Microsoft YaHei, Segoe UI",
+      "size": 104.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 0.9,
+      "latin_chars_per_100px": 1.9,
+      "caps_chars_per_100px": 1.7,
+      "digits_chars_per_100px": 1.6,
+      "citation_chars_per_100px": 1.7,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "lead": {
+      "family": "Microsoft YaHei, Segoe UI",
+      "size": 32.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.9,
+      "latin_chars_per_100px": 6.1,
+      "caps_chars_per_100px": 5.6,
+      "digits_chars_per_100px": 5.4,
+      "citation_chars_per_100px": 5.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-12-20T15:21:13Z",
+  "notes": [
+    "role hero (104px, at least twice body) has no hero_family and uses body_family; declare hero_family if it is display type",
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}
