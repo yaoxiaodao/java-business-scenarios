@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import AccountPanel from '../components/AccountPanel.vue';
+---
+<Base title="账号与同步" kind="other">
+  <AccountPanel client:only="vue" />
+</Base>

@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jbs-server
+  datasource:
+    # 本地 docker MySQL：docker run -d --name jbs-mysql -e MYSQL_ROOT_PASSWORD=jbs123 \
+    #   -e MYSQL_DATABASE=jbs -p 13306:3306 mysql:8.4
+    url: jdbc:mysql://localhost:13306/jbs?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: jbs
+    password: jbs_pass
+    hikari:
+      maximum-pool-size: 8
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# 站点前端（Astro dev / preview）允许跨域访问
+jbs:
+  cors:
+    allowed-origins: http://localhost:4321,http://127.0.0.1:4321,http://localhost:4399
+  auth:
+    # 登录令牌有效期（天）
+    token-ttl-days: 30
+
+logging:
+  level:
+    com.jbs: INFO

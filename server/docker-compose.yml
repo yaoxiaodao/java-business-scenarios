@@ -1,0 +1,17 @@
+# 本地 MySQL：docker compose -f server/docker-compose.yml up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: jbs-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: jbs123
+      MYSQL_DATABASE: jbs
+      MYSQL_USER: jbs
+      MYSQL_PASSWORD: jbs_pass
+    ports:
+      - "13306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - jbs-mysql-data:/var/lib/mysql
+volumes:
+  jbs-mysql-data:
