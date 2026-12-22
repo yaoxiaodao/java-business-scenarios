@@ -2,6 +2,8 @@
 import { u } from '../lib/paths';
 import { computed, onMounted, ref } from 'vue';
 import { marked } from 'marked';
+import DOMPurify from 'dompurify';
+import { api, getAuth } from '../lib/account';
 import {
   copyText, download, getMyCases, removeMyCase, toQuestionsFile, toReadmeFile, type MyCase,
 } from '../lib/myCases';
@@ -189,7 +191,72 @@ async function saveEdit(c: MyCase) {
 function reload() {
   list.value = getMyCases();
 }
-onMounted(reload);
+/* ---------------- 分享链接（仅链接可见，unlisted） ---------------- */
+const shared = ref<Record<string, string>>({});   // lid -> slug
+const shareBusy = ref('');
+const shareErr = ref('');
+const shareMsg = ref('');
+
+async function loadShared() {
+  if (!getAuth()) { shared.value = {}; return; }
+  try {
+    const rows = await api<{ lid: string; slug: string }[]>('/api/cases/shared');
+    const m: Record<string, string> = {};
+    for (const r of rows) m[r.lid] = r.slug;
+    shared.value = m;
+  } catch { /* 未登录 / 后端没起：忽略，不影响本地案例管理 */ }
+}
+
+const shareUrl = (c: MyCase) =>
+  shared.value[c.lid] ? `${location.origin}${u(`/share?slug=${shared.value[c.lid]}`)}` : '';
+
+async function shareCase(c: MyCase) {
+  shareErr.value = ''; shareMsg.value = '';
+  if (!getAuth()) {
+    shareErr.value = '分享需要登录：去 /account 登录后再点';
+    return;
+  }
+  if (!c.questions?.trim()) {
+    shareErr.value = '这篇还没有自测题，先「生成自测题」再分享';
+    return;
+  }
+  shareBusy.value = c.lid;
+  try {
+    const r = await api<{ slug: string }>(`/api/cases/${encodeURIComponent(c.lid)}/share`, {
+      method: 'POST',
+      body: {
+        title: c.meta.title, angle: c.meta.angle ?? '',
+        layer: c.meta.layer, type: c.meta.type,
+        principles: c.meta.principles ?? [],
+        readme: c.readme, questions: c.questions,
+      },
+    });
+    shared.value = { ...shared.value, [c.lid]: r.slug };
+    shareMsg.value = '链接已生成（改完再点一次「分享」会更新同一链接）';
+  } catch (e) {
+    shareErr.value = (e as Error).message;
+  } finally {
+    shareBusy.value = '';
+  }
+}
+
+async function revokeShare(c: MyCase) {
+  shareErr.value = '';
+  shareBusy.value = c.lid;
+  try {
+    await api(`/api/cases/${encodeURIComponent(c.lid)}/share`, { method: 'DELETE' });
+    const m = { ...shared.value };
+    delete m[c.lid];
+    shared.value = m;
+    shareMsg.value = '已取消分享：原链接打开会显示「不存在」';
+  } catch (e) {
+    shareErr.value = (e as Error).message;
+  } finally {
+    shareBusy.value = '';
+  }
+}
+
+onMounted(() => { reload(); loadShared(); });
 
 const quizCase = computed(() => list.value.find((c) => c.lid === quizLid.value) ?? null);
 const quizSections = computed(() =>
@@ -197,7 +264,8 @@ const quizSections = computed(() =>
 );
 
 function md(s: string) {
-  return marked.parse(s ?? '', { async: false }) as string;
+  // 用户/AI 写的 Markdown 可能含 HTML 片段 → 渲染前消毒（公开分享页同理）
+  return DOMPurify.sanitize(marked.parse(s ?? '', { async: false }) as string);
 }
 
 function del(c: MyCase) {
@@ -206,6 +274,14 @@ function del(c: MyCase) {
   if (openLid.value === c.lid) openLid.value = null;
   if (quizLid.value === c.lid) quizLid.value = null;
   reload();
+}
+
+async function copyShare(c: MyCase) {
+  const url = shareUrl(c);
+  if (!url) return;
+  await copyText(url);
+  copied.value = `share-${c.lid}`;
+  setTimeout(() => (copied.value = ''), 1500);
 }
 
 async function copy(c: MyCase) {
@@ -280,6 +356,9 @@ function dateOf(ts: number) {
       />
     </div>
 
+    <p v-if="shareErr" class="sharemsg err">{{ shareErr }}</p>
+    <p v-if="shareMsg" class="sharemsg ok">{{ shareMsg }}</p>
+
     <template v-for="g in grouped" :key="g.key">
       <p v-if="g.key" class="ghead">{{ g.key }} <span class="small muted">· {{ g.rows.length }} 篇</span></p>
       <div v-for="c in g.rows" :key="c.lid" class="card case">
@@ -308,12 +387,26 @@ function dateOf(ts: number) {
         <button class="btn ghost sm" :disabled="!c.questions?.trim()" @click="download(`${String(c.order).padStart(3,'0')}-${c.meta.slug}.questions.md`, toQuestionsFile(c))">导出 questions.md</button>
         <button class="btn ghost sm" @click="copy(c)">{{ copied === c.lid ? '已复制 ✓' : '复制全文' }}</button>
         <button
+          v-if="!shared[c.lid]"
+          class="btn ghost sm"
+          :disabled="shareBusy === c.lid"
+          @click="shareCase(c)"
+        >{{ shareBusy === c.lid ? '生成链接…' : '分享链接' }}</button>
+        <button v-else class="btn ghost sm" :disabled="shareBusy === c.lid" @click="revokeShare(c)">取消分享</button>
+        <button
           v-if="!gs(c).complete"
           class="btn ghost sm"
           :disabled="genLid === c.lid"
           @click="genQuizFor(c)"
         >{{ genLid === c.lid ? (genNote || '生成中…') : gs(c).ab ? '补 C/D 组（AI）' : '生成自测题（AI）' }}</button>
         <button class="btn danger sm" @click="del(c)">删除</button>
+      </div>
+
+      <div v-if="shared[c.lid]" class="sharelink">
+        <span class="pill worked">已分享</span>
+        <code>{{ shareUrl(c) }}</code>
+        <button class="btn ghost sm" @click="copyShare(c)">{{ copied === `share-${c.lid}` ? '已复制 ✓' : '复制链接' }}</button>
+        <span class="small muted">仅拿到链接的人能看 · 不会出现在搜索里</span>
       </div>
 
       <div v-if="editLid === c.lid" class="editor">
@@ -402,6 +495,11 @@ h1 { margin: 0 0 8px; }
   font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-3);
   margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px dashed var(--line-2);
 }
+.sharelink { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0 2px; padding: 8px 12px; border-radius: 9px; background: var(--paper-2); }
+.sharelink code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); word-break: break-all; }
+.sharemsg { font-size: 13px; margin: 0 0 10px; padding: 8px 12px; border-radius: 9px; }
+.sharemsg.ok { background: var(--good-soft); color: var(--good); }
+.sharemsg.err { background: var(--accent-soft); color: var(--accent); }
 .editor { border: 1px solid var(--accent); border-radius: 11px; padding: 12px 14px; margin: 12px 0 4px; background: var(--paper); }
 .editor textarea {
   width: 100%; margin-top: 8px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65;

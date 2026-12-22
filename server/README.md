@@ -34,6 +34,11 @@ cd .. && npm run dev                         # http://localhost:4321
 | GET | `/api/sync/{kind}` | 读一份数据 → `{kind, payload, version, updatedAt}`（没有时 `version: 0`） |
 | PUT | `/api/sync/{kind}` | 写一份数据 `{baseVersion, payload}`；版本不匹配返回 **409** + 服务端副本 |
 | GET | `/api/health` | 探活 |
+| POST | `/api/cases/{lid}/share` | 分享自己的案例（登录）；同一 lid 再分享 = 更新，**slug 不变** |
+| DELETE | `/api/cases/{lid}/share` | 撤销分享（status=hidden，公开链接 404）；再分享会复活同一链接 |
+| GET | `/api/cases/shared` | 我分享过的（给「我的案例」打标） |
+| GET | `/api/public/shared/{slug}` | **公开**读（仅链接可见；没有列表、没有搜索接口） |
+| POST | `/api/public/shared/{slug}/report` | 举报（公开，写 `shared_report` 表，只记录不处理） |
 
 `kind` 只能是 `progress` / `breakpoints` / `cases`（写错返回 400）。
 
@@ -45,7 +50,11 @@ cd .. && npm run dev                         # http://localhost:4321
 - **同步并发**：`version` 做 CAS —— `SELECT ... FOR UPDATE` 把同一 `(user_id, kind)` 串行化，再 `UPDATE ... WHERE version = ?`；客户端带 `baseVersion`，不匹配返回 409 让客户端合并重试（不会「后写覆盖先写」）。
 - **payload 存文本**：前端原样存 localStorage 的 JSON，服务端只校验是合法 JSON —— 不锁死前端结构，以后加字段不用改表。
 - **上下文**：`AuthInterceptor` 解析 token → 写 `UserContext`（ThreadLocal）；`UserContextCleaner` 在请求结束时**一定 `remove()`**（线程池复用线程，不清会串号）。
-- **默认拒绝**：`/api/**` 一律要 token，只有 `/api/auth/**` 与 `/api/health` 放开。
+- **默认拒绝**：`/api/**` 一律要 token，只有 `/api/auth/**`、`/api/health`、`/api/public/**` 放开。
+- **分享是「仅链接可见」（unlisted）**：slug 是 10 位随机串（去掉了 l/o/0/1）；`(user_id, lid)` 唯一 → 同一篇再分享只更新内容不改链接；
+  撤销 = `status=hidden`（不物理删，重新分享可复活）。**公开侧没有任何「列出全部」或「搜索」的接口**。
+- **服务端校验**：分享前重校验（layer/type 合法、design 必须含 `## S1 定性`…`## S5 失效剧本`、≥3 题组、≥12 题、正文 200–60000 字符、principles 格式）。
+  客户端能改 JS，这道不省。
 
 ## 还没做（下一步）
 

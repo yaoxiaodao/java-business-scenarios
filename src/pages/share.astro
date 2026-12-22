@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import ShareView from '../components/ShareView.vue';
+---
+<Base title="用户分享的案例" kind="other">
+  <ShareView client:only="vue" />
+</Base>

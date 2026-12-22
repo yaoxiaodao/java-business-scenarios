@@ -2,6 +2,7 @@
 import { u } from '../lib/paths';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 import {
   chat, extractJSON, getAISettings, isConfigured, type AISettings, type ChatMessage,
 } from '../lib/ai';
@@ -662,10 +663,9 @@ function dismissInterrupted() {
 
 /* ---------------- 渲染 ---------------- */
 
-const rendered = computed(() => (readme.value ? (marked.parse(readme.value, { async: false }) as string) : ''));
-const renderedQ = computed(() =>
-  questions.value ? (marked.parse(questions.value, { async: false }) as string) : '',
-);
+const safe = (t: string) => DOMPurify.sanitize(marked.parse(t ?? '', { async: false }) as string);
+const rendered = computed(() => (readme.value ? safe(readme.value) : ''));
+const renderedQ = computed(() => (questions.value ? safe(questions.value) : ''));
 const quizGroups = computed(() => {
   const t = questions.value || '';
   const g = (L: string) => new RegExp(`^##\\s+${L}\\s*组`, 'm').test(t);
