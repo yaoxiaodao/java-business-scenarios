@@ -26,3 +26,6 @@ hs_err_pid*
 node_modules/
 dist/
 .astro/
+
+# IDE（本地配置，不入库）
+.idea/
