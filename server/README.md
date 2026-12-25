@@ -23,6 +23,35 @@ cd .. && npm run dev                         # http://localhost:4321
 - 连接串在 `src/main/resources/application.yml`（默认 `localhost:13306/jbs`，`jbs/jbs_pass`）
 - 允许跨域的前端地址：`jbs.cors.allowed-origins`（默认 4321 / 4399）
 
+## 线上部署（已上线）
+
+- **地址**：http://101.201.114.128/jbs/ （静态站 + 同源 API，都在 80 端口的 nginx 后面）
+  - 前端：`/var/www/jbs/`（`BASE_PATH=/jbs` 构建的 `dist/`）
+  - 后端：systemd 服务 `jbs-server` → `/usr/bin/java -Xms128m -Xmx320m -jar /opt/jbs/jbs-server.jar`（监听 127.0.0.1:8080，**不对外开 8080**）
+  - 反向代理：`/etc/nginx/snippets/jbs.conf`（在 `/etc/nginx/conf.d/algoviz.conf` 的 server 块里 `include`），`/jbs/api/` → `http://127.0.0.1:8080/api/`
+  - 配置：`/opt/jbs/jbs.env`（600，含 DB 账号密码与 `JAVA_OPTS`）
+  - 数据库：库 `jbs`、用户 `jbs@localhost`；表由 Flyway 自动建
+  - 入口页 `/var/www/index.html` 已加第三张卡片
+
+重新发布（改完后端 / 前端）：
+
+```bash
+# 后端：本地打包 → 上传 → 重启
+cd server && ./mvnw -q -DskipTests package
+workbench upload target/jbs-server-0.1.0.jar /opt/jbs/ -i e8b431c842d44b289694e5f78671908e -r cn-beijing -f
+workbench exec -i <id> -r cn-beijing -c "sudo cp /opt/jbs/jbs-server-0.1.0.jar /opt/jbs/jbs-server.jar && sudo systemctl restart jbs-server"
+
+# 前端：BASE_PATH 构建 → 打包 → 上传解压
+BASE_PATH=/jbs npx astro build && tar czf /tmp/jbs-web.tar.gz -C dist .
+workbench upload /tmp/jbs-web.tar.gz /tmp/ -i <id> -r cn-beijing -f
+workbench exec -i <id> -r cn-beijing -c "sudo rm -rf /var/www/jbs && sudo mkdir -p /var/www/jbs && sudo tar xzf /tmp/jbs-web.tar.gz -C /var/www/jbs && sudo chown -R www-data:www-data /var/www/jbs"
+
+# 常用排查
+systemctl status jbs-server; journalctl -u jbs-server -n 50 --no-pager
+```
+
+> 2 核 2G 内存 + MySQL，JVM 堆限 320M；**启动约 17 秒**（不是卡住，等 `Started JbsApplication`）。
+
 ## 接口（6 个）
 
 | 方法 | 路径 | 说明 |

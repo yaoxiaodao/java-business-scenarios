@@ -10,7 +10,22 @@ export interface Auth {
 
 const AUTH_KEY = 'jbs:auth';
 const API_KEY = 'jbs:api';
-const DEFAULT_BASE = 'http://localhost:8080';
+const LOCAL_BASE = 'http://localhost:8080';
+/** 站点部署前缀（构建时 BASE_PATH 决定）：'' 或 '/jbs' */
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+/**
+ * 默认 API 地址：
+ *  - 本地开发（localhost/127.0.0.1）→ 直连 Spring Boot 8080（跨端口，走 CORS）
+ *  - 线上（同源部署，nginx 把 <BASE>/api/ 反代到后端）→ 用 <BASE>，拼上 /api/... 就是同源接口
+ */
+function defaultApiBase(): string {
+  if (typeof location !== 'undefined') {
+    const h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1') return LOCAL_BASE;
+  }
+  return BASE;
+}
 
 function readLS(key: string): string | null {
   if (typeof localStorage === 'undefined') return null;
@@ -18,7 +33,7 @@ function readLS(key: string): string | null {
 }
 
 export function apiBase(): string {
-  const v = readLS(API_KEY) || DEFAULT_BASE;
+  const v = readLS(API_KEY) ?? defaultApiBase();
   return v.replace(/\/+$/, '');
 }
 

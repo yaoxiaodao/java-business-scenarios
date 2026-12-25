@@ -25,5 +25,8 @@
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }
